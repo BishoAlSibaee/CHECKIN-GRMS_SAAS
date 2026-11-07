@@ -1,0 +1,5 @@
+h3 { margin: 14px 0 6px 0; }
+.review { width: 100%; border-collapse: collapse; }
+.review th, .review td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #ccc; }
+.review .why { color: #a04040; max-width: 300px; }
+.review .buttons button { margin-right: 6px; }

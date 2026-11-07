@@ -1,0 +1,90 @@
+
+.mealsSec {
+  width: 100%;
+  border: gray 0.5mm solid;
+  padding: 2mm;
+  border-radius: 20px;
+  box-sizing: border-box;
+  margin-top: 10px;
+  margin-left: 1px;
+  float: left;
+}
+.menuImg {
+  height: 45px;
+  width: 45px;
+  display: inline;
+  padding: 5px;
+  border-radius: 5px;
+}
+.mealImg {
+  height: 45px;
+  width: 45px;
+  display: inline;
+  padding: 5px;
+  border-radius: 5px;
+}
+.container{
+  justify-content: center;
+}
+
+.InneerContainer{
+  width: 60%;
+  margin: auto;
+}
+
+.title{
+  margin-top: 10px; 
+  text-align: center; 
+  color: white; 
+  font-weight: bolder; 
+  font-size: large;
+  padding-top: 10px; 
+  padding-bottom: 10px; 
+  border-radius: 10px;
+}
+
+.backButton{
+  margin: auto;
+  padding: 10px; 
+  border-radius: 50%;
+}
+
+.AddButton{
+  margin: 1mm; 
+  display: block;
+  border-radius: 5px; 
+  color: white;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border: 0;
+}
+
+.AddButton:hover {
+  opacity: 80%;
+}
+
+.AddButton:active {
+  background-color: black;
+}
+
+.DeleteButton {
+  background-color:rgb(124, 29, 29);
+  color: white;
+  border-radius:10px;
+  font-size: small;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  border: 0;
+}
+
+.ModifyButton{
+  background-color:rgb(67, 125, 248);
+  color: white;
+  border-radius:10px;
+  font-size: small;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  border: 0;
+}

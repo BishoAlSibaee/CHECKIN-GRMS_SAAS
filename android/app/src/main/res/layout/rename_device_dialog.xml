@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/ds_card_24"
+        android:minWidth="320dp"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/RenameDialog_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rename Device"
+            android:textColor="@color/ds_text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Room" />
+        <Spinner
+            android:id="@+id/roomsspinner"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/ds_field" />
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Device type" />
+        <Spinner
+            android:id="@+id/devicerenamespinner"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/ds_field" />
+        <TextView
+            android:id="@+id/devicenumberlabel"
+            style="@style/Ds.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Number" />
+        <Spinner
+            android:id="@+id/devicenumberspinner"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/ds_field" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/DoTheRename"
+            style="@style/Ds.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Rename" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button52"
+            style="@style/Ds.ButtonTonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Get Data" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/deleteDevice"
+            style="@style/Ds.ButtonTonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Delete"
+            android:textColor="@color/ds_urgent" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancel_diallog"
+            style="@style/Ds.ButtonText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Cancel" />
+    </LinearLayout>
+</LinearLayout>

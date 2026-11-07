@@ -1,0 +1,58 @@
+<div class="body">
+  <div class="top-bar">{{title}}</div>
+  <div class="container">
+    <div class="login-box">
+      <div class="welcome">
+        <!-- <span>{{texts.getText('Welcome1', lang)}} {{HotelName}}</span> -->
+        <span>Welcome</span>
+      </div>
+      <div class="logo">
+        <img src={{LOGO}}>
+      </div>
+      <div class="login-info">
+        {{this.texts.getText("intro1", lang)}}<br>
+        {{this.texts.getText("intro2", lang)}}
+      </div>
+      <div class="input-group">
+        <span class="input-icon"><i class="fas fa-phone"></i></span>
+        <input [(ngModel)]="mobile" type="text" [placeholder]="texts.getText('YorPhone', lang)" />
+      </div>
+      <div class="input-group">
+        <span class="input-icon"><i class="fa-solid fa-key"></i></span>
+        <input [(ngModel)]="password" type="text" [placeholder]="texts.getText('Password', lang)" />
+      </div>
+      <button (click)="login()" type="submit">
+        <i class="fas fa-sign-in-alt"></i>
+        {{ texts.getText("Login", lang) }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================THIS FUNCTION FRO ROOM 106 && 1506 ======================================== -->
+<!-- <div class="body">
+  <div class="top-bar">{{HotelName}}</div>
+  <div class="container">
+    <div class="login-box">
+      <div class="welcome">
+        <span>{{texts.getText('Welcome1', lang)}} {{HotelName}}</span>
+      </div>
+      <div class="logo">
+        <img src={{LOGO}}>
+      </div>
+      <div class="login-info">
+        {{this.texts.getText("intro1", lang)}}<br>
+        {{this.texts.getText("intro2", lang)}}
+      </div>
+      <div class="input-group">
+        <span class="input-icon"><i class="fas fa-phone"></i></span>
+        <input [(ngModel)]="mobile" type="text" [placeholder]="texts.getText('YorPhone', lang)" />
+      </div>
+      <button (click)="loginFor106()" type="submit">
+        <i class="fas fa-sign-in-alt"></i>
+        {{ texts.getText("Login", lang) }}
+      </button>
+    </div>
+  </div>
+</div> -->
+<!--============================== THIS FRO ROOM 106============================================= -->

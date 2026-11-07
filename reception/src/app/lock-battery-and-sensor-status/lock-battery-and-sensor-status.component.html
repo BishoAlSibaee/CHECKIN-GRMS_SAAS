@@ -1,0 +1,16 @@
+<div class="containerr">
+  <img src="./assets/image/soswarning.gif"
+    style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; margin-left: 0px;"
+    [ngStyle]="{'display':setSosWarning(Rooms.SOS)}">
+  <div class="number"> {{Rooms.RoomNumber}}</div>
+  <div id="idTest" *ngIf="hiddenDivLock" class="divBattry"
+    [ngStyle]="{'background-color':changeColor(Rooms.lockBattery)}">
+    <img src="./assets/image/lock.png" alt="lock" class="icon">
+    <p>Lock: {{Rooms.lockBattery}}%</p>
+  </div>
+  <div id="idTest" *ngIf="hiddenDivDoorSensor" class="divBattry"
+    [ngStyle]="{'background-color':changeColor(Rooms.doorSensorBattery)}">
+    <img src="./assets/image/DoorSensor.png" alt="DoorSensor" class="icon">
+    <p>Door Sensor: {{Rooms.doorSensorBattery}}%</p>
+  </div>
+</div>

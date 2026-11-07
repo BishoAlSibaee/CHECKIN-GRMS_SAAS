@@ -1,0 +1,169 @@
+<div class="container">
+    <app-intro></app-intro>
+    <h5 class="mainTitle" [ngStyle]="{'background-color':DarkColor}" id="searchOrdersByClient">Set Project Settings</h5>
+    <div class="InneerContainer"> 
+        <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+            <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+              <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+            </button><br>
+            <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+        </div><br>
+            <div class="leftSection">
+                <div class="unitSection">
+                    <div style="width: 100%;">
+                        <h5 style="margin: 0; padding: 0;">Checkin Mode</h5>
+                        <mat-radio-group aria-label="Select an option" [(ngModel)]="CheckinModeActive">
+                            <mat-radio-button [value]="true">Active</mat-radio-button>
+                            <mat-radio-button [value]="false">Inactive</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div style="border: 1px solid gray; box-sizing: border-box; padding: 10px;">
+                        <h5 style="margin: 0; padding: 0;">Modify Checkin Mode Time</h5>
+                        <label class="label" >Current Time:<p class="CurrentValue">{{CurrentCheckinModeTime}} Minutes</p></label>
+                        <div class="InneerContainer" style="justify-content: center;">
+                            <label class="NewValue" style="text-align: center;">{{NewCheckinModeTime}} Minutes</label>
+                            <input class="rangeItem" id="tempSeekbar" [disabled]="!CheckinModeActive" type="range" min="1" max="180" step="1" [value]="CurrentCheckinModeTime" [(ngModel)]="NewCheckinModeTime">
+                        </div>
+                    </div>
+                    <div style="border: 1px solid gray; box-sizing: border-box; padding: 10px; margin-top: 5px;">
+                        <h5 style="margin: 0; padding: 0;">Modify Checkin Actions</h5>
+                        <mat-checkbox class="example-margin" [disabled]="!CheckinModeActive" [(ngModel)]="CheckinActions.power">Turn Power On</mat-checkbox>
+                        <mat-checkbox class="example-margin" [disabled]="!CheckinModeActive" [(ngModel)]="CheckinActions.lights">Turn Lights On</mat-checkbox>
+                        <mat-checkbox class="example-margin" *ngIf="curtainBtnHidden" [disabled]="!CheckinModeActive" [(ngModel)]="CheckinActions.curtain">Open Curtain</mat-checkbox>
+                        <mat-checkbox class="example-margin" *ngIf="acHidden" [disabled]="!CheckinModeActive" [(ngModel)]="CheckinActions.ac">Turn A/C On</mat-checkbox>
+                        <mat-checkbox class="example-margin" [disabled]="!CheckinModeActive" [(ngModel)]="CheckinActions.onFirstDoorOpen">Run when the guest first opens the door (not at the booking)</mat-checkbox>
+                    </div>
+                    <button class="SaveButton" (click)="saveCheckinModeChanges()">save</button>
+                </div>
+                <div class="unitSection" *ngIf="acHidden">
+                    <h5 style="margin: 0; padding: 0;">A/C Senario</h5>
+                    <mat-radio-group aria-label="Select an option" [(ngModel)]="ACActive">
+                        <mat-radio-button [value]="true">Active</mat-radio-button>
+                        <mat-radio-button [value]="false">Inactive</mat-radio-button>
+                    </mat-radio-group>
+                    <div style="border: 1px solid gray; box-sizing: border-box; padding: 10px;">
+                        <h5 style="margin: 0; padding: 0;">Modify Setpoint Temperature</h5>
+                        <label class="label" >Current setpoint temperature:<p class="CurrentValue">{{CurrentSetpointTemperature}}°</p></label>
+                        <div class="InneerContainer" style="justify-content: center;">
+                            <label class="NewValue" style="text-align: center;">{{NewTemperature}}°</label>
+                            <input class="rangeItem" id="tempSeekbar" [disabled]="!ACActive" type="range" min="16" max="30" step="1" [value]="CurrentSetpointTemperature" [(ngModel)]="NewTemperature" >
+                        </div>
+                    </div>
+                    <div style="border: 1px solid gray; box-sizing: border-box; padding: 10px; margin-top: 5px;">
+                        <h5 style="margin: 0; padding: 0;">Modify Setpoint Wait Time</h5>
+                        <label class="label" >Current Waite Time:<p class="CurrentValue">{{CurrentTempWaitTime}} Minutes</p></label>
+                        <div class="InneerContainer" style="justify-content: center;">
+                            <label class="NewValue" style="text-align: center;">{{NewTempWaitTime}} Minutes</label>
+                            <input class="rangeItem" id="tempSeekbar" [disabled]="!ACActive" type="range" min="1" max="180" step="1" [value]="CurrentTempWaitTime" [(ngModel)]="NewTempWaitTime">
+                        </div>
+                    </div>
+                    <button class="SaveButton" (click)="saveAcChanges()">save</button>
+                </div>
+                <div class="unitSection">
+                    <h5 style="margin: 0; padding: 0;">Actions Whene Client Back</h5>
+                        <mat-checkbox class="example-margin" [(ngModel)]="ClientBackActions.lights">Turn Lights On</mat-checkbox>
+                        <mat-checkbox class="example-margin" *ngIf="curtainBtnHidden" [(ngModel)]="ClientBackActions.curtain">Open Curtain</mat-checkbox>
+                        <mat-checkbox class="example-margin" *ngIf="acHidden" [(ngModel)]="ClientBackActions.ac">Turn Ac On</mat-checkbox>
+                    <button class="SaveButton" (click)="saveClientBackActionsChanges()">save</button>
+                </div>
+                <div class="unitSection" *ngIf="!powerSaverInstalled">
+                    <h5 style="margin: 0; padding: 0;">Power Scenario</h5>
+                    <small>The power goes off when the door was closed and nobody is in the room. Stop it for the whole hotel if something is wrong with it.</small>
+                    <mat-radio-group aria-label="Select an option" [(ngModel)]="PowerScenarioActive">
+                        <mat-radio-button [value]="true">Active</mat-radio-button>
+                        <mat-radio-button [value]="false">Inactive</mat-radio-button>
+                    </mat-radio-group>
+                    <mat-radio-group aria-label="Select an option" [(ngModel)]="PowerScenarioBookedOnly" [disabled]="!PowerScenarioActive">
+                        <mat-radio-button [value]="true">Booked rooms only</mat-radio-button>
+                        <mat-radio-button [value]="false">All rooms of the hotel</mat-radio-button>
+                    </mat-radio-group>
+                    <button class="SaveButton" (click)="savePowerScenario()">save</button>
+                </div>
+                <div class="unitSection">
+                    <h5 style="margin: 0; padding: 0;">Guest App</h5>
+                    <mat-radio-group aria-label="Select an option" [(ngModel)]="GuestApp">
+                        <mat-radio-button [value]="true">Active</mat-radio-button>
+                        <mat-radio-button [value]="false">Inactive</mat-radio-button>
+                    </mat-radio-group>
+                    <button class="SaveButton" (click)="saveGuestApp()">save</button>
+                </div>
+                <div class="unitSection">
+                    <h3 style="margin: 0; padding: 0;">Card Encoder</h3>
+                    <h5 *ngIf="cardEncoder != null">Current Card Issuer is {{cardEncoder}}</h5>
+                    <button class="SaveButton" (click)="setCardEncoder()">Set Card Incoder</button>
+                </div>
+            </div>
+            <div class="rightSection">
+                <div class="unitSection">
+                    <div style="width: 100%;">
+                        <h5 style="margin: 0; padding: 0;">Checkout Mode</h5>
+                        <mat-radio-group aria-label="Select an option" [(ngModel)]="CheckoutModeActive">
+                            <mat-radio-button [value]="true">Active</mat-radio-button>
+                            <mat-radio-button [value]="false">Inactive</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div style="border: 1px solid gray; box-sizing: border-box; padding: 10px;">
+                        <h5 style="margin: 0; padding: 0;">Modify Checkout Mode Time</h5>
+                        <label class="label" >Current Time:<p class="CurrentValue">{{CurrentCheckoutModeTime}} Minutes</p></label>
+                        <div class="InneerContainer" style="justify-content: center;">
+                            <label class="NewValue" style="text-align: center;">{{NewCheckoutModeTime}} Minutes</label>
+                            <input class="rangeItem" id="tempSeekbar" [disabled]="!CheckoutModeActive" type="range" min="1" max="180" step="1" [value]="CurrentCheckoutModeTime" [(ngModel)]="NewCheckoutModeTime">
+                        </div>
+                    </div>
+                    <div style="border: 1px solid gray; box-sizing: border-box; padding: 10px; margin-top: 5px;">
+                        <h5 style="margin: 0; padding: 0;">Modify Checkout Actions</h5>
+                        <mat-checkbox class="example-margin" [disabled]="!CheckoutModeActive" [(ngModel)]="CheckoutActions.power">Turn Power Off</mat-checkbox>
+                        <mat-checkbox class="example-margin" [disabled]="!CheckoutModeActive" [(ngModel)]="CheckoutActions.lights">Turn Lights Off</mat-checkbox>
+                        <mat-checkbox class="example-margin" *ngIf="curtainBtnHidden" [disabled]="!CheckoutModeActive" [(ngModel)]="CheckoutActions.curtain">Close Curtain</mat-checkbox>
+                        <mat-checkbox class="example-margin" *ngIf="acHidden" [disabled]="!CheckoutModeActive" [(ngModel)]="CheckoutActions.ac">Turn A/C Off</mat-checkbox>
+                    </div>
+                    <button class="SaveButton" (click)="saveCheckoutModeChanges()">save</button>
+                </div>
+                <div class="unitSection" *ngIf="doorBtnHidden">
+                    <h5 style="margin: 0; padding: 0;">Modify DoorOpen Warning Wait Time</h5>
+                    <label class="label" >Current Waite Time:<p class="CurrentValue">{{CurrentDoorWarningWaitTime}}</p></label>
+                    <div class="InneerContainer" style="justify-content: center;">
+                        <label class="NewValue" style="text-align: center;">{{NewDoorWarningWaitTime}}</label>
+                        <input class="rangeItem" id="tempSeekbar" type="range" min="1" max="180" step="1" [value]="CurrentDoorWarningWaitTime" [(ngModel)]="NewDoorWarningWaitTime">
+                    </div>
+                    <button class="SaveButton" (click)="saveDoorWarningChanges()">save</button>
+                </div>
+                <div class="unitSection">
+                    <h5 style="margin: 0; padding: 0;">Modify House Keeping Room Prepare Time</h5>
+                    <label class="label" >Current Prepare Time:<p class="CurrentValue">{{CurrentHKPrepareTime}}</p></label>
+                    <div class="InneerContainer" style="justify-content: center;">
+                        <label class="NewValue" style="text-align: center;">{{NewHKPrepareTime}}</label>
+                        <input class="rangeItem" id="tempSeekbar" type="range" min="1" max="180" step="1" [value]="CurrentHKPrepareTime" [(ngModel)]="NewHKPrepareTime">
+                    </div>
+                    <button class="SaveButton" (click)="saveHKPrepareTime()">save</button>
+                </div>
+                <div class="unitSection">
+                    <h5 style="margin: 0; padding: 0;">Poweroff When Client in Room</h5>
+                    <mat-radio-group aria-label="Select an option" [(ngModel)]="PoweroffClientIn">
+                        <mat-radio-button [value]="true">Active</mat-radio-button>
+                        <mat-radio-button [value]="false">Inactive</mat-radio-button>
+                    </mat-radio-group>
+                    <button class="SaveButton" (click)="savePoweroffClientinChanges()">save</button>
+                </div>
+                <div class="unitSection">
+                    <h5 style="margin: 0; padding: 0;">Poweroff After Checkout</h5>
+                    <mat-radio-group aria-label="Select an option" [(ngModel)]="PoweroffAfterHKFinish">
+                        <mat-radio-button [value]="true">By Card</mat-radio-button>
+                        <mat-radio-button [value]="false">Poweroff</mat-radio-button>
+                    </mat-radio-group>
+                    <button class="SaveButton" (click)="savePoweroffAfterHKChanges()">save</button>
+                </div>
+                <div class="unitSection">
+                    <h5 style="margin: 0; padding: 0;">Checkout Time</h5>
+                    <mat-radio-group aria-label="Select an option" [(ngModel)]="checkoutTime">
+                        <div class="ngx-timepicker-field-example">
+                            <ngx-timepicker-field [format]="24" [defaultTime]="'14:00'" #picker [(ngModel)]="checkoutTime"></ngx-timepicker-field>
+                        </div>
+                    </mat-radio-group>
+                    
+                    <button class="SaveButton" (click)="saveCheckoutTime()">save</button>
+                </div>
+                
+            </div>
+    </div>
+</div>

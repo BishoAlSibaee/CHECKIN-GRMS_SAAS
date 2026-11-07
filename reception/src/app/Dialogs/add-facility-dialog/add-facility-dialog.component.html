@@ -1,0 +1,31 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+<h1 mat-dialog-title style="color: white;" id="addFacility"><!--Add Facility--></h1>
+<mat-dialog-content class="container2">
+    <div class="slector">
+        <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectFacilityType"><!--Select Facility Type--></label><br>
+        <select style="margin-bottom: 3mm; width: 100%;" (change)="onSelectType()" id="exampleSelect1" [(ngModel)]="TypeName" [ngModelOptions]="{standalone: true}">
+        <option *ngFor="let type of FacilityTypes ;index as i">{{type.Name}}</option>
+        </select>
+    </div>
+
+    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterFacilityName"><!--Enter Facility Name--></label>
+    <input class="input" [ngStyle]="{'color': DarkColor }" type="text" [(ngModel)]="Name" [ngModelOptions]="{standalone: true}"><br>
+
+    <section >
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="controlFrom"><!--Control From--></label>
+        <mat-checkbox class="example-margin" style="margin-right: 10px;" [(ngModel)]="HotelSide" id="hotelSide">Hotel Side</mat-checkbox>
+        <mat-checkbox class="example-margin" [(ngModel)]="RestaurantSide" id="facilitySide">Facility Side</mat-checkbox>
+    </section>
+
+    <div class="form-group" style="margin-top: 20px;">
+        <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleInputFile" id="addFacilityImage"><!--File input--></label><br>
+        <input class="input" [ngStyle]="{'color': DarkColor }" type="file" (change)="onfileselected($event)" name="file" class="form-control-file" id="exampleInputFile" aria-describedby="fileHelp" >
+      </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions style="margin-top: 10px;">
+    <button class="cancelButton" (click)="closeDialog()"id="cancel"><!--Cancel--></button>
+    <button class="SetButton" (click)="addFacility()" ><span id="add"><!--Add Facility--></span></button>
+</mat-dialog-actions>
+</div>

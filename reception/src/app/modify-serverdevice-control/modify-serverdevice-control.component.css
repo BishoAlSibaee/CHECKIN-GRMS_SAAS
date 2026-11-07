@@ -1,0 +1,104 @@
+form {
+    width: 50%;
+    margin: auto;
+    padding-top: 10mm;
+  }
+  
+  .label{
+    margin-top: 20px;
+    margin-bottom: 20px; 
+    width: 100%;
+    font-size: medium;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  .CurrentTemp{
+    margin-top: 20px;
+    margin-bottom: 20px; 
+    width: 100%;
+    font-size:xx-large;
+    font-weight: bold;
+    text-align: center;
+    color: green;
+  }
+  
+  .input{
+    margin-bottom: 10px; 
+    width: 100%;
+    font-size: medium;
+    font-weight: bold;
+  }
+  
+  .container2{
+    border: grey 1mm solid; 
+    border-radius: 10px; 
+    background-color: white;
+    margin: 20px;
+    justify-content: left;
+    text-align: left;
+  }
+
+  .buildingButton{
+    display: inline-block;
+    color:white;
+    border: 0;
+    padding: 5px 20px 5px 20px;
+    margin: 1px;
+    border-radius: 5px;
+  }
+
+  .floorButton{
+    display: inline-block;
+    color:white;
+    border: 0;
+    padding: 5px 15px 5px 15px;
+    margin: 1px;
+    border-radius: 5px;
+  }
+
+  .roomButton{
+    display: inline-block;
+    color:white;
+    border: 0;
+    padding: 5px 10px 5px 10px;
+    margin: 1px;
+    border-radius: 5px;
+  }
+
+  .rows{
+    display: inline-block;
+  }
+  
+  .cancelButton {
+    padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    background-color:rgb(255, 255, 255);
+    border-width:1px;
+    border-color:black;
+    border-radius:10px;
+    font-size: medium;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-right: 2px;
+    flex: 1;
+  }
+  
+  .SetButton{
+    padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    background-color:rgb(67, 125, 248);
+    border-width:1px;
+    border-color:black;
+    color: white;
+    border-radius:10px;
+    font-size: medium;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-right: 2px;
+    flex: 1;
+  }

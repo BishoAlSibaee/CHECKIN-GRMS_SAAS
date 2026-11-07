@@ -1,0 +1,145 @@
+.container {
+    margin-top: 1cm;
+    margin: auto;
+  }
+  td {
+    margin: auto;
+    width: 3cm;
+  }
+  .modify {
+    float: left;
+    width: 25%;
+  }
+  th {
+    font-size: small;
+    text-align: center;
+    border: 0.5 solid lightgray;
+    color: white;
+  }
+  td {
+    font-size: smaller;
+    text-align: center;
+    border: 0.5 solid lightgray;
+  }
+  tr {
+    background-color: lightgray;
+    border: gray solid 1px;
+  }
+  .resultsTable {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0.5 solid gray;
+    margin-left: 0px;
+    padding-left: 0px;
+  }
+  
+  .container{
+    justify-content: center;
+  }
+  
+  .InneerContainer{
+    width: 60%;
+    margin: auto;
+  }
+  
+  .title{
+    margin-top: 10px; 
+    text-align: center; 
+    color: white; 
+    font-weight: bolder; 
+    font-size: large;
+    padding-top: 10px; 
+    padding-bottom: 10px; 
+    border-radius: 10px;
+  }
+  
+  .slector{
+    width: 50%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .label{
+    margin-top: 20px;
+    margin-bottom: 20px; 
+    width: 100%;
+    font-size: medium;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  .backButton{
+    margin: auto;
+    padding: 10px; 
+    border-radius: 50%;
+  }
+  
+  .AddButton{
+    margin: auto;
+    padding: 10px; 
+    border-radius: 50%; 
+    margin-left: 10px;
+  }
+  
+  .DeleteButton {
+    padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    background-color:rgb(124, 29, 29);
+    color: white;
+    border-radius:5px;
+    font-size: small;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-right: 2px;
+    flex: 1;
+    border: 0;
+  }
+  
+  .ModifyButton{
+    padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    background-color:rgb(67, 125, 248);
+    color: white;
+    border-radius:5px;
+    font-size: small;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-right: 2px;
+    flex: 1;
+    border: 0;
+  }
+  .ModifyControl{
+    padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    color: white;
+    border-radius:5px;
+    font-size: small;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-right: 2px;
+    flex: 1;
+    border: 0;
+  }
+  .loader {
+    border: 2px solid #c2c1c1dc; /* Light grey */
+    border-top: 2px solid #00a2ec; /* Blue */
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    animation: spin 2s linear infinite;
+    float: left;
+    margin-left: 5px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }

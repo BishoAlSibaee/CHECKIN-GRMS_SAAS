@@ -1,0 +1,67 @@
+
+<div [ngStyle]="{'background-color': DarkColor }">
+              <h3 mat-dialog-title style="margin-bottom: 0; padding-bottom: 0; color: white;"><span id="checkinRoom">Check In Room </span>{{Room.RoomNumber}}</h3>
+              <h5 style="margin-left: 20px; margin-top: 0; padding-top: 0; margin-bottom: 0; padding-bottom: 0; color: white;">BUILDING {{Room.Building}} FLOOR {{Room.Floor}}</h5>
+              <mat-dialog-content style="margin:0; width:100%;">
+                  <div class="CLientInfo">
+                      <mat-radio-group style="margin: 0; padding: 0; color: black;" [hidden]="RoomOrSuiteHidden"  [(ngModel)]="RoomOrSuite" aria-label="Select an option">
+                        <mat-radio-button  value="1">As Room</mat-radio-button>
+                        <mat-radio-button  value="2">As Suite</mat-radio-button>
+                      </mat-radio-group><br>
+                      <mat-radio-group aria-label="Select Order Status" (change)="onSelectClientCase()" [(ngModel)]="ClientCase">
+                        <mat-radio-button value="0">New Client</mat-radio-button>
+                        <mat-radio-button value="1">OldClient</mat-radio-button>
+                      </mat-radio-group>
+
+                        <h5 style="color: white; margin: 0;" id="guestIn">Guest Information </h5>
+                        <label class="label" [ngStyle]="{'color': DarkColor }" id="firstName">First Name</label>
+                        <input class="input" [ngStyle]="{'color': DarkColor }" disabled type="text" [(ngModel)]="firstName" [ngModelOptions]="{standalone: true}"><br>
+                        <label class="label" [ngStyle]="{'color': DarkColor }" id="lastName">Last Name</label>
+                        <input class="input" [ngStyle]="{'color': DarkColor }" disabled type="text" [(ngModel)]="lastName" [ngModelOptions]="{standalone: true}"><br>
+                        <label class="label" [ngStyle]="{'color': DarkColor }" id="mobile">Mobile Number</label>
+                        <input class="input" [ngStyle]="{'color': DarkColor }" disabled type="number"  min="1" [(ngModel)]="mobile" [ngModelOptions]="{standalone: true}"><br>
+                        <label class="label" [ngStyle]="{'color': DarkColor }" id="email">Email</label>
+                        <input class="input" [ngStyle]="{'color': DarkColor }" disabled type="email"   [(ngModel)]="email" [ngModelOptions]="{standalone: true}"><br>
+                        <div>
+                            <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="idType">Id Type</label><br>
+                            <select style="margin-left: 10px;" [ngStyle]="{'color': DarkColor }" id="exampleSelect1" [(ngModel)]="IdType" disabled [ngModelOptions]="{standalone: true}">
+                              <option *ngFor="let Idtype of IdTypes ;index as i">{{Idtype}}</option>
+                            </select>
+                        </div>
+
+                        <label class="label" [ngStyle]="{'color': DarkColor }" id="idNumber"><!--Id Number--></label>
+                        <input class="input" [ngStyle]="{'color': DarkColor }" disabled type="number"  min="1" [(ngModel)]="IdNumber" [ngModelOptions]="{standalone: true}"><br>
+                   </div>
+
+                  <div class="NightsInfo">
+                      <h5 style="margin: 0; padding: 0; margin-left: 10px;" [ngStyle]="{'color': DarkColor }" id="bookingInformation"><!--Booking Information--></h5>
+                          <label class="label" [ngStyle]="{'color': DarkColor }" id="checkInDate">Check In Date</label>
+                          <input class="input" [ngStyle]="{'color': DarkColor }" type="date" [min]="MinDate" [(ngModel)]="StartDate" (change)="setEndDate()" [ngModelOptions]="{standalone: true}"><br>
+                          <label class="label" [ngStyle]="{'color': DarkColor }" id="night">Enter Nights </label>
+                          <input class="input" [ngStyle]="{'color': DarkColor }" placeholder="nights" (change)="setEndDate()" type="number"  min="1" [(ngModel)]="nights" [ngModelOptions]="{standalone: true}"><br>
+                          <p style="padding-left: 20px;"><span [ngStyle]="{'color': DarkColor }" style="font-size: small;" id="chechOutDate">Check Out Date</span> {{EndDate}}</p>
+                          <div *ngIf="ClientControl">
+                            <label class="label" [ngStyle]="{'color': DarkColor }" id="firstName">Guest Control By:</label><br>
+                            <mat-radio-group style="margin: 0; padding: 0;" [ngStyle]="{'color': DarkColor }" [(ngModel)]="CardLink" aria-label="Select an option">
+                              <mat-radio-button  value="0">By Card</mat-radio-button>
+                              <mat-radio-button  value="1">By Link</mat-radio-button>
+                            </mat-radio-group>
+                          </div>
+                  </div>
+
+            <div  style="margin-top: 4mm ;" [hidden]="additionalRoomsHidden">
+                <h5 id="additionalRooms" style="color:white"><!--Additional Rooms--></h5>
+                <ul style="list-style-type: none;" >
+                  <li *ngFor="let room of AdditionalRooms ; index as i "  class="rooms">
+                      <app-small-room (click)="deleteRoom(room)" [data]="room"></app-small-room>
+                  </li>
+                </ul>
+              </div>
+
+            </mat-dialog-content>
+            <mat-dialog-actions style="display: flex;">
+              <button class="cancelButton" (click)="closeDialog()" style="flex: 1;" id="cancel">Cancel</button>
+              <button class="addRoomsButton" (click)="addRooms()" style="flex:1;"><span id="add">Add Room</span></button>
+              <button class="CheckinButton" (click)="checkIn()" style="flex:1;"><span id="checkin">Check In</span><div class="loader" [ngStyle]="{'display': setLoadingHidden()}"></div></button> 
+            </mat-dialog-actions>
+</div>

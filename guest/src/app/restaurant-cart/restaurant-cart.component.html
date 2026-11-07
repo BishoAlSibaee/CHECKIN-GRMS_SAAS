@@ -1,0 +1,50 @@
+<nav class="toolbar">
+    <img class="logo" alt="Logo" src="{{LOGO}}" />
+    <span class="hotelName">{{HotelName}}</span>
+    <div class="rightHeader">
+        <button class="language" (click)="shareLink()">Share</button>
+        <button class="language" (click)="setLanguageArabic()">عربي</button>
+        <button class="language" (click)="setLanguageEnglish()">English</button>
+    </div>
+</nav>
+<div style="height: 100%; width: 100%; justify-content: center; align-items: center; display: block; margin-top: 15%; margin-bottom: 20px;">
+    <div style="width: 100%; text-align: center; display: block;">
+        <h1 style="width: 100%; margin: auto;" >Welcome {{GuestName}}</h1>
+        <h5 style="width: 100%; margin: auto;">Reservation Number {{ReservationNumber}}</h5>
+        <h1 style="width: 100%; margin: auto;">{{Restaurant.Name}}</h1>
+        <div style="width: 50%; margin: auto; display: flex;">
+            <div style="flex: 1;">
+                <img src="back_button.png" style="width:60px;height: 60px; " (click)="goBack()">
+            </div>
+            <div class="loading-spinner"[ngStyle]="{'opacity':loading}">
+                    <div class="loader"></div>
+                </div>
+        </div>
+    </div>
+    <div style="width: 60%; text-align: center; display: block; margin: auto;">
+        <table style="list-style-type: none; width: 100%; text-align: center; display: block;">
+            <tr style="background-color: #001e3d; width: 100%; text-align: center; display: flex; align-items: center; padding-top: 10px; padding-bottom: 10px; margin-bottom: 1px;">
+                <th style="text-align: center; font-size: large; width: 100%; color: white;">Image</th>
+                <th style="text-align: center; font-size: large; width: 100%; color: white;">Item</th>
+                <th style="text-align: center; font-size: large; width: 100%; color: white;">Quantity</th>
+                <th style="text-align: center; font-size: large; width: 100%; color: white;">Price</th>
+            </tr>
+            <tr *ngFor="let item of OrderItems" style="background-color: #001e3d; width: 100%; text-align: center; display: flex; align-items: center; margin-bottom: 2px;">
+                <td style="width: 100%;"><img style="width: fit-content; height: 50px; display: inline-block;" src="{{item.Item.photo}}"></td>
+                <td style="text-align: center; font-size: large; color: white; width: 100%;">{{item.Item.name}}{{item.Item.Name}}</td>
+                <td style="text-align: center; font-size: large; color: white; width: 100%;">{{item.Quantity}}</td>
+                <td style="text-align: center; font-size: large; color: white; width: 100%;">{{getItemTotal(item)}}</td>
+            </tr>
+        </table>
+
+        <h3>TOTAL {{getGeneralTotal()}}</h3>
+    </div>
+    <div *ngIf="openOrders.length > 0" style="width: 60%; margin: 20px auto 0 auto; text-align: center;">
+        <h3>Your orders</h3>
+        <div *ngFor="let order of openOrders" style="background-color: #001e3d; color: white; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; margin-bottom: 4px; border-radius: 10px;">
+            <span>Order {{order.id}} - {{order.total}}</span>
+            <input type="button" value="Cancel" (click)="cancelOrder(order)" style="background-color: #8397ac; color: #001e3d; border: 1px solid silver; border-radius: 10px; font-weight: bolder; padding: 6px 16px;">
+        </div>
+    </div>
+    <input style="width: 40%; text-align: center; display: block; margin: auto; background-color: #8397ac; color: #001e3d; border:1px solid silver; border-radius: 10px; font-size: larger; font-weight: bolder; margin-top: 20px;" type="button" value="Send Order" (click)="sendOrder()">
+</div>

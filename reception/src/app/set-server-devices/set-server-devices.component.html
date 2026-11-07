@@ -1,0 +1,36 @@
+
+<div class="container">
+    <app-intro></app-intro>
+    <h5 class="title" [ngStyle]="{'background-color':DarkColor}">Control Devices</h5>
+    <div class="InneerContainer">
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+          <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+      </div>
+      
+      <div style="width: 100%; margin-top: 20px; margin-bottom: 10px; font-size: medium; font-weight: bold;" [ngStyle]="{'color':DarkColor}">All Devices</div>
+      <table class="resultsTable" >
+      <thead [ngStyle]="{'background-color': DarkColor }">
+        <th id="buildingNumber">Device Id</th>
+        <th id="buildingName">Device Name</th>
+        <th id="delete">Rooms</th>
+        <th id="">Status</th>
+        <th id="delete">Modefy Control</th>
+        <th id="delete">Toggle Active</th>
+      </thead>
+      <tbody >
+      <tr style="margin-top: 5mm;" *ngFor="let device of Devices ; index as i" >
+        <td>{{device.id}}</td>
+        <td>{{device.name}}</td>
+        <td>{{device.roomsIds}}</td>
+        <td>{{getStatus(device.status)}}</td>
+        <td><button title="Modify Control" class="ModifyButton"  (click)="updateControl(device)">Modify Control</button></td>
+        <td><button title="Delete Building" class="DeleteButton"  (click)="toggleActive(device)">Toggle Status</button></td>
+      </tr>
+      </tbody>
+      </table>
+    </div>
+</div>
+  

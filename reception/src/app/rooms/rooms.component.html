@@ -1,0 +1,36 @@
+
+  <div class="container">
+    <app-intro></app-intro>
+    <h5 class="title" [ngStyle]="{'background-color':DarkColor}" id="rooms">Rooms</h5>
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+          <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+      </div>
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Add Building" (click)="addRoom()" class="AddButton" [ngStyle]="{'background-color': DarkColor }" >
+          <img src="./assets/image/plus.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; display:inline-block; margin: auto; text-align: center; font-size: smaller;">Add Room</span>
+      </div>
+
+    <div style="width: 100%; text-align: center; font-size: large; font-weight: bold;" [ngStyle]="{'color':DarkColor}" id="allRooms">All Rooms</div>
+    <div layout-gt-xs="column" class="FloorsRooms" >
+        <ul style="list-style-type: none; padding: 0px; margin: 0px;">
+          <li *ngFor="let floor of Floors ;let i=index;" [attr.data-index]="i" class="floorsItems">
+            <div >
+              <button style="margin-top: 1mm; width: 100%; text-align: left; padding: 4px; background-color: DimGray; color: white;"  type="button" >Floor No: {{floor.floorNumber}}</button>
+              <div  >
+                <ul style="list-style-type: none;" >
+                  <li *ngFor="let room of Rooms[i]" class="rooms">
+                      <app-room (click)="openRoomDialog(room)" [data]="room"></app-room>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+  </div>
+  

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the mark of the brand: a rounded square with a check -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#01D5FF"
+        android:pathData="M18,0h36a18,18 0 0 1 18,18v36a18,18 0 0 1 -18,18h-36a18,18 0 0 1 -18,-18v-36a18,18 0 0 1 18,-18z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M20,37 L31,48 L53,24"
+        android:strokeColor="#032238"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="7" />
+</vector>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Checkin Restaurant</string>
+    <string name="restaurant_title">Restaurant App</string>
+    <string name="restaurant_subtitle">Restaurant and coffee shop staff</string>
+</resources>

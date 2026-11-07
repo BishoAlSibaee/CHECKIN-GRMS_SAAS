@@ -1,0 +1,63 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color:white;" ><span style="color:white;" id="checkOu">Check Out</span> {{setRoomOrSuite(Reservation.RoomOrSuite)}}</h2>
+    <mat-dialog-content class="container2">
+                <h3 [ngStyle]="{'color': DarkColor }" id="guestIn">Guest Information </h3>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Name: {{Reservation.ClientFirstName}} {{Reservation.ClientLastName}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Mobile: {{Reservation.MobileNumber}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Additional Rooms: {{Reservation.AddRoomNumber}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">CheckIn: {{Reservation.StartDate}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Nights: {{Reservation.Nights}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">CheckOut: {{Reservation.EndDate}}</label><br>
+                <div  style="margin-top: 4mm ; display: inline-block; width: 100%;" *ngIf="suiteRoomsHidden">
+                    <h5 class="label" id="suiteRooms">Suite Rooms </h5>
+                    <ul style="list-style-type: none;" >
+                    <li *ngFor="let room of SuiteRooms ; index as i "  class="rooms">
+                        <app-small-room  [data]="room"></app-small-room>
+                    </li>
+                    </ul>
+                </div>
+                <div  style="margin-top: 4mm ; display: inline-block; width: 100%;" *ngIf="additionalRoomsHidden">
+                    <h5 class="label" id="additionalRooms">Additional Rooms </h5>
+                    <ul style="list-style-type: none;" >
+                    <li *ngFor="let room of AdditionalRooms ; index as i "  class="rooms">
+                        <app-small-room  [data]="room"></app-small-room>
+                    </li>
+                    </ul>
+                </div>
+                <div class="slector" *ngIf="restinvhidden">
+                    <label class="invoiceCaption" id="restaurantOrders">Restaurants Orders</label>
+                    <ul  style="list-style-type: none;">
+                    <li *ngFor="let invoice of RestaurantInvoices ;index as i" style="margin-bottom: 2mm;">
+                    <div class="invoices"><label>{{getFacility(invoice.Facility)}}</label><label>OrderNo: {{invoice.id}}</label><label>Room: {{invoice.room}}</label><label >{{convertMillisToDateAndTime(invoice.dateTime)}}</label><label>Total: {{invoice.total}}</label></div> 
+                    </li>
+                    </ul>
+                </div>
+                <div class="slector" [hidden]="lauinvhidden">
+                    <label class="invoiceCaption" id="laundryOrders">Laundry Orders</label>
+                    <ul  style="list-style-type: none;">
+                    <li *ngFor="let invoice of LaundryInvoices ;index as i">
+                    <div class="invoices"><label>{{getFacility(invoice.Facility)}}</label><label>OrderNo: {{invoice.id}}</label><label>Room: {{invoice.Room}}</label><label >{{convertMillisToDateAndTime(invoice.DateTime)}}</label><label>Total: {{invoice.Total}}</label></div>
+                    </li>
+                    </ul>
+                </div>
+                <div class="slector" *ngIf="othinvhidden">
+                    <label class="invoiceCaption" id="otherOrders">Other Orders</label>
+                    <ul  style="list-style-type: none; margin: 0; padding: 0;">
+                    <li *ngFor="let invoice of OtherInvoices ;index as i" style="margin: 0; padding: 0;">
+                    <div class="invoices" [ngStyle]="{'color': DarkColor }"><label>{{invoice.InvoiceType}}</label><label>InvoiceNumber{{invoice.InvoiceNumber}}</label><label>Room: {{invoice.Room}}</label><label >Date: {{invoice.Date}} </label><label>Total: {{invoice.Total}}</label><button type="button" class="cancelButton" (click)="cancelInvoice(invoice)" style="margin-left: 8px;">Cancel invoice</button></div>
+                    </li>
+                    </ul>
+                </div>
+                <div class="totalDiv">
+                    <label class="totalText"><span id="invoiceTotal">Invoices Total: </span> {{InvoicesTotal}}</label>
+                <!--<label style="margin-bottom: 3mm; width: 100%; ">Additional Rooms: {{Reservation.AddRoomNumber}}</label>
+                    <label style="margin-bottom: 3mm; width: 100%; ">CheckIn: {{Reservation.StartDate}}</label>
+                    <label style="margin-bottom: 3mm; width: 100%; ">Nights: {{Reservation.Nights}}</label>
+                    <label style="margin-bottom: 3mm; width: 100%; ">CheckOut: {{Reservation.EndDate}}</label>-->
+                </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button class="cancelButton" (click)="closeDialog()" style="margin-right: 5mm;" id="cancel">Cancel </button>
+        <button class="CheckoutButton " (click)="checkOutRoom()" ><span id="checkO">Check Out</span></button>
+    </mat-dialog-actions>
+</div>

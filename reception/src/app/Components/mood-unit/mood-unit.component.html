@@ -1,0 +1,8 @@
+<div class="container" [ngStyle]="{'background-color':getMoodBackground(),'color':getMoodFontColor()}">
+    <p style=" box-sizing: border-box; font-size: clamp(8px, 2vw, 12px); overflow: hidden; text-overflow:ellipsis; white-space: nowrap;">{{mood != null && mood.name != null ? mood.name : ""}}</p>
+    <div class="info">
+        <p style="flex: 1; font-size:small;">{{getMatchType(mood)}}</p>
+        <p style="flex: 1; font-size:small;">C: {{mood != null && mood.conditions != null ? mood.conditions.length : 0}}</p>
+        <p style="flex: 1; font-size:small;">A: {{mood != null && mood.actions != null ? mood.actions.length : 0}}</p>
+    </div>
+</div>

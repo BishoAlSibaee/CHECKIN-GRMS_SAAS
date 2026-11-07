@@ -1,0 +1,29 @@
+# secrets and local config
+.env
+*.key
+*.pem
+*.jks
+*.keystore
+keystore.properties
+local.properties
+google-services*.json
+server/storage/app/json/*
+!server/storage/app/json/.gitkeep
+# dependencies and build output
+node_modules/
+vendor/
+dist/
+build/
+.angular/
+.gradle/
+.idea/
+.kotlin/
+.cxx/
+*.apk
+*.aab
+# runtime
+*.log
+server/storage/logs/
+server/tools/staging/www/
+server/tools/staging/apk/
+.phpunit.result.cache

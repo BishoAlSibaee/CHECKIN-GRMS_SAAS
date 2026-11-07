@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- only the debug build: plain http to the server of the developer machine -->
+    <application
+        android:usesCleartextTraffic="true"
+        tools:targetApi="m">
+        <activity android:name=".Activities.RoomManagerPreview" android:exported="true" android:theme="@style/Theme.Test" />
+        <activity android:name=".Activities.LayoutPreview" android:exported="true" android:theme="@style/Theme.Test" />
+        <activity android:name=".Activities.DialogsPreview" android:exported="true" android:theme="@style/Theme.Test" />
+        <activity android:name=".Activities.RoomsPreview" android:exported="true" android:theme="@style/Theme.Test" />
+    </application>
+</manifest>

@@ -1,0 +1,13 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;" id="setCheckout"><!--Set CheckOut Mode Duration--></h2>
+    <mat-dialog-content class="container2">
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="currentCheckoutModeDuration"><!--Current CheckOut Mode Duration : --></label><br>
+        <label class="CurrentTemp">{{CurrentDuration}} <span id="minutes"><!--Minutes--></span></label><br>
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterNewDurationInMinutes"><!--Enter New Duration In Minutes--></label><br>
+        <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1" [(ngModel)]="NewDuration" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()" style="margin-right: 5mm;" id="cancel"><!--Cancel--> </button>
+    <button class="SetButton" (click)="SetDuration()" ><span id="set"><!--Set Duration--></span></button>
+    </mat-dialog-actions>
+</div>

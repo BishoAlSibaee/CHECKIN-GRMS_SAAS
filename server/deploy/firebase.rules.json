@@ -1,0 +1,101 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "$hotel": {
+      "Rooms": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel",
+        "$building": {
+          "$floor": {
+            "$room": {
+              "message": {
+                ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin')"
+              },
+              "loading": {
+                ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin')"
+              },
+              "$field": {
+                ".read": "auth != null && auth.token.kind === 'guest' && auth.token.hotel === $hotel && now < auth.token.until && auth.token.rooms[$room] === true && $field.matches(/^(Cleanup|Laundry|DND|Checkout|RoomService|RoomServiceText|SOS|Buttons|Restaurant|roomStatus|temp|ClientMessage)$/)",
+                ".write": "auth != null && auth.token.kind === 'guest' && auth.token.hotel === $hotel && now < auth.token.until && auth.token.rooms[$room] === true && $field.matches(/^(Cleanup|Laundry|DND|Checkout|RoomService|RoomServiceText|SOS|ClientMessage)$/)"
+              },
+              ".read": "auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until",
+              ".write": "auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until",
+              "Buttons": {
+                ".read": "auth != null && auth.token.kind === 'guest' && auth.token.hotel === $hotel && now < auth.token.until && auth.token.rooms[$room] === true",
+                ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer')"
+              }
+            }
+          }
+        }
+      },
+      "Devices": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin') || (auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin') || (auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        "$room": {
+          ".read": "auth != null && auth.token.kind === 'guest' && auth.token.hotel === $hotel && now < auth.token.until && auth.token.rooms[$room] === true",
+          ".write": "auth != null && auth.token.kind === 'guest' && auth.token.hotel === $hotel && now < auth.token.until && auth.token.rooms[$room] === true"
+        }
+      },
+      "DevicesData": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin') || (auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        "$room": {
+          ".read": "(auth != null && auth.token.kind === 'guest' && auth.token.hotel === $hotel && now < auth.token.until && auth.token.rooms[$room] === true) || (auth != null && auth.token.kind === 'guest' && auth.token.hotel === $hotel && now < auth.token.until && $room.matches(/^(Elevator|Parking)/))"
+        },
+        ".write": "auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))"
+      },
+      "Moods": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin') || (auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer')"
+      },
+      "MoodsManagement": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin') || (auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin') || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))"
+      },
+      "CardIssuers": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin')",
+        ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin')"
+      },
+      "ServerDevices": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin') || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        "$name": {
+          ".read": "auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until",
+          ".write": "auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until && auth.token.name === $name",
+          "command": {
+            ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin' || auth.token.dept === 'Installer')"
+          }
+        }
+      },
+      "ServiceUsers": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin')",
+        "$job": {
+          "control": {
+            ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && auth.token.job === $job"
+          }
+        }
+      },
+      "ProjectVariables": {
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel || (auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until)",
+        ".write": "auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until"
+      },
+      "Monitoring": {
+        ".read": "(auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        ".write": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin' || auth.token.dept === 'Installer')"
+      },
+      "EventLog": {
+        ".indexOn": [
+          "time"
+        ],
+        ".read": "auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin' || auth.token.dept === 'Installer')",
+        ".write": "(auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Reception' || auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))"
+      },
+      "DevicesControls": {
+        ".read": "(auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        ".write": "(auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))"
+      },
+      "Templates": {
+        ".read": "(auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))",
+        ".write": "(auth != null && auth.token.kind === 'device' && auth.token.hotel === $hotel && now < auth.token.until) || (auth != null && auth.token.kind === 'staff' && auth.token.hotel === $hotel && (auth.token.dept === 'Admin' || auth.token.dept === 'Installer'))"
+      }
+    }
+  }
+}

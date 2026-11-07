@@ -1,0 +1,28 @@
+<div [ngStyle]="{'background-color': DarkColor }" >
+    <h5 mat-dialog-title style="color:white;" id="addClient"><!--Add Client--></h5>
+            <mat-dialog-content class="container2">
+                    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterFirstName"><!--Enter First Name--></label>
+                    <input class="input" [ngStyle]="{'color': DarkColor }" type="text" placeholder="first name" [(ngModel)]="firstName" [ngModelOptions]="{standalone: true}"><br>
+                    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterLastName"><!--Enter Last Name--></label>
+                    <input class="input" [ngStyle]="{'color': DarkColor }" type="text" placeholder="last name"  [(ngModel)]="lastName" [ngModelOptions]="{standalone: true}"><br>
+                    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterMobileNumber"><!--Enter Mobile Number--></label><br>
+                    <!-- <p style="display: inline; font-weight: bold; width: 20%;" [ngStyle]="{'color': DarkColor }">05 </p> -->
+                    <input style="width:80%" [ngStyle]="{'color': DarkColor }" type="text" placeholder="mobile"  min="10" max="10" [(ngModel)]="mobile" [ngModelOptions]="{standalone: true}"><br>
+                    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterEmail"><!--Enter Email--></label>
+                    <input class="input" [ngStyle]="{'color': DarkColor }" type="email" placeholder="email"  [(ngModel)]="email" [ngModelOptions]="{standalone: true}"><br>
+                    
+                    <div class="slector">
+                        <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectIdType"><!--Select Id Type--></label><br>
+                        <select [ngStyle]="{'color': DarkColor }" id="exampleSelect1" [(ngModel)]="IdType" [ngModelOptions]="{standalone: true}">
+                        <option [ngStyle]="{'color': DarkColor }" *ngFor="let Idtype of IdTypes ;index as i">{{Idtype}}</option>
+                        </select>
+                    </div>
+
+                    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterIdNumber"><!--Enter Id Number--></label>
+                    <input class="input" [ngStyle]="{'color': DarkColor }" type="number" placeholder="id" min="1" [(ngModel)]="IdNumber" [ngModelOptions]="{standalone: true}"><br>
+            </mat-dialog-content>
+                    <mat-dialog-actions>
+                        <button class="cancelButton" (click)="closeDialog()" style="margin-right: 5mm;" id="cancelcancel"><!--Cancel--></button>
+                        <button class="AddButton" (click)="addClient()" ><span id="addadd"><!--Add Client--></span></button>
+                    </mat-dialog-actions>
+</div>

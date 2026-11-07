@@ -1,0 +1,8 @@
+{
+  "subDomain": "demo",
+  "domain": "localhost",
+  "apiBase": "http://localhost:8000",
+  "hotelSlug": "demo",
+  "hotel": "demo",
+  "hotelId": "1"
+}

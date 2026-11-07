@@ -1,0 +1,92 @@
+<div class="container">
+  <app-intro></app-intro>
+    <h5 style="margin-top: 10px; text-align: center; color: white; font-weight: bolder; padding-top: 10px; padding-bottom: 10px; border-radius: 10px;" [ngStyle]="{'background-color':DarkColor}" id="searchDoorOpensByRoom"><!--Search Door Opens By Room--></h5>
+    <div class="InneerContainer">
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+          <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+      </div>
+      <div *ngIf="forPrint" style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" printSectionId="printingArea" ngxPrint>
+          <img src="./assets/image/printer.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Print</span>
+      </div>
+      <div style="border-style: solid; margin-top: 10px; border-width: 2px; padding:10px; border-radius: 10px;" [ngStyle]="{'border-color':DarkColor}" >
+        <mat-form-field  appearance="fill" class="datePicker">
+          <mat-label id="selectStartD" aria-placeholder="select date" >Select Start Date</mat-label>
+          <input matInput  [matDatepicker]="picker1" placeholder="select date" [(ngModel)]="RoomselectedStartDate">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1 color="primary"></mat-datepicker>
+        </mat-form-field>
+  
+        <mat-form-field  appearance="fill" class="datePicker">
+          <mat-label id="selectEndD" aria-placeholder="select date" >Select End Date</mat-label>
+          <input matInput [matDatepicker]="picker2" placeholder="select date" [(ngModel)]="RoomselectedEndDate">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2 color="primary"></mat-datepicker>
+        </mat-form-field>
+  
+  
+        <div class="slector">
+          <label style="margin-bottom: 5px; width: 100%; " for="exampleSelect1" id="selectBuilding"><!--Select Building--></label><br>
+          <select style="margin-bottom: 5px; width: 100%; " (change)="onSelectBuilding_Room()" [(ngModel)]="BUILDING" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let building of Buildings ;index as i" [ngValue]="building">{{building.buildingName}}</option>
+          </select>
+        </div>
+  
+        <div class="slector">
+          <label style="margin-bottom: 5px; width: 100%; " for="exampleSelect1" id="selectFloor"><!--Select Floor--></label><br>
+          <select style="margin-bottom: 5px; width: 100%;" (change)="onSelectFloor_Room()" id="exampleSelect1" [(ngModel)]="FLOOR" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let floor of RoomFloors ;index as i" [ngValue]="floor">{{floor.floorNumber}}</option>
+          </select>
+        </div>
+  
+        <div class="slector">
+          <label style="margin-bottom: 5px; width: 100%; " for="exampleSelect1" id="selectRoom"><!--Select Room--></label><br>
+          <select style="margin-bottom: 5px; width: 100%;"  id="exampleSelect1" [(ngModel)]="RoomRoom" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let room of Rooms ;index as i" [ngValue]="room">{{room.RoomNumber}}</option>
+          </select>
+        </div>
+        <button (click)="getDoorOpensByRoom()"  style="width: 100%; margin-top: 5px; border-radius: 10px; color: white;" [ngStyle]="{'background-color': DarkColor }" id="get">GET</button>
+      </div>
+  
+        
+        
+
+        <div id="printingArea" style="border-style: solid; border-width: 2px; padding:10px; border-radius: 10px; margin-top: 10px; margin-bottom: 10px;" [ngStyle]="{'border-color':DarkColor}" >
+          <p style="font-size: x-large; margin-top: 10px; " *ngIf="forPrint">Door Opens By Room</p>
+          <p style="padding: 0px; margin: 0px;" *ngIf="forPrint">From: {{this.startTime}}</p>
+          <p style=" padding: 0px; margin: 0px;" *ngIf="forPrint">To: {{this.endTime}}</p>
+
+          <p  *ngIf="noOrders" style="margin: auto; color: gray; font-size: large; margin-top: 10px;"> No Opens </p>
+
+          <div *ngIf="serviceordershidden">Door Opens</div>
+
+            <table  class="resultsTable" >
+              <thead [ngStyle]="{'background-color':DarkColor}" style="color: white;">
+              <th>Name</th>
+              <th>JNum</th>
+              <th>Department</th>
+              <th>Date</th>
+              <th>Time</th>
+            </thead>
+              <tr *ngFor="let open of Opens" id="row">
+    
+                  <td>{{ open.Name }} </td>
+                  <td>{{ open.JNum }}</td>
+                  <td>{{ open.Department }}</td>
+                  <td>{{ open.Date }} </td>
+                  <td>{{  open.Time  }} </td>
+                
+              </tr>
+            </table>
+        
+          <div *ngIf="serviceordershidden">
+            Total Opens : {{TotalOpens}}
+          </div>
+        </div>
+      </div>
+  </div>

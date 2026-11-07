@@ -1,0 +1,30 @@
+<!-- <div class="containerr"  [ngStyle]="{'border-color': setRoomColor(Rooms.roomStatus) , 'background-color' : setBodyColor(Rooms.roomStatus)}">
+    <img src="./assets/image/soswarning.gif" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; margin-left: 0px;" [ngStyle]="{'display':setSosWarning(Rooms.SOS)}">
+    <div class="number" [ngStyle]="{'background-color': setRoomColor(Rooms.roomStatus)}"> {{Rooms.RoomNumber}} </div> 
+    <img src={{setRoomIcon(Rooms.dep)}} [ngStyle]="{'display': setIconNoActionRoom(Rooms.dep)}" class="icon">
+</div> -->
+
+<div class="containerr" id="{{'rooms'+Rooms.id}}"  [ngStyle]="{'border-color': setRoomColor(Rooms.roomStatus) , 'background-color' : setRoomColor(Rooms.roomStatus) , 'box-shadow' : setSelected(Rooms.selected)}">
+    <img src="./assets/image/soswarning.gif" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; margin-left: 0px;" [ngStyle]="{'display':setSosWarning(Rooms.SOS)}">
+    <div [ngStyle]="{'background-image': setGradient(Rooms)}" style="float: right;  width: 1.2cm; height: 60%; margin: 0px; ">
+        <img src={{setRoomIcon(Rooms.dep)}} [ngStyle]="{'display': setIconNoActionRoom(Rooms.dep)}"  class="icon">
+    </div>
+    <div class="loader" [ngStyle]="{'display': setLoadingHidden(Rooms)}"></div>
+
+    <div class="number" [ngStyle]="{'background-color': setRoomColor(Rooms.roomStatus)}">
+         {{Rooms.RoomNumber}}<br>
+        <div style="float: left; font-size: small; margin-left: 5px;">
+        {{Rooms.RoomType}}
+        </div>
+        <p class="clientIn" [ngStyle]="{'color':setClientinTextColor(Rooms),'display':setGuestInVisible(Rooms)}">{{setClientIcIcon(Rooms)}}</p>
+    </div> 
+        <div class="popuptext" id="myPopup" *ngIf="hideOrShowMessage(Rooms)" [ngStyle]="{'color': messageColor(Rooms.message)}">{{message}}<img src={{setMessageIcon(Rooms.message)}} style="width:10px; height:10px; display: inline; margin-left: 5px;"></div>
+    
+    <div [ngStyle]="{'background-image': setLowerGradient(Rooms)}" style="width: 100%; height: 0.9cm; margin-top: 31px;">
+        <img class="doorIcon"  [ngStyle]="{'display': setDoorIcon(Rooms)}" src="./assets/image/doors.png" title="door is open">
+        <img class="powerIcon" [ngStyle]="{'display':setPowerIcon(Rooms)}" src={{setPowerIconImage(Rooms)}} title="power status">
+        <img class="screen"    [ngStyle]="{'display':setScreen(Rooms)}"    src="./assets/image/screen.png" title="room has screen">
+        <img class="batteryIcon" [ngStyle]="{'display':setBatteryVisibility(Rooms)}" src="../assets/image/low_battery.png" title="battery warning">
+        <p  class="online" [ngStyle]="{'color':setOnlineTextColor(Rooms.online)}">{{setRoomOnline(Rooms.online)}}</p>
+    </div>  
+</div>

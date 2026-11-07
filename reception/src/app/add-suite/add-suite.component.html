@@ -1,0 +1,49 @@
+
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;" id="addSuite"><!--Add Suite--></h2>
+    <mat-dialog-content class="container2">
+    
+    <div  class="slector" >
+        <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectBuilding"><!--Select Building--></label><br>
+        <select class="input" [ngStyle]="{'color': DarkColor }" (change)="onSelectBuilding()" [(ngModel)]="Building" [ngModelOptions]="{standalone: true}">
+          <option *ngFor="let building of Buildings ;index as i">{{building.buildingName}}</option>
+        </select>
+    </div>
+
+    <div  class="slector" >
+        <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectFloor"><!--Select Floor--></label><br>
+        <select class="input" [ngStyle]="{'color': DarkColor }" (change)="onSelectFloor()" id="exampleSelect1" [(ngModel)]="Floor" [ngModelOptions]="{standalone: true}">
+          <option *ngFor="let floor of Floors ;index as i">{{floor.floorNumber}}</option>
+        </select>
+    </div>
+
+    <div class="form-group"  >
+      <ul style="list-style-type: none;" >
+        <li *ngFor="let room of Rooms ; index as i "  class="rooms">
+            <app-small-room (click)="selectRoom(room)" [data]="room"></app-small-room>
+        </li>
+      </ul>
+    </div>
+    <div class="form-group">
+      <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1"></label><br>
+    </div>
+
+    <div style="display: inline-block; width: 100%;">
+      <label class="label" [ngStyle]="{'color': DarkColor }" id="selectedRooms"><!--Selected Rooms--></label>
+      <ul style="list-style-type: none;" >
+        <li *ngFor="let room of SelectedRooms ; index as i "  class="rooms">
+            <app-small-room (click)="deleteRoom(i)" [data]="room"></app-small-room>
+        </li>
+      </ul>
+    </div><br>
+
+    <div style="display: inline-block; width: 100%;">
+      <label class="label" [ngStyle]="{'color': DarkColor }" id="enterSuiteNumber"><!--Enter Suite Number--></label><br>
+      <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1" max="100" [(ngModel)]="newSuiteNumber" [ngModelOptions]="{standalone: true}"><br>
+    </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()" id="cancel"><!--Cancel--></button>
+    <button class="SetButton" (click)="goAddSuite()" ><span id="add"><!--Add Suite--></span></button>
+    </mat-dialog-actions>
+</div>

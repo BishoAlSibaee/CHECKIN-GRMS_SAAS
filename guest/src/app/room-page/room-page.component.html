@@ -1,0 +1,40 @@
+<div>
+    <nav class="toolbar">
+        <img class="logo" alt="Logo" src="{{LOGO}}" />
+        <span class="hotelName">{{HotelName}}</span>
+        <div style="flex: 1;"></div>
+        <button class="language" *ngIf="stage == 'active'" (click)="rateStay()">&#9733;</button>
+        <button class="language" (click)="shareLink()">Share</button>
+        <button class="language" (click)="setLanguageArabic()">عربي</button>
+        <button class="language" (click)="setLanguageEnglish()">English</button>
+    </nav>
+
+    <div>
+        <div class="guestData">
+            <h5 class="guestDataText">{{welcome}} {{GuestName}}</h5>
+            <p  class="guestDataText">{{reservationNumber}} {{ReservationNumber}}</p>
+            <p  class="guestDataText">{{checkin}} : {{Checkin}}</p> 
+            <p  class="guestDataText">{{checkout}} : {{Checkout}}</p>
+            <div class="loadingBox">
+                 <div class="loading-spinner"[ngStyle]="{'opacity':loading}">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+        <div class="guestData" *ngIf="stage == 'upcoming'" style="text-align: center; padding: 20px;">
+            <h5 class="guestDataText">{{ texts.getText('upcomingTitle', lang()) }}</h5>
+            <p class="guestDataText">{{ texts.getText('room', lang()) }} {{ upcomingRooms }}</p>
+            <p class="guestDataText">{{ texts.getText('upcomingText', lang()) }} {{ activatesText }}</p>
+        </div>
+        <br>
+        <div class="roomsBody" *ngIf="stage == 'active'">
+            <mat-tab-group (selectedTabChange)="roomTabClick($event)" [color]="tabColor" [backgroundColor]="xxx" style="width: 100%; height: 100%; display: block; ">
+                <mat-tab style="width: 100%; height: 100%; display: block;" *ngFor="let room of ROOMs">
+                <ng-template mat-tab-label style="color: #001e3d;">{{_room}} {{room.RoomNumber}}</ng-template>
+                <app-room #x [data]="room"></app-room>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+        <br>
+    </div>
+</div>

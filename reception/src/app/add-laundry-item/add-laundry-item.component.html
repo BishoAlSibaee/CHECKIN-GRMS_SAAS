@@ -1,0 +1,27 @@
+
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h5 mat-dialog-title style="color: white;"><span style="color: white;" id="addItemTo"><!--Add Item To--></span> {{Laundry.Name}}</h5>
+    <mat-dialog-content class="container2">
+          <div class="form-group">
+            <label for="exampleInputEmail1" id="itemName" class="label" [ngStyle]="{'color': DarkColor }"><!--Item Name--></label>
+            <input type="email" class="form-control" class="input" [ngStyle]="{'color': DarkColor }" [(ngModel)]="name" [ngModelOptions]="{standalone: true}">
+          </div>
+
+          <div class="form-group">
+            <label for="exampleInputEmail1" id="priceWVat" class="label" [ngStyle]="{'color': DarkColor }"><!--Price--></label>
+            <input type="email" class="form-control" class="input" [ngStyle]="{'color': DarkColor }" [(ngModel)]="Price" [ngModelOptions]="{standalone: true}">
+          </div>
+          
+          <div class="form-group">
+            <label for="exampleInputFile" id="selectItemImage" class="label" [ngStyle]="{'color': DarkColor }"><!--File input--></label><br>
+            <input type="file" (change)="onfileselected($event)" style="margin-bottom: 10px;" name="file" class="form-control-file" id="exampleInputFile" aria-describedby="fileHelp" >
+          </div>
+        </mat-dialog-content>
+        <mat-dialog-actions>
+          <button (click)="closeDialog()" class="cancelButton" id="cancel"><!--Cancel--></button>
+          <button  type="button" (click)="goAddLaundryItem()" class="SetButton"><span id="add"><!--Add Item To--></span> {{Laundry.Name}}</button>
+        </mat-dialog-actions>
+</div>
+
+
+

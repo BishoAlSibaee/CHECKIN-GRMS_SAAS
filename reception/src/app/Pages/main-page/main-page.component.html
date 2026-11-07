@@ -1,0 +1,1344 @@
+<html>
+
+<head>
+  <meta name=”viewport” content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body
+  style="width: 100%; height: 100%; box-sizing: border-box; position: absolute; top: 0; left: 0; margin: 0; padding: 0;">
+
+  <div style="width:100%; min-height:100vh; box-sizing: border-box;">
+
+    <!-- a hotel linked to a PMS: its reservations are managed there -->
+    <div *ngIf="pmsLinked" id="pmsBanner"
+      style="position: fixed; top: 0; left: 0; width: 100%; z-index: 2000; box-sizing: border-box; background-color: #0d47a1; color: white; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: bold;">
+      Reservations are managed from the PMS: booking, extending, check-out and room moves are done there.
+    </div>
+
+    <!-- room details section start -->
+    <div [hidden]="RoomStatusHidden" [ngStyle]="{'background-color': DarkColor }"
+      style="width: 24vw; overflow-y: scroll; direction: rtl; position: fixed; padding: 10px; box-sizing: border-box;"
+      id="l">
+      <div style="display: flex; justify-content: center; align-items: center;">
+        <img src="./assets/image/web_intro_logo.png" style=" width:130px; height: 45px; display: block;">
+      </div>
+      <div style="width: 100%; display: flex; justify-content: center; align-items: center;">
+        <span style="font-size: x-small; color: white; text-align: center;"
+          [ngStyle]="{'background-color': DarkColor }">
+          <img src="./assets/image/web_page_icon.png" style="width: 15px; height: 15px; margin-right: 2px;">
+          CHECKIN V2
+          <span style="font-size: large; padding: 0px;"> ® </span>
+          Produced By RATCO</span>
+      </div>
+
+      <div [ngStyle]="{'display': selectedRoomHidden , 'border-color':setRoomBodyColor() }"
+        style="margin-top: 2mm; margin-bottom: 5mm; border: solid  2px ; background-color: white; border-radius: 10px 10px 5px 5px; transition: all 0.5s ease-in-out; direction: ltr; box-sizing: border-box;">
+        <div [ngStyle]="{'background-color' : setRoomBodyColor()}"
+          style="color: white; text-align: center; padding: 5px; border-radius: 5px 5px 0 0 ; transition: all 0.5s ease-in-out; box-sizing: border-box;">
+          ROOM
+          {{selectedRoom.RoomNumber}}
+        </div>
+
+        <!-- orders icons start -->
+        <ul *ngIf="guestInfo"
+          style="list-style-type:none; width: 100%; margin: auto; padding: 5px; display: block; height: 30px; box-sizing: border-box;">
+          <li style=" float: left;" [hidden]="cleanupIcon">
+            <div style=" padding: 0mm; margin: 0mm;">
+              <img src="./assets/image/cleanup_btn_on.png" style="width: 30px; height: 30px; padding: 1px;" />
+            </div>
+          </li>
+          <li style=" float: left;" [hidden]="checkoutIcon">
+            <div style=" padding: 0mm; margin: 0mm;">
+              <img src="./assets/image/checkout_on.png" style="width: 30px; height: 30px; padding: 1px;" />
+            </div>
+          </li>
+          <li style=" float: left;" [hidden]="roomserviceIcon">
+            <div style=" padding: 0mm; margin: 0mm;">
+              <img src="./assets/image/towels_on.png" style="width: 30px; height: 30px; padding: 1px;" />
+            </div>
+          </li>
+          <li style=" float: left;" [hidden]="sosIcon">
+            <div style=" padding: 0mm; margin: 0mm;">
+              <img src="./assets/image/sos_on.png" style="width: 30px; height: 30px; padding: 1px;" />
+            </div>
+          </li>
+          <li style=" float: left;" [hidden]="laundryIcon">
+            <div style=" padding: 0mm; margin: 0mm;">
+              <img src="./assets/image/laundry_btn_on.png" style="width: 30px; height: 30px; padding: 1px;" />
+            </div>
+          </li>
+          <li style=" float: left;" [hidden]="restaurantIcon">
+            <div style=" padding: 0mm; margin: 0mm;">
+              <img src="./assets/image/restaurant_on.png" style="width: 30px; height: 30px; padding: 1px;" />
+            </div>
+          </li>
+          <li style=" float: left;" [hidden]="dndIcon">
+            <div style=" padding: 0mm; margin: 0mm;">
+              <img src="./assets/image/dnd_active.png" style="width: 30px; height: 30px; padding: 1px;" />
+            </div>
+          </li>
+          <p id="noOrders" style="font-size: small; margin-left: 10px; margin-top: 10px;"
+            [ngStyle]="{'display': roomOrders,'color':DarkColor}">
+            No Orders
+          </p>
+        </ul>
+        <!-- orders icons end -->
+
+        <!-- room sections start -->
+        <div>
+          <!-- guest info start -->
+          <div class="guestInfo" *ngIf="guestInfo" [ngStyle]="{'background-color': LightColor }">
+            <mat-accordion style="margin-top: 5px; width: 100%;">
+              <mat-expansion-panel [expanded]="1" [ngStyle]="{'background-color' : LightColor}">
+                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                  <mat-panel-title style="font-size:small; color: white;">
+                    <div class="RoomDevicesInfo" [ngStyle]="{'background-color' : setRoomBodyColor()}" id="guestInfo00">
+                      {{setGuestInfoTranslation()}}</div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div style="font-size: medium; text-align: center; font-weight: bold;">
+                  <span>{{SelectedRoomReservation.ClientFirstName}} {{SelectedRoomReservation.ClientLastName}}</span>
+                </div>
+                <div style="display: flex;">
+                  <span id="checkin" class="CLientInfoCell">CheckIn</span>
+                  <span class="CLientInfoCell"> {{SelectedRoomReservation.StartDate}}</span><br>
+                </div>
+                <div style="display: flex;">
+                  <span id="nights" class="CLientInfoCell">Nights:</span>
+                  <span class="CLientInfoCell"> {{SelectedRoomReservation.Nights}}</span><br>
+                </div>
+                <div style="display: flex;">
+                  <span id="checkout" class="CLientInfoCell">CheckOut:</span>
+                  <span class="CLientInfoCell"> {{SelectedRoomReservation.EndDate}}</span><br>
+                </div>
+                <div style="display: flex;">
+                  <span id="roomNumber" class="CLientInfoCell">Room</span>
+                  <span class="CLientInfoCell"> {{SelectedRoomReservation.RoomNumber}}</span><br>
+                </div>
+                <div style="display: flex;">
+                  <span id="additionalRooms" class="CLientInfoCell">Additional Rooms</span>
+                  <span class="CLientInfoCell">{{getAdditionalRooms(SelectedRoomReservation.AddRoomNumber)}}</span>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+          <!-- guest info end -->
+
+          <!-- guest info start -->
+          <div class="guestInfo" *ngIf="cardIssuersVisibility" [ngStyle]="{'background-color': LightColor }">
+            <mat-accordion style="margin-top: 5px; width: 100%;">
+              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
+                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                  <mat-panel-title style="font-size:small; color: white;">
+                    <div class="RoomDevicesInfo" [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                      {{getTranslation("card")}}</div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="OrderButtonsRow">
+                  <button class="OrderButton" (click)="issueCard()">
+                    <img style="width: 25px; height: 25px;" src="./assets/image/card.png">
+                    <p class="OrderButtonText">{{getTranslation("issueCard")}}</p>
+                  </button>
+                  <button class="OrderButton" (click)="readCard()">
+                    <!-- <img class="OrderButtonIcon" src="./assets/image/card.png"> -->
+                    <mat-icon>badge</mat-icon>
+                    <p class="OrderButtonText">{{getTranslation("readCard")}}</p>
+                  </button>
+                  <button class="OrderButton" (click)="cancelCard()">
+                    <!-- <img class="OrderButtonIcon" src="./assets/image/card.png"> -->
+                    <mat-icon>credit_card_off</mat-icon>
+                    <p class="OrderButtonText">{{getTranslation("cancelCard")}}</p>
+                  </button>
+                </div>
+                <div class="OrderButtonsRow">
+                  <mat-progress-spinner style="width: 20px; height: 20px; margin: auto; text-align: center;"
+                    *ngIf="getLoading(cardIssuer)" mode="indeterminate"></mat-progress-spinner>
+                </div>
+                <div class="OrderButtonsRow">
+                  <p style="font-size: large;">{{getActionResult()}}</p>
+                </div>
+                <div class="OrderButtonsRow">
+                  <p style="font-size: large; color: red;">{{cardIssuer.action_error}}</p>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+          <!-- guest info end -->
+
+          <!-- devices info start -->
+          <div class="guestInfo" [ngStyle]="{'background-color': LightColor }"
+            style="transition: all 0.5s ease-in-out;">
+            <mat-accordion style="margin-top: 5px; width: 100%;">
+              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
+                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}"
+                  style="margin-bottom: 5px;">
+                  <mat-panel-title style="font-size:small; color: white;">
+                    <div class="RoomDevicesInfo" [ngStyle]="{'background-color' : setRoomBodyColor()}"
+                      id="roomDevicesInfo"></div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div style="width: 100%; margin: auto;">
+                  <!-- Door Sensor & Lock start -->
+                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setDoorDataVisibility()">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                        <mat-panel-title style="font-size:small; color: white;">
+                          Door
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+                      <div style="display: flex; margin-top: 5px;" *ngIf="setDoorSensorVisibility()">
+                        <span class="CLientInfoCell">{{translateDoorStatus()}}</span>
+                        <span class="CLientInfoCell">{{setDoorStatus(selectedRoom.doorStatus)}}</span><br>
+                      </div>
+                      <div id="doorSensorBatteryDiv"
+                        [ngStyle]="{'display':setlockBatteryVisibility(selectedRoom.doorSensorBattery)}"
+                        *ngIf="setDoorSensorVisibility()">
+                        <span class="CLientInfoCell">{{translateDoorSensorBattery()}}</span>
+                        <span class="CLientInfoCell">
+                          {{setDoorSensorBattery(selectedRoom.doorSensorBattery)}}</span><br>
+                      </div>
+                      <div id="lockBatteryDiv"
+                        [ngStyle]="{'display':setlockBatteryVisibility(selectedRoom.lockBattery)}"
+                        *ngIf="setLockControlVisibility()">
+                        <span class="CLientInfoCell">{{translateLockBattery()}}</span>
+                        <span class="CLientInfoCell"> {{setLockBattery(selectedRoom.lockBattery)}}</span><br>
+                      </div>
+                      <button type="button" class="OrderButton" style="width: 100%;" (click)="openDoor()"
+                        *ngIf="setLockControlVisibility()">{{getDoorOpenTranslation()}}</button>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                  <!-- Door Sensor & Lock end -->
+
+                  <!-- Power start -->
+                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setPowerVisibility()">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                        <mat-panel-title style="font-size:small; color: white;">
+                          Power
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+                      <div style="display: flex;">
+                        <span class="CLientInfoCell" id="power"></span>
+                        <span class="CLientInfoCell"> {{setDevicesStatus(selectedRoom.powerStatus)}}</span><br>
+                      </div>
+                      <div style="width: 100%; height: fit-content; display: flex;">
+                        <button type="button" class="OrderButton" (click)="powerOffRoom()"><img
+                            src="./assets/image/power_off.png" style="width:20px;height: 20px;">
+                          <p style="font-size:smaller;">{{translatePowerOff()}}</p>
+                        </button>
+                        <button type="button" class="OrderButton" (click)="powerOnByCard()" *ngIf="powerSaver"><img
+                            src="./assets/image/card.png" style="width:20px;height: 20px;">
+                          <p style="font-size:smaller;">{{translatePowerByCard()}}</p>
+                        </button>
+                        <button type="button" class="OrderButton" (click)="powerOn()"><img
+                            src="./assets/image/power.png" style="width:20px;height: 20px;">
+                          <p id="powerOn" style="font-size:smaller;">{{translatePowerOn()}}</p>
+                        </button>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                  <!-- Power end -->
+
+                  <!-- Shutter start -->
+                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setShutterVisibility()">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                        <mat-panel-title style="font-size:small; color: white;">
+                          Shutter
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+                      <div style="display: flex;">
+                        <span class="CLientInfoCell" id="power"><!--Power--></span>
+                        <span class="CLientInfoCell"> {{setShutterStatus(SelectedRoomDevices.shutter)}}</span><br>
+                      </div>
+                      <div style="width: 100%; height: fit-content; display: flex;">
+                        <button type="button" class="OrderButton"
+                          (click)="shutterOpen()"><mat-icon>roller_shades</mat-icon>
+                          <p style="font-size:smaller;">Open</p>
+                        </button>
+                        <button type="button" class="OrderButton"
+                          (click)="shutterClose()"><mat-icon>blinds_closed</mat-icon>
+                          <p style="font-size:smaller;">Close</p>
+                        </button>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                  <!-- Shutter end -->
+
+                  <!-- Curtain start -->
+                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setCurtainVisibility()">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                        <mat-panel-title style="font-size:small; color: white;">
+                          Curtain
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+                      <div style="display: flex;">
+                        <span class="CLientInfoCell" *ngIf="curtainBtnHidden">{{translateCurtainStatus()}}</span>
+                        <span class="CLientInfoCell"
+                          *ngIf="curtainBtnHidden">{{SelectedRoomDevices.curtain.control}}</span><br>
+                      </div>
+                      <button type="button" *ngIf="curtainBtnHidden" class="OrderButton"
+                        (click)="openCurtain()"><mat-icon>curtains</mat-icon>
+                        <p style="font-size:smaller;">{{translateOpenCurtain()}}</p>
+                      </button>
+                      <button type="button" *ngIf="curtainBtnHidden" class="OrderButton"
+                        (click)="closeCurtain()"><mat-icon>curtains_closed</mat-icon>
+                        <p style="font-size:smaller;">{{translateCloseCurtain()}}</p>
+                      </button>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                  <!-- Curtain end -->
+
+                  <!-- AC start -->
+                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setACVisibility()">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
+                        <mat-panel-title style="font-size:small; color: white;">
+                          AC
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+                      <div style="display: flex;">
+                        <span class="CLientInfoCell" *ngIf="setRoomTempVisibility(selectedRoom)"
+                          id="temperature">{{getTempTranslation()}}</span>
+                        <span class="CLientInfoCell"
+                          *ngIf="setRoomTempVisibility(selectedRoom)">{{selectedRoom.temp}}</span>
+                      </div>
+                      <div style="width: 100%; height: fit-content; display: flex;" *ngIf="setAcControlVisibility()">
+                        <button type="button" class="OrderButton" (click)="acOnOff()"><mat-icon>ac_unit</mat-icon>
+                          <p style="font-size:smaller;">{{translateAcPower()}}</p>
+                        </button>
+                        <button type="button" class="OrderButton"
+                          (click)="acTempUp()"><mat-icon>arrow_drop_up</mat-icon>
+                          <p style="font-size:smaller;">{{translateAcUp()}}</p>
+                        </button>
+                        <button type="button" class="OrderButton"
+                          (click)="acTempDown()"><mat-icon>arrow_drop_down</mat-icon>
+                          <p style="font-size:smaller;">{{translateAcDown()}}</p>
+                        </button>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                  <!-- AC end -->
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+          <!-- devices info end -->
+
+          <!-- send message start -->
+          <div class="guestInfo" [ngStyle]="{'background-color': LightColor }"
+            style="transition: all 0.5s ease-in-out;">
+            <mat-accordion style="margin-top: 5px; width: 100%;">
+              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
+                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}"
+                  style="margin-bottom: 5px;">
+                  <mat-panel-title style="font-size:small; color: white;">
+                    <div [ngStyle]="{'background-color' : setRoomBodyColor()}"
+                      style="font-size:medium; color: #ffffff; padding: 2mm; transition: all 0.5s ease-in-out; text-align: center;">
+                      <div class="RoomDevicesInfo">
+                        <p id="sendMessageToRoom" style="font-size: medium; font-weight: bold; display: inline;">
+                          <!--Send Message To Room-->
+                        </p>
+                      </div>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <textarea class="MessageBox" [(ngModel)]="messageToRoom"
+                  [ngModelOptions]="{standalone: true}"></textarea>
+                <button type="submit" class="OrderButton" (click)="sendRoomMessage()" style="width: 100%;"><img
+                    src="./assets/image/message.png" style="width:20px;height: 15px; display: inline;">
+                  <p id="sendMessage" style="display: inline;font-size: smaller; padding-left: 10px;">
+                    <!--Send Message-->
+                  </p>
+                </button>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+          <!-- send message end -->
+
+          <!-- actions start -->
+          <div class="guestInfo" [ngStyle]="{'background-color': LightColor }">
+            <mat-accordion style="margin-top: 5px; width: 100%;">
+              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
+                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}"
+                  style="margin-bottom: 5px;">
+                  <mat-panel-title style="font-size:small; color: white;">
+                    <div [ngStyle]="{'background-color' : setRoomBodyColor()}"
+                      style="font-size:medium; color: #ffffff; padding: 2mm; transition: all 0.5s ease-in-out; text-align: center;">
+                      <div class="RoomDevicesInfo">
+                        <p style="font-size: medium; font-weight: bold; display: inline;">
+                          {{translateReservationActions()}}</p>
+                      </div>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="OrderButtonsRow">
+                  <button class="OrderButton" (click)="addCleanupOrder()">
+                    <img class="OrderButtonIcon" src="./assets/image/cleaining2.gif">
+                    <p class="OrderButtonText">{{getTranslation("addCleanupOrder")}}</p>
+                  </button>
+                  <button class="OrderButton" (click)="AddInvoiceDialog()">
+                    <img class="OrderButtonIcon" src="./assets/image/invoice.png">
+                    <p class="OrderButtonText">{{getTranslation("addInvoice")}}</p>
+                  </button>
+                  <button class="OrderButton" (click)="extendStay()" *ngIf="!pmsLinked">
+                    <img class="OrderButtonIcon" src="./assets/image/extend_stay.png">
+                    <p class="OrderButtonText">{{getTranslation("extendStay")}}</p>
+                  </button>
+                </div>
+                <div class="OrderButtonsRow">
+                  <button class="OrderButton" (click)="cancelRestaurantOrder()" *ngIf="selectedRoom && selectedRoom.Restaurant > 0">
+                    <img class="OrderButtonIcon" src="./assets/image/resturant.gif">
+                    <p class="OrderButtonText">Cancel restaurant order</p>
+                  </button>
+                  <button class="OrderButton" (click)="SetRoomStatus()">
+                    <img class="OrderButtonIcon" src="./assets/image/oosroom.gif">
+                    <p class="OrderButtonText">{{getTranslation("setRoomOutOfService")}}</p>
+                  </button>
+                  <button type="button" class="OrderButton" (click)="resendLinkSMSToClientMobile()" *ngIf="SMSHidden">
+                    <img class="OrderButtonIcon" src="./assets/image/send_sms.png">
+                    <p class="OrderButtonText">{{translateSendClientMessage()}}</p>
+                  </button>
+                </div>
+
+                <div class="OrderButtonsRow" *ngIf="!pmsLinked">
+                  <button class="OrderButton" (click)="CheckOutDialog()">
+                    <img class="OrderButtonIcon" src="./assets/image/checkout.png">
+                    <p class="OrderButtonText">{{getTranslation("checkOut")}}</p>
+                  </button>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+          <!-- actions end -->
+        </div>
+        <!-- room sections end -->
+
+      </div>
+    </div>
+    <!-- room details section end -->
+
+    <div style="position: relative; left: 24vw; width: 75vw; box-sizing: border-box;">
+
+      <!-- header section start -->
+      <app-intro style="width: 100%; padding: 0; margin: 0; box-sizing: border-box;"></app-intro>
+      <!-- header section end -->
+
+      <!-- menues section start -->
+      <nav style="width: 100%; padding: 0; margin: 0; box-sizing: border-box;">
+        <div style="display: block;  box-sizing: border-box;">
+          <ul class="menu" [ngStyle]="{'background-color': DarkColor }" id="buttonsMenu">
+
+            <li class="menu_item" id="mainBtn" title="Home">
+              <app-home-button (callParentAction)="setMainPageAfterBack()"></app-home-button>
+            </li>
+
+            <li class="menu_item">
+              <div
+                style="width: 3px; height: 50px; background-color: white; border-radius: 5px; margin-right: 10px; margin-left: 10px; box-sizing: border-box;">
+              </div>
+            </li>
+
+            <li class="menu_item" id="vacantBtn" title="Vacant Rooms">
+              <app-vacant-button (callParentAction)="showVacant()" [data]="vacant"></app-vacant-button>
+            </li>
+
+            <li class="menu_item" id="occupiedBtn" title="Occupied Rooms">
+              <app-occupied-button (callParentAction)="showOccupied()" [data]="occupied"></app-occupied-button>
+            </li>
+
+            <li class="menu_item" id="outOfServiceBtn" title="Out Of Service Rooms">
+              <app-out-of-service-button (callParentAction)="showOOS()" [data]="oos"></app-out-of-service-button>
+            </li>
+
+            <li class="menu_item" id="notReadyBtn" title="Not Ready Rooms">
+              <app-preparing-required-button (callParentAction)="showVacantx()"
+                [data]="vacantx"></app-preparing-required-button>
+            </li>
+
+            <li class="menu_item">
+              <div
+                style="width: 3px; height: 50px; background-color: white; border-radius: 5px; margin-right: 10px; margin-left: 10px; box-sizing: border-box;">
+              </div>
+            </li>
+
+            <li class="menu_item" *ngIf="doorBtnHidden" id="doorsBtn" title="Doors Status">
+              <app-devices-button (callParentAction)="getRoomsDoorStatus()"
+                [data]="{value: doorOpen, icon: './assets/image/doors.png', warning: DoorsWarning}"></app-devices-button>
+            </li>
+
+            <li class="menu_item" *ngIf="curtainBtnHidden" id="curtainBtn" title="Curtains Status">
+              <app-devices-button (callParentAction)="getRoomsCurtainStatus()"
+                [data]="{value: curtainOpen, icon: './assets/image/curtains.png'}"></app-devices-button>
+            </li>
+
+            <li class="menu_item" [hidden]="powerBtnHidden" id="powerBtn" title="Rooms Power Status">
+              <app-devices-button (callParentAction)="getRoomsPowerStatus()"
+                [data]="{value: powerOnCount, icon: './assets/image/power.gif'}"></app-devices-button>
+            </li>
+
+            <li class="menu_item" id="gatewayBtn" title="Gateway Status">
+              <app-devices-button (callParentAction)="getGatewayStatus()"
+                [data]="{value: gatewayOffline, icon: './assets/image/gateway.png'}"></app-devices-button>
+            </li>
+
+            <li class="menu_item" *ngIf="batteryHidden" id="batteryStatus" title="Lock Battery And Sensor Status">
+              <app-devices-button (callParentAction)="getBatteryStatus()"
+                [data]="{value: batterySensorAndLock, icon: './assets/image/battery.png'}"></app-devices-button>
+            </li>
+
+            <li class="menu_item">
+              <div
+                style="width: 3px; height: 50px; background-color: white; border-radius: 5px; margin-right: 10px; margin-left: 10px; box-sizing: border-box;">
+              </div>
+            </li>
+
+            <li class="menu_item" id="checkoutBtn" title="Checkout Orders">
+              <app-services-button (callParentAction)="showCheckOutOrders()"
+                [data]="{value: messaging.checkoutcounts, icon: './assets/image/checkout.png'}"></app-services-button>
+            </li>
+
+            <li class="menu_item" id="roomserviceBtn" title="RoomService Orders">
+              <app-services-button (callParentAction)="showRoomServiceOrders()"
+                [data]="{value: messaging.roomservicecount, icon: './assets/image/room_service_btn.png'}"></app-services-button>
+            </li>
+
+            <li class="menu_item" id="cleanupBtn " title="Clean Up Orders">
+              <app-services-button (callParentAction)="showCleanupOrders()"
+                [data]="{value: messaging.cleanupcount, icon: './assets/image/cleanup_btn.png'}"></app-services-button>
+            </li>
+
+            <li class="menu_item" *ngIf="laundryBtnHidden" id="laundryBtn" title="Laundry Orders">
+              <app-services-button (callParentAction)="showLaundryOrders()"
+                [data]="{value: messaging.laundrycount, icon: './assets/image/laundry.gif'}"></app-services-button>
+            </li>
+
+            <li class="menu_item" *ngIf="restaurantBtnHidden" id="restaurantBtn" title="Restaurant Orders">
+              <app-services-button (callParentAction)="showRestaurantOrders()"
+                [data]="{value: messaging.restaurantcount, icon: './assets/image/resturant.gif'}"></app-services-button>
+            </li>
+
+            <li class="menu_item" id="sosBtn" title="SOS Orders">
+              <app-sosbutton (callParentAction)="showSosOrders()" [data]="messaging.soscount"></app-sosbutton>
+            </li>
+
+            <li class="menu_item" style="float: right; padding-top: 8px; box-sizing: border-box; position: relative;" title="{{getTranslation('statusOfControllerDevice')}}" *ngFor="let controller of controllers">
+    
+                <!-- الدائرة الملونة -->
+                <div style="width: 20px; height: 20px; background-color: lightgreen; align-items: center; border-radius: 30px; border: gray 2px solid; box-sizing: border-box;" [ngStyle]="{'background-color': getControllerOnline(controller) }">
+                </div>
+
+                <!-- صندوق الرسالة على يسار الدائرة مع المثلث -->
+                <div style="
+                    width: 200px;
+                    background: white;
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    padding: 10px;
+                    z-index: 1000;
+                    box-shadow: 0 2px 10px rgba(0,0,0,.2);
+                    /* التعديلات الجديدة للتموضع على اليسار */
+                    position: absolute;
+                    top: 50%;
+                    right: 100%; /* يدفع الصندوق كاملاً ليسار العنصر الأب */
+                    transform: translateY(-50%); /* يضمن توسيط الرسالة عمودياً مع الدائرة */
+                    margin-right: 10px; /* مسافة بسيطة بين الصندوق والدائرة */
+                " *ngIf="!controller.running || controller.error || !controller.listenersWorking">
+                  
+                  <p *ngIf="!controller.running" style="color: black; margin: 0; font-size: small;">{{getTranslation('controllerDeviceFailedPleaseCheckIt')}}</p>
+                  <p *ngIf="controller.running && !controller.listenersWorking && !controller.error" style="color: #b45309; margin: 4px 0 0 0; font-size: small;">{{getTranslation('controllerDeviceListenersStopped')}}</p>
+                  <p *ngIf="controller.error" style="color: #b45309; margin: 4px 0 0 0; font-size: small;">{{getTranslation('controllerDeviceStartError')}}: {{controller.error}} ({{controller.errorTime | date:'short'}})</p>
+                  
+                  <!-- المثلث المنبثق جهة اليمين -->
+                  <div style="
+                      position: absolute;
+                      right: -6px; /* يبرز من يمين الصندوق ليلمس الدائرة */
+                      top: 50%;
+                      transform: translateY(-50%);
+                      width: 0;
+                      height: 0;
+                      border-top: 6px solid transparent;
+                      border-bottom: 6px solid transparent;
+                      border-left: 6px solid white; /* لون المثلث يطابق خلفية الصندوق */
+                      z-index: 1001;
+                  "></div>
+                  
+                  <!-- حدود المثلث (ليتماشى مع حد الصندوق الرمادي) -->
+                  <div style="
+                      position: absolute;
+                      right: -7px;
+                      top: 50%;
+                      transform: translateY(-50%);
+                      width: 0;
+                      height: 0;
+                      border-top: 7px solid transparent;
+                      border-bottom: 7px solid transparent;
+                      border-left: 7px solid #ccc; /* نفس لون حدود الصندوق border */
+                      z-index: 999;
+                  "></div>
+
+                </div>
+            </li>
+
+
+            <li class="menu_item" style="float: right; padding-top: 8px; box-sizing: border-box;"
+              title="Toggle Language To English">
+              <a>
+                <div id="english"
+                  style="width: 25px; height: 25px; align-items: center; border-radius: 5px; border: white 0.5px solid; background-image: url(./assets/image/02.gif); background-size: 25px 25px; background-repeat: no-repeat; box-sizing: border-box;"
+                  (click)="SetLanguageEnglish()">
+                  <p style="margin: 0; padding: 0; font-size: smaller; margin-top: 4px; box-sizing: border-box;">EN</p>
+                </div>
+              </a>
+            </li>
+
+            <li class="menu_item" style="float: right; padding-top: 8px; box-sizing: border-box;"
+              title="Toggle Language To Arabic">
+              <a>
+                <div id="arabic"
+                  style="width: 25px; height: 25px; border-radius: 5px; align-items: center; border: white 0.5px solid; background-image: url(./assets/image/02.gif); background-size: 25px 25px; background-repeat: no-repeat; box-sizing: border-box;"
+                  (click)="SetLanguageArabic()">
+                  <p style="margin: 0; padding: 0; font-size: smaller; margin-top: 4px; box-sizing: border-box;">AR</p>
+                </div>
+              </a>
+            </li>
+
+          </ul>
+
+          <ul class="menus" [ngStyle]="{'background-color': LightColor }">
+            <li class="menus-item" *ngIf="permission">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="generalSettings0" [ngStyle]="{'color': DarkColor }">
+                    General Settings
+                  </button>
+                </a>
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="openProjectSettings()"
+                    [data]="getTranslation('modifySystemConfigurations')"></app-menu-button>
+                  
+                  <!-- <app-menu-button (callParentAction)="openMoodsManager()"
+                    [data]="getTranslation('manageMoods')" *ngIf="permission"></app-menu-button> -->
+
+                  <app-menu-button (callParentAction)="OpenWelcomeMessageDialog()"
+                    [data]="getTranslation('setWelcomeMessage')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="UpdateLogo()"
+                    [data]="getTranslation('changeLogo')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="goToControlDevices()"
+                    [data]="getTranslation('controlDevices')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="goToDeviceMonitor()"
+                    [data]="getTranslation('deviceMonitoring')"></app-menu-button>
+
+                </div>
+              </div>
+            </li>
+
+            <li class="menus-item" *ngIf="permission">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="roomSettings11" [ngStyle]="{'color': DarkColor }">
+                    Rooms Setting
+                  </button>
+                </a>
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="goToBuildings()"
+                    [data]="getTranslation('buildings')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="goToFloors()"
+                    [data]="getTranslation('floors')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="goToRoomTypes()"
+                    [data]="getTranslation('roomTypes')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="goToRooms()" [data]="getTranslation('rooms')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="goToSuites()"
+                    [data]="getTranslation('suites')"></app-menu-button>
+                </div>
+              </div>
+            </li>
+
+            <li class="menus-item">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="users" [ngStyle]="{'color': DarkColor }">
+                    Users
+                  </button>
+                </a>
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="showallusers()"
+                    [data]="getTranslation('showAllUsers')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="ChangePassword()"
+                    [data]="getTranslation('changePassword')"></app-menu-button>
+
+                  <button class="btn" style="font-size: small; width: 100%; text-align: left;">
+                    Service Application
+                    <img src='{{QRCodeUrl}}'>
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            <li class="menus-item">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="reservationsMenu" [ngStyle]="{'color': DarkColor }">
+                    Reservations
+                  </button>
+                </a>
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="upcomingReservations()" [data]="'Upcoming reservations'"></app-menu-button>
+                  <app-menu-button (callParentAction)="rating()" [data]="'Guests rating'"></app-menu-button>
+                  <app-menu-button (callParentAction)="pmsReview()" [data]="'PMS review'"></app-menu-button>
+                </div>
+              </div>
+            </li>
+
+            <li class="menus-item">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="clients" [ngStyle]="{'color': DarkColor }">
+                    Clients
+                  </button>
+                </a>
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="goToClients()"
+                    [data]="getTranslation('clients')"></app-menu-button>
+                </div>
+              </div>
+            </li>
+
+            <li class="menus-item" *ngIf="permission">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="facilities" [ngStyle]="{'color': DarkColor }">
+                    Facility
+                  </button>
+                </a>
+
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="addFacility()"
+                    [data]="getTranslation('addFacility')"></app-menu-button>
+
+                  <button style="font-size: small; width: 100%; text-align: left; " class="btn"
+                    *ngFor="let f of Facilities " (click)="goToFacility(f)">
+                    <span>{{f.Name}}</span> /
+                    <span style="font-size: xx-small;">{{f.TypeName}}</span>
+                  </button>
+
+                </div>
+              </div>
+            </li>
+
+            <li class="menus-item">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="orderReports" [ngStyle]="{'color': DarkColor }">
+                    Orders Reports
+                  </button>
+                </a>
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="searchByRoom()"
+                    [data]="getTranslation('ordersByRoom')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="searchBySuite()" [data]="getTranslation('ordersBySuite')"
+                    hidden="hideSuites"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="searchByReservation()"
+                    [data]="getTranslation('ordersByReservation')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="searchByClient()"
+                    [data]="getTranslation('ordersByClient')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="searchByType()"
+                    [data]="getTranslation('ordersByType')"></app-menu-button>
+                </div>
+              </div>
+            </li>
+
+            <li class="menus-item">
+              <div class="dropdown">
+                <a>
+                  <button class="dropbtn" id="reports" [ngStyle]="{'color': DarkColor }">
+                    Reports
+                  </button>
+                </a>
+                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
+                  <app-menu-button (callParentAction)="doorOpensByRoom()"
+                    [data]="getTranslation('doorOpensByRoom')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="doorOpensByUser()"
+                    [data]="getTranslation('doorOpensByUser')"></app-menu-button>
+
+                  <app-menu-button (callParentAction)="reservations()"
+                    [data]="getTranslation('reservations')"></app-menu-button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <!-- menues section end -->
+
+      <!-- body section start -->
+      <div style="height: 100%; margin: 0; padding: 0; box-sizing: border-box;">
+
+        <div style="float: left; width: 100%; padding-top: 6px; padding-bottom: 6px; box-sizing: border-box;"
+          [ngStyle]="{'background-color': LightColor }">
+          <span style="margin-left: 22px; font-weight: bold; box-sizing: border-box;"
+            [ngStyle]="{'color': DarkColor }">Building:</span>
+          <select [(ngModel)]="selectedBuilding" style="margin-left: 10px;" (change)="onSelectBuilding($event)">
+            <option *ngFor="let building of AllBuildings ; let i=index" [value]="i">{{building}}</option>
+          </select>
+          <span style="font-weight: bold; margin-left: 20px; box-sizing: border-box;"
+            [ngStyle]="{'color': DarkColor }">Floor:</span>
+          <select [(ngModel)]="selectedFloor0" style="margin-left: 10px;" (change)="onSelectFloor($event)">
+            <option *ngFor="let floor of AllFloors ">{{floor}}</option>
+          </select>
+        </div>
+
+        <div class="mainHeading" [ngStyle]="{'background-color': DarkColor }">
+          {{current}}
+        </div>
+
+        <div [ngStyle]="{'border-color': DarkColor }"
+          style=" height:100%; width:100%; margin-bottom:10px; float: left; border-style: solid; border-width: 2px ;  border-radius: 0 0 5px 5px; box-sizing: border-box;">
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="mainRoomsList">
+            <ul style="list-style-type:none; width:100%; margin:0px; padding:0px;">
+              <li *ngFor="let floor of Floors ;let i=index ;" id="{{'Floor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [(expanded)]="floor.isCollapse">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <div *ngIf="FloorsVisible[i]">
+                        <ul class="roomsUl">
+                          <li *ngFor="let room of Rooms[i] ; let j = index ;" class="rooms"
+                            id="{{ ('TheRoom' + i) + j }}">
+                            <app-room (click)="method1CallForClick(room)" (dblclick)="method2CallForDblClick(room)"
+                              [data]="room"></app-room>
+                          </li>
+                        </ul>
+                        <ul style="list-style-type: none; margin:0px;">
+                          <li *ngFor="let suite of Suites[i]" class="fff">
+                            <app-suite-element (click)="method1CallForClickSuite(suite)"
+                              [data]="suite"></app-suite-element>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="Checkouthidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'CheckoutFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let croom of Checkoutorders[i]" class="rooms">
+                            <app-room-checkout (click)="method1CallForClick(croom)" [data]="croom"></app-room-checkout>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="Laundryhidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'LaundryFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let lroom of Laundryorders[i]" class="rooms">
+                            <app-room-for-orders (click)="method1CallForClick(lroom)"
+                              [data]="lroom"></app-room-for-orders>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="Cleanuphidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'CleanupFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let lroom of Cleanuporders[i]" class="rooms">
+                            <app-room-cleanup (click)="method1CallForClick(lroom)" [data]="lroom"></app-room-cleanup>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="RoomServicehidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'RoomserviceFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let lroom of RoomServiceorders[i]" class="rooms">
+                            <app-room-roomservice (click)="method1CallForClick(lroom)"
+                              [data]="lroom"></app-room-roomservice>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="Restauranthidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'RestaurantFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let lroom of Restaurantorders[i]" class="rooms">
+                            <app-room-restaurant (click)="method1CallForClick(lroom)"
+                              [data]="lroom"></app-room-restaurant>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="SOShidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'SOSFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of SOSorders[i]" class="rooms">
+                            <app-room-sos (click)="method1CallForClick(sroom)" [data]="sroom"></app-room-sos>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="vacantHidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'vacantFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of vacantRooms[i]" class="rooms">
+                            <app-room (click)="method1CallForClick(sroom)" (dblclick)="method2CallForDblClick(sroom)"
+                              [data]="sroom"></app-room>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="occupiedHidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'occupiedFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of occupiedRooms[i]" class="rooms">
+                            <app-room (click)="method1CallForClick(sroom)" [data]="sroom"></app-room>
+                          </li>
+                        </ul>
+                        <ul style="list-style-type: none;">
+                          <li *ngFor="let suite of Suites[i]" class="fff">
+                            <app-suite-element [data]="suite"></app-suite-element>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="oosHidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'oosFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                            BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of OOSRooms[i]" class="rooms">
+                            <app-room (click)="method1CallForClick(sroom)" [data]="sroom"></app-room>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="vacantxHidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'vsFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of vacantXRooms[i]" class="rooms">
+                            <app-room (click)="method1CallForClick(sroom)" [data]="sroom"></app-room>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="powerHidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'powerFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of Rooms[i]" class="rooms">
+                            <app-room-Devices (click)="method1CallForClick(sroom)" [data]="sroom"></app-room-Devices>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="gatewayhidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'CleanupFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let lroom of Rooms[i]" class="rooms">
+                            <app-gateway-status (click)="method1CallForClick(lroom)"
+                              [data]="lroom"></app-gateway-status>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="batteryStatus">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'CleanupFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let lroom of Rooms[i]" class="rooms">
+                            <app-lock-battery-and-sensor-status (click)="method1CallForClick(lroom)"
+                              [data]="lroom"></app-lock-battery-and-sensor-status>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="curtainHidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'curtainFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                            BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of Rooms[i]" class="rooms">
+                            <app-room-curtain (click)="method1CallForClick(sroom)" [data]="sroom"></app-room-curtain>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+          <div layout-gt-xs="column" class="FloorsRooms" *ngIf="doorHidden">
+            <ul style="list-style-type: none; width: 100%; margin:0px; padding: 0px;">
+              <li *ngFor="let floor of Floors ;let i=index;" id="{{'doorFloor' + i}}" [attr.data-index]="i"
+                class="floorsItems">
+                <mat-accordion>
+                  <div style="width: 100%;">
+                    <mat-expansion-panel [expanded]="1">
+                      <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
+                        <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
+                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <!-- <div class="floorDiv" [ngStyle]="{'background-color': LightColor }">
+                          BUILDING {{getBuildingNumberAndName(floor.building_id)}} FLOOR {{floor.floorNumber}}
+                        </div> -->
+                      <div>
+                        <ul class="roomsUl">
+                          <li *ngFor="let sroom of Rooms[i]" class="rooms">
+                            <app-room-door (click)="method1CallForClick(sroom)" [data]="sroom"></app-room-door>
+                          </li>
+                        </ul>
+                      </div>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+      <!-- body section end -->
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
+
+<router-outlet></router-outlet>

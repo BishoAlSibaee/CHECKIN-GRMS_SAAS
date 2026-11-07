@@ -1,0 +1,81 @@
+.toolbar {
+    width: 100%;
+    height: 50px;
+    display: block;
+    position:absolute;
+    top: 0;
+    left: 0;
+    align-items: center;
+    background-color: #001e3d;
+    color: white;
+    font-weight: 600;
+    flex:1;
+    padding: 0;
+    margin: 0;
+  }
+
+  .logo {
+    width: 80px;
+    float: left; 
+    position: relative; 
+    top: 50%; 
+    -ms-transform: translateY(-50%); 
+    transform: translateY(-50%); 
+    margin-left: 7px;
+    margin-right: 7px;
+  }
+
+  .hotelName {
+    float: left; 
+    position: relative; 
+    top: 50%; 
+    -ms-transform: translateY(-50%); 
+    transform: translateY(-50%); 
+    font-size: small;
+  }
+
+  .language {
+    background-color: transparent; 
+    color: white; 
+    outline: none; 
+    border: none; 
+    font-size: small; 
+    margin-left: 2px; 
+    margin-right: 2px; 
+    font-weight: bold;
+  }
+
+  .rightHeader {
+    float: right; 
+    position: relative; 
+    top: 50%; 
+    -ms-transform: translateY(-50%); 
+    transform: translateY(-50%);
+  }
+
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

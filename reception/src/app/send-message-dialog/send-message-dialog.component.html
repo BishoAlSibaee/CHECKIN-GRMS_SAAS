@@ -1,0 +1,17 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h5 mat-dialog-title style="color: white;" id="addMenu0">Send SMS to Mr. {{guest}}</h5>
+    <mat-dialog-content class="container2">
+      <div class="form-group" style="margin-top: 10px;">
+        <label for="exampleInputEmail1"  class="label" [ngStyle]="{'color': DarkColor }" >Send SMS to Mr. {{guest}} mobile</label><br><br>
+        <label for="exampleInputEmail1"  class="label" [ngStyle]="{'color': DarkColor }" *ngIf="errorVisible">Error : {{error}}</label>
+      </div>
+  </mat-dialog-content>
+  <div style="width: 100%; text-align: center;">
+        <div style="width: 100%; text-align: center; font-weight: bold; color:white; margin-bottom: 10px;">QR Code</div> 
+        <img src='{{QRCodeUrl}}'>
+    </div>
+    <mat-dialog-actions>
+    <button (click)="closeDialog()" class="cancelButton" id="cancel">Cancel</button>
+    <button type="submit" (click)="sendMessage()" class="SetButton"><span id="add">Send Message</span></button>
+  </mat-dialog-actions>
+</div>

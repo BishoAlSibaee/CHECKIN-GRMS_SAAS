@@ -1,0 +1,20 @@
+
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;">Modify Room {{Room.RoomNumber}}</h2>
+    <mat-dialog-content class="container2">
+      <label class="label" [ngStyle]="{'color': DarkColor }">Enter New Room Number </label><br>
+      <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1" max="100" [(ngModel)]="newRoomNumber" [ngModelOptions]="{standalone: true}"><br>
+
+      <div class="slector">
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1">Select RoomType </label><br>
+          <select style="margin-bottom: 3mm; width: 100%; " id="exampleSelect1" [(ngModel)]="newRoomType" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let type of RoomTypes ;index as i">{{type.type}}</option>
+          </select>
+      </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+      <button class="cancelButton" (click)="closeDialog()"  >Cancel </button>
+      <button class="SetButton" (click)="goAModifyRoom()" >Modify Room</button>
+      <button class="DeleteButton" (click)="goDeleteRoom()" >Delete Room</button>
+    </mat-dialog-actions>
+</div>

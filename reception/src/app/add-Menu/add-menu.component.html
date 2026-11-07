@@ -1,0 +1,24 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h5 mat-dialog-title style="color: white;" id="addMenu0"><!--Add Menu--></h5>
+    <mat-dialog-content class="container2">
+      <div class="form-group" style="margin-top: 10px;">
+        <label for="exampleInputEmail1" id="arabicName" class="label" [ngStyle]="{'color': DarkColor }"><!--Arabic Name--></label>
+        <input type="email" class="input" [ngStyle]="{'color': DarkColor }" aria-describedby="emailHelp" [(ngModel)]="arabic" [ngModelOptions]="{standalone: true}">
+      </div>
+
+      <div class="form-group" style="margin-top: 10px;" >
+        <label for="exampleInputEmail1" class="label" [ngStyle]="{'color': DarkColor }" id="englishName"><!--English Number--></label>
+        <input type="email" class="input" [ngStyle]="{'color': DarkColor }" aria-describedby="emailHelp" [(ngModel)]="english" [ngModelOptions]="{standalone: true}">
+      </div>
+
+      <div class="form-group" style="margin-top: 10px;">
+        <label for="exampleInputFile" class="label" [ngStyle]="{'color': DarkColor }" id="addMenuImage"><!--File input--></label><br>
+        <input type="file" (change)="onfileselected($event)" name="file" class="form-control-file" id="exampleInputFile" aria-describedby="fileHelp" >
+      </div>
+  </mat-dialog-content>
+    <mat-dialog-actions>
+    <button (click)="closeDialog()" class="cancelButton" id="cancel"><!--Cancel--></button>
+    <button type="submit" (click)="goAddMenu()" class="SetButton"><span id="add"><!--Add Menu--></span></button>
+  </mat-dialog-actions>
+</div>
+

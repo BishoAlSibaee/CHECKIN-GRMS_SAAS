@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="rm_columns">2</integer>
+    <integer name="mood_columns">2</integer>
+    <integer name="mood_list_columns">1</integer>
+    <integer name="sb_columns">1</integer>
+</resources>

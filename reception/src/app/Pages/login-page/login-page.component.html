@@ -1,0 +1,26 @@
+<img src="./assets/image/room.jpg" class="BackImage" />
+<div style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0.8; background-color: #001e3da6;">
+
+      <div id="mainContainer" class="containerr" [hidden]="hidden" [ngStyle]="{'background-color':LightColor}">
+        <img src="./assets/image/web_intro_logo.png" class="mainLogo">
+
+        <div id="loginLayout">
+          <label for="uname" style="color: white; font-family: serif; text-align: center;"><b>Job Number</b></label>
+          <input style="font-size:medium; font-weight: bold;" [ngStyle]="{'color': DarkColor }" type="text" placeholder="Enter JobNumber" name="uname"(keyup)="onKey($event)" required="" class="form-control-plaintext" id="staticEmail"><br><br>
+
+          <label style="color: white; font-family: serif; text-align: center; margin-top: 20px;" for="psw"><b>Password</b></label>
+          <input style="font-size:medium; font-weight: bold;" [ngStyle]="{'color': DarkColor }" type="password" placeholder="Enter Password" (keyup)="onKey0($event)"name="psw" required="" class="form-control-plaintext" [(ngModel)]="pass" >
+          <br>
+          <button (click)="logIn()" type="button" style="font-family: serif;">LOGIN</button><br>
+        </div>
+
+      </div>
+
+    <footer>
+      <span style="margin-left: 10%; font-size: x-small; color: white; position: absolute; top: 94%; " [ngStyle]="{'background-color': DarkColor }">
+        <img src="./assets/image/web_page_icon.png" style="width: 15px; height: 15px; margin-right: 2px;">
+        CHECKIN V2
+        <span style="font-size: large; padding: 0px; "> ®  </span>
+        Produced By RATCO</span>
+    </footer>
+</div>

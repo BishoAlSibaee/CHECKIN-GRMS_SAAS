@@ -1,0 +1,14 @@
+
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;" id="modifyBuilding">Modify Building</h2>
+    <mat-dialog-content class="container2">
+    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterBuildingNumber">Enter Building Number </label><br>
+    <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1" max="100" [(ngModel)]="buildingNumber" [ngModelOptions]="{standalone: true}"><br>
+    <label class="label" [ngStyle]="{'color': DarkColor }" id="enterBuildingName">Enter Building Name </label><br>
+    <input class="input" [ngStyle]="{'color': DarkColor }" type="text" [(ngModel)]="buildingName" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()"  id="cancel">Cancel </button>
+    <button class="SetButton" (click)="goAModifyBuilding()" ><span id="modify">Modify</span></button>
+    </mat-dialog-actions>
+</div>

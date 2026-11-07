@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="transparent">#00212F3C</color>
+    <color name="colorPrimary">#060d3c</color>
+    <color name="purple_700">#CD150833</color>
+    <color name="background">#212F3C</color>
+    <color name="lightGray">#d4d3d7</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="trans">#85818181</color>
+</resources>

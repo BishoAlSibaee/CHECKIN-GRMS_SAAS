@@ -1,0 +1,106 @@
+<div class="container" style="margin-bottom: 10px;">
+  <app-intro></app-intro>
+  <h5 style="margin-top: 10px; text-align: center; color: white; font-weight: bolder; padding-top: 10px; padding-bottom: 10px; border-radius: 10px;" [ngStyle]="{'background-color':DarkColor}" id="searchOrdersByFloor">Search Orders By Floor</h5>
+  <button [ngStyle]="{'background-color':DarkColor}" style="margin-bottom: 20px; margin-top: 20px; padding: 10px; width: fit-content; border-radius: 50%;" type="button" class="btn btn-secondary" (click)="goback()" > <img src="./assets/image/home.png" style="width: 35px; height: 35px;" /></button>
+  <button printSectionId="printingArea" ngxPrint [hidden]="forPrint" style=" width: 60px; height: 60px;margin-left: 10px;margin-right: 10px; margin-bottom: 20px; margin-top: 20px; padding: 10px; border-radius: 50%; color: white;" [ngStyle]="{'background-color': DarkColor }" >Print</button>
+    <div style="border-style: solid; border-width: 2px; padding:10px; border-radius: 10px;" [ngStyle]="{'border-color':DarkColor}">
+        <mat-form-field color="accent" appearance="fill" class="datePicker">
+          <mat-label >Select Start Date</mat-label>
+          <input matInput  [matDatepicker]="picker1" [(ngModel)]="selectedStartDate">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1 color="primary"></mat-datepicker>
+        </mat-form-field>
+  
+        <mat-form-field color="accent" appearance="fill" class="datePicker">
+          <mat-label >Select End Date</mat-label>
+          <input matInput [matDatepicker]="picker2" [(ngModel)]="selectedEndDate">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2 color="primary"></mat-datepicker>
+        </mat-form-field>
+  
+  
+        <div class="slector">
+          <label style="margin-bottom: 5px; width: 100%; " for="exampleSelect1" id="selectBuilding">Select Building </label><br>
+          <select style="margin-bottom: 5px; width: 100%; " (change)="onSelectBuilding_Room($event)" [(ngModel)]="Building" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let building of Buildings ;index as i">{{building.buildingName}}</option>
+          </select>
+        </div>
+  
+        <div class="slector">
+          <label style="margin-bottom: 5px; width: 100%; " for="exampleSelect1" id="selectFloor">Select Floor </label><br>
+          <select style="margin-bottom: 5px; width: 100%;" (change)="onSelectFloor_Room($event)" id="exampleSelect1" [(ngModel)]="Floor" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let floor of Floors ;index as i">{{floor.floorNumber}}</option>
+          </select>
+        </div>
+  
+        <mat-radio-group aria-label="Select Order Status" [(ngModel)]="RoomOrderStatus">
+          <mat-radio-button value="0">UnDone</mat-radio-button>
+          <mat-radio-button value="1">Done</mat-radio-button>
+        </mat-radio-group><br>
+      
+  
+        <button (click)="getOrdersByFloor()" style="width: 60%; margin-top: 5px; border-radius: 10px; color: white;" [ngStyle]="{'background-color': DarkColor }">GET</button>
+      </div>
+
+        <div id="printingArea" style="border-style: solid; border-width: 2px; padding:10px; border-radius: 10px; margin-top: 10px; margin-bottom: 10px;" [ngStyle]="{'border-color':DarkColor}">
+          <p style="font-size: x-large; margin-top: 10px; " [hidden]="forPrint">ORDERS</p>
+          <p style="padding: 0px; margin: 0px;" [hidden]="forPrint">From: {{this.START}}</p>
+          <p style=" padding: 0px; margin: 0px;" [hidden]="forPrint">To: {{this.END}}</p>
+          <p style="padding: 0px; margin: 0px;" [hidden]="forPrint">Building: {{Building}} Floor: {{this.Floor}}</p>
+
+        <p  [hidden]="noOrders" style="margin: auto; color: gray; font-size: large; margin-top: 10px;"> No Orders </p>
+        <div  style="margin-top: 5mm;" >
+          <div [hidden]="serviceordershidden">Service Orders</div>
+          <table  class="resultsTable" >
+            <thead [ngStyle]="{'background-color': DarkColor }" >
+              <th>Order</th>
+              <th>Room</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Done By</th>
+              <th>Done At</th>
+            </thead>
+            <tr *ngFor="let order of Orders" id="row">
+              <!--<div class="row" [ngStyle]="{'border-color': setBorderColor(order.status)}">-->
+                <td>{{ order.dep }}</td>
+                <td>{{ order.roomNumber }}</td>
+                <td>{{ convertMillisToDateAndTime(order.dateTime) }}</td>
+                <td>{{ makeStatus( order.status )}}</td>
+                <td>{{  getTheUser( order.responseEmployee)}}</td>
+                <td>{{ convertMillisToDateAndTime(order.responseDateTime) }}</td>
+              <!--</div>-->
+            </tr>
+          </table>
+        </div>
+        <div [hidden]="serviceordershidden">
+          Total Orders : {{TotalOrders}}
+        </div>
+        <div  style="margin-top: 5mm;" >
+          <div [hidden]="facilityordershidden">Facilities Orders</div>
+          <table  class="resultsTable" >
+            <thead>
+              <th>Order ID</th>
+              <th>Room</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Done At</th>
+            </thead>
+            <tr *ngFor="let forder of FacilitiesOrders" >
+              <!--<div class="row" [ngStyle]="{'border-color': setBorderColor(forder.status)}">-->
+                <td>{{forder.id}}</td>
+                <td>Room:{{forder.room}}</td>
+                <td>Time:{{convertMillisToDateAndTime(forder.dateTime)}}</td>
+                <td>Status:{{makeStatus( forder.status)}}</td>
+                <td>Total Amount:{{forder.total}}</td>
+                <td>Done at:{{convertMillisToDateAndTime(forder.responseDateTime)}}</td>
+              <!--</div>-->
+              </tr>
+          </table>
+        </div>
+        <div [hidden]="facilityordershidden">
+          Total Facilities Orders : {{TotalFacilitiesOrders}}
+        </div>
+      </div>
+     
+  </div>

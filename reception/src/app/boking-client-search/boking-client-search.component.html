@@ -1,0 +1,24 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h5 mat-dialog-title style="color:white;" id="selectSearchMode"><!--Select Search Mode--></h5>
+    <mat-dialog-content style="margin-top: 10px; border-color: gray; border-width:3px ; border-radius: 10px; background-color: white; margin: 10px;">
+        <mat-radio-group  [(ngModel)]="searchMode" aria-label="Select an option">
+            <mat-radio-button value="0" >By Mobile Number</mat-radio-button>
+            <mat-radio-button value="1" >By Id Number</mat-radio-button>
+        </mat-radio-group><br>
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterSearchFieldll"><!--Enter Search Field--></label>
+        <input style="margin-bottom: 3mm; width: 100%; " placeholder="search field" min="1" [(ngModel)]="Search" [ngModelOptions]="{standalone: true}">
+        <button class="SearchButton" (click)="search()" ><p style="display: inline; text-align: center; " id="searchBtn"><!--Search--></p><img style="margin-left: 20px;" src="./assets/image/search_white.png" width="20mm" height="20mm"/></button>
+        <div class="slector" >
+            <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectClient"><!--Select Cliect--></label><br>
+            <select style="margin-bottom: 3mm; width: 100%; " (change)="onSelectClient($event)" [(ngModel)]="TheClient" [ngModelOptions]="{standalone: true}">
+                <option><pre id="selectClient">select client</pre></option>
+              <option *ngFor="let client of Clients ; index as i" [ngValue]="client"><pre>{{client.FirstName}} {{client.LastName}}  </pre></option>
+            </select>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions style="display: flex;">
+        <button class="cancelButton" (click)="closeDialog()" id="cancel"><span id="cancel" >Cancel</span></button>
+        <button class="SelectButton" (click)="select()" ><span id="select">Select</span></button>
+    </mat-dialog-actions>
+</div>

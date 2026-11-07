@@ -1,0 +1,13 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;" id="temperatureSetPoint"><!--Tempreture SetPoint--></h2>
+    <mat-dialog-content class="container2">
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="currentSetpointTemperature"><!--Current SetPoint : --></label><br>
+        <label class="CurrentTemp">{{CurrentSetPoint}}</label><br>
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterNewSetpointTemperature"><!--Enter New Tempreture SetPoing--></label><br>
+        <input class="input" type="number" min="15" max="35" [(ngModel)]="NewTemp" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()"id="cancel"><!--Cancel--></button>
+    <button class="SetButton" (click)="modifySetpointTemp()" ><span id="set"><!--Set Temp--></span></button>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,87 @@
+<div class="container">
+  <app-intro></app-intro>
+  <h5 class="title" [ngStyle]="{'background-color':DarkColor}">Devices Monitoring</h5>
+  <div class="InneerContainer">
+    <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+      <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+        <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+      </button><br>
+      <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+    </div>
+
+    <div class="box" style="margin-top: 16px;">
+      <div style="margin-bottom: 8px;"><b>Control devices</b> (commands are done in a few seconds and only while the device is running)</div>
+      <div *ngFor="let c of controllers" style="margin-bottom: 10px;">
+        <span [class.on]="isRunning(c)" [class.off]="!isRunning(c)"><b>{{c.name}}</b> — {{isRunning(c) ? 'running' : 'not running'}}</span>
+        <span *ngIf="c.commandResult" class="off" style="margin-left: 12px;">last command: {{c.commandResult.type}} — {{c.commandResult.message}} ({{c.commandResult.doneAt | date:'dd/MM HH:mm:ss'}})</span>
+        <div style="margin-top: 4px;">
+          <button *ngFor="let cmd of commands" type="button" style="margin-right: 8px; margin-bottom: 4px;" [disabled]="!isRunning(c)" (click)="sendCommand(c, cmd)">{{cmd.label}}</button>
+        </div>
+      </div>
+      <div *ngIf="controllers.length == 0" class="off">No control device is registered.</div>
+    </div>
+
+    <div class="box">
+      <div style="margin-bottom: 8px;">
+        <b>Copy the events of the control device to this page</b> —
+        <span *ngIf="active" class="on">ON, {{remaining}} left</span>
+        <span *ngIf="!active" class="off">OFF (the control device keeps all its events on itself in any case)</span>
+      </div>
+
+      <div style="font-weight: bold; margin-top: 8px;">Devices</div>
+      <div class="options">
+        <label *ngFor="let k of kindOptions"><input type="checkbox" [(ngModel)]="k.checked"> {{k.label}}</label>
+      </div>
+
+      <div style="font-weight: bold; margin-top: 8px;">Scenarios (all the devices that take part in the scenario are followed)</div>
+      <div class="options">
+        <label *ngFor="let s of scenarioOptions"><input type="checkbox" [(ngModel)]="s.checked"> {{s.label}}</label>
+        <label><input type="checkbox" [(ngModel)]="system"> Control device messages (start, errors, restarts)</label>
+      </div>
+
+      <div style="margin-top: 8px;">
+        Rooms <input type="text" [(ngModel)]="roomsText" placeholder="all, or 101, 102" style="width: 160px; margin-right: 16px;">
+        For <select [(ngModel)]="minutes">
+          <option *ngFor="let d of durations" [ngValue]="d.value">{{d.label}}</option>
+        </select>
+        <button type="button" style="margin-left: 16px;" [disabled]="nothingChosen" (click)="start()">{{active ? 'Update and restart the time' : 'Start'}}</button>
+        <button type="button" style="margin-left: 8px;" [disabled]="!active" (click)="stop()">Stop</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="filters">
+        <b>Copied events</b> ({{view.length}})
+        <input type="text" [(ngModel)]="filter.room" (ngModelChange)="applyFilter()" placeholder="Room" style="width: 70px; margin-left: 12px;">
+        <select [(ngModel)]="filter.kind" (ngModelChange)="applyFilter()">
+          <option value="">All devices</option>
+          <option *ngFor="let k of kindOptions" [value]="k.key">{{k.label}}</option>
+          <option value="scenario">Scenario decisions</option>
+          <option value="system">Control device messages</option>
+        </select>
+        <select [(ngModel)]="filter.scenario" (ngModelChange)="applyFilter()">
+          <option value="">All scenarios</option>
+          <option *ngFor="let s of scenarioOptions" [value]="s.key">{{s.key}}</option>
+        </select>
+        <label><input type="checkbox" [(ngModel)]="filter.failed" (ngModelChange)="applyFilter()"> Failed only</label>
+        <input type="text" [(ngModel)]="filter.text" (ngModelChange)="applyFilter()" placeholder="Search" style="width: 160px; margin-left: 8px;">
+        <button type="button" style="margin-left: 8px;" (click)="clearEvents()">Delete the copies</button>
+      </div>
+      <table>
+        <thead [ngStyle]="{'background-color': DarkColor, 'color': 'white'}">
+          <th>Time</th><th>Room</th><th>Event</th><th>Device</th><th>Scenario</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of view">
+            <td>{{r.time | date:'dd/MM HH:mm:ss'}}</td>
+            <td>{{r.room > 0 ? r.room : ''}}</td>
+            <td [style.color]="resultColor(r)">{{r.message}}</td>
+            <td>{{r.device}}</td>
+            <td>{{r.scenario ? r.scenario : r.category}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="view.length == 0" class="off" style="padding: 12px;">No events yet. Turn the monitoring on to receive them here.</div>
+    </div>
+  </div>
+</div>

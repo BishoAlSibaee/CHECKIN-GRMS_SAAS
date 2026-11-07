@@ -1,0 +1,28 @@
+.container{
+  border: grey 1mm solid; 
+  border-radius: 10px; 
+  background-color: white;
+  margin: 20px;
+  justify-content: center;
+  text-align: center;
+}
+
+.cancelButton {
+  padding-top:5px;
+  padding-bottom:5px;
+  padding-right:10px;
+  padding-right:10px;
+  background-color:rgb(255, 255, 255);
+  border-width:1px;
+  border-color:black;
+  border-radius:10px;
+  font-size: medium;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  flex: 1;
+}
+
+.label {
+  font-weight: bold;
+}

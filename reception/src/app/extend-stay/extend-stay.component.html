@@ -1,0 +1,22 @@
+<div [ngStyle]="{'background-color': DarkColor }" >
+    <h5 mat-dialog-title style="color:white;" id="extendReservation">Extend Reservation</h5>
+    <mat-dialog-content class="container2">
+        <mat-label [ngStyle]="{'color': DarkColor }" id="reservationNumber">Reservation Number: </mat-label><mat-label style="width: 100%;" [ngStyle]="{'color': DarkColor }">: {{reservetion.id}}</mat-label><br>
+        <mat-label [ngStyle]="{'color': DarkColor }" id="clientName">Client Name: </mat-label><mat-label style="width: 100%;" [ngStyle]="{'color': DarkColor }">: {{reservetion.ClientFirstName}} {{reservetion.ClientLastName}}</mat-label><br>
+        <mat-label [ngStyle]="{'color': DarkColor }" id="checkin0">Check In: </mat-label><mat-label style="width: 100%;" [ngStyle]="{'color': DarkColor }">: {{reservetion.StartDate}}</mat-label><br>
+        <mat-label [ngStyle]="{'color': DarkColor }" id="checkout0">Check Out: </mat-label><mat-label style="width: 100%;" [ngStyle]="{'color': DarkColor }">: {{reservetion.EndDate}}</mat-label><br>
+      <div style="border-style: solid; margin-top: 20px; border-width: 2px; padding:10px; border-radius: 10px;" [ngStyle]="{'border-color':DarkColor}">
+        <mat-form-field color="accent" appearance="fill" class="datePicker">
+          <mat-label>Select New Expire Date</mat-label>
+          <input matInput  [matDatepicker]="picker1" [(ngModel)]="newExpireDate">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1 color="primary"></mat-datepicker>
+        </mat-form-field>
+        
+      </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button class="cancelButton" (click)="goback()" style="margin-right: 5mm;" id="cancel">Cancel</button>
+        <button (click)="extend()"  class="AddButton" id="extend">Extend</button>
+    </mat-dialog-actions>
+</div>

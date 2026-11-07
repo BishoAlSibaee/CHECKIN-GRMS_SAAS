@@ -1,0 +1,13 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;"><span id="addFloor"><!--Add Floor--></span>{{SelectedFloor.floorNumber}}<span id="rooms"><!--Rooms--></span></h2>
+    <mat-dialog-content class="container2">
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterRoomsNumber"><!--Enter Rooms Number--></label><br>
+        <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1" max="100" [(ngModel)]="roomsNumber" [ngModelOptions]="{standalone: true}"><br>
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterFirstRoomNumber"><!--Enter Room Number Start From  --></label><br>
+        <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1"max="200" [(ngModel)]="start" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button class="cancelButton" (click)="closeDialog()" style="margin-right: 5mm;" id="cancel"><!--Cancel--></button>
+        <button class="SetButton" (click)="addRooms()"><span id="add"><!--Add Rooms--></span></button>
+    </mat-dialog-actions>
+</div>

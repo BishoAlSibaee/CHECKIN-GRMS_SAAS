@@ -1,0 +1,5 @@
+<div class="container" [ngStyle]="{'display': setSuiteVisibility(suite.Status) , 'background-color': DarkColor}" >
+    <div class="number" >Suite{{suite.SuiteNumber}} </div> 
+    <app-small-room *ngFor="let x of rooms ;" [data]="x" style="display: inline-block;">
+    </app-small-room>
+</div>

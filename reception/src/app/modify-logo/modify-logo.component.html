@@ -1,0 +1,15 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+        <h5 mat-dialog-title style="color: white;" id="updateLogo"><!--Update Logo--></h5>
+        <mat-dialog-content class="container2">
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleInputFile" id="selectLogo"><!--Select Logo--></label><br>
+          <p [ngStyle]="{'color': DarkColor }" ><!--Logo Size 400px X 100px--></p><br>
+          <input class="input" [ngStyle]="{'color': DarkColor }" type="file" (change)="onfileselected($event)" [value]="file" name="files" class="form-control-file" id="exampleInputFile" aria-describedby="fileHelp" >
+      </mat-dialog-content>
+      <mat-dialog-actions>
+        <button class="cancelButton" (click)="closeDialog()" id="cancel"><!--Cancel--> </button>
+        <button class="SetButton" type="submit" (click)="update()"><span id="set"><!--Update--></span></button>
+      </mat-dialog-actions>
+     
+    </div>
+    
+    

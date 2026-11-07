@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ds_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".Activities.Moods">
+
+    <LinearLayout
+        android:id="@+id/moodsRecycler000"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/mood_title"
+            android:textColor="@color/ds_text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/mood_legend"
+            android:textColor="@color/ds_text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/mood_templates" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/otherMoods"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_mood_template"
+                android:text="@string/mood_custom"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/powerScene"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_mood_template"
+                android:text="@string/mood_power_scene"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:columnCount="@integer/mood_columns">
+
+            <Button
+                android:id="@+id/livingMood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Living"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/sleepingMood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Sleep"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/romanceMood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Romance"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/workMood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Work"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/readingMood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Read"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/masterOffMood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Master Off"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/lightsOnMood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Lights On"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </GridLayout>
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/mood_opposite" />
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:columnCount="@integer/mood_columns">
+
+            <Button
+                android:id="@+id/opposite1Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 1"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/opposite2Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 2"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/opposite3Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 3"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/opposite4Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 4"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/opposite5Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 5"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/opposite6Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 6"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/opposite7Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 7"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/opposite8Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Opposite 8"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </GridLayout>
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/mood_other" />
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:columnCount="@integer/mood_columns">
+
+            <Button
+                android:id="@+id/other1Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 1"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/other2Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 2"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/other3Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 3"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/other4Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 4"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/other5Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 5"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/other6Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 6"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/other7Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 7"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/other8Mood"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_mood_template"
+                android:text="Other 8"
+                android:textAllCaps="false"
+                android:textColor="@color/ds_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </GridLayout>
+        <TextView
+            android:id="@+id/textView71"
+            style="@style/Ds.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/mood_created" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/moodsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,81 @@
+<div class="container">
+    <app-intro></app-intro>
+    <h5 style="margin-top: 10px; text-align: center; color: white; font-weight: bolder; padding-top: 10px; padding-bottom: 10px; border-radius: 10px;" [ngStyle]="{'background-color':DarkColor}" >Reservations</h5>
+    <div class="InneerContainer">
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+          <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+      </div>
+      <div *ngIf="forPrint" style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" printSectionId="printingArea" ngxPrint>
+          <img src="./assets/image/printer.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Print</span>
+      </div>
+      <div>
+        <div style="margin-top: 10px; border-style: solid; border-width: 2px; padding:10px; border-radius: 10px;" [ngStyle]="{'border-color':DarkColor}"  >
+          <mat-form-field color="accent" appearance="fill" class="datePicker">
+            <mat-label >Select Start Date</mat-label>
+            <input matInput  [matDatepicker]="picker1" [(ngModel)]="selectedStartDate">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1 color="primary"></mat-datepicker>
+          </mat-form-field>
+    
+          <mat-form-field color="accent" appearance="fill" class="datePicker">
+            <mat-label >Select End Date</mat-label>
+            <input matInput s [matDatepicker]="picker2" [(ngModel)]="selectedEndDate">
+            <mat-datepicker-toggle matSuffix [for]="picker2" ></mat-datepicker-toggle>
+            <mat-datepicker #picker2 color="primary"  ></mat-datepicker>
+          </mat-form-field>
+    
+          <button (click)="getReservations()" style="width: 100%; margin-top: 5px; border-radius: 10px; color: white;" [ngStyle]="{'background-color': DarkColor }">GET Reservations</button>
+        </div>
+  
+          <div id="printingArea" style="border-style: solid; border-width: 2px; padding:10px; border-radius: 10px; margin-top: 10px; margin-bottom: 10px;" [ngStyle]="{'border-color':DarkColor}" >
+            <p style="font-size: x-large; margin-top: 10px; " *ngIf="forPrint">Reservations</p>
+            <p style="padding: 0px; margin: 0px;" *ngIf="forPrint">From: {{START}}</p>
+            <p style=" padding: 0px; margin: 0px;" *ngIf="forPrint">To: {{END}}</p>
+  
+          <p  *ngIf="noOrders" style="margin: auto; color: gray; font-size: large;"> No Orders </p>
+          <div  style="margin-top: 5mm;" >
+            <div *ngIf="serviceordershidden">Reservations</div>
+              <table class="resultsTable" >
+                <thead [ngStyle]="{'background-color':DarkColor}" style="color: white;">
+                      <th>Room</th>
+                      <th>Room Or Suite</th>
+                      <th>Multi Rooms</th>
+                      <th>Additional Rooms</th>
+                      <th>Start Date</th>
+                      <th>Nights</th>
+                      <th>End Date</th>
+                      <th>Client Name</th>
+                      <th>ID Number</th>
+                      <th>ID Type</th>
+                      <th>Mobile Number</th>
+                      <th>Rating</th>
+                </thead>
+                <tr *ngFor="let res of Reservations" id="row">
+                    <td>{{ res.RoomNumber }} </td>
+                    <td>{{ setRoomOrSuite(res.RoomOrSuite) }}</td>
+                    <td>{{ setMultiRooms(res.MultiRooms) }}</td>
+                    <td>{{ res.AddRoomNumber }} </td>
+                    <td>{{ res.StartDate }} </td>
+                    <td>{{ res.Nights }}</td>
+                    <td>{{ res.EndDate }}</td>
+                    <td>{{ res.ClientFirstName }} {{res.ClientLastName }}</td>
+                    <td>{{ res.IdNumber }}</td>
+                    <td>{{ res.IdType }}</td>
+                    <td>{{ res.MobileNumber }}</td>
+                    <td>{{ res.Rating }}</td>
+                </tr>
+                </table>
+          </div>
+          <div style="margin-top: 10px;" *ngIf="serviceordershidden">
+            Total Reservations : {{TotalReservations}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

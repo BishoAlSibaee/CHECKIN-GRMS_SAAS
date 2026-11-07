@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design tokens, dark theme -->
+<resources>
+    <color name="ds_background">#081423</color>
+    <color name="ds_surface">#0E223B</color>
+    <color name="ds_card">#152E4D</color>
+    <color name="ds_card_raised">#1B3A60</color>
+    <color name="ds_outline">#1F3F66</color>
+    <color name="ds_text">#F0F4F8</color>
+    <color name="ds_text_secondary">#8EA5BE</color>
+    <color name="ds_accent">#01D5FF</color>
+    <color name="ds_on_accent">#032238</color>
+    <color name="ds_accent_text">#35D7FF</color>
+    <color name="ds_urgent">#FF5353</color>
+    <color name="ds_ready">#00E5A3</color>
+    <color name="ds_progress">#FFB800</color>
+    <color name="ds_info">#4DA3FF</color>
+    <color name="ds_on_status">#FFFFFF</color>
+</resources>

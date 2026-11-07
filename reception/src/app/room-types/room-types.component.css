@@ -1,0 +1,26 @@
+.modify {
+  float: left;
+  width: 25%;
+}
+th {
+  font-size: small;
+  text-align: center;
+  border: 0.5 solid lightgray;
+  color: white;
+}
+td {
+  font-size: smaller;
+  text-align: center;
+  border: 0.5 solid lightgray;
+}
+tr {
+  background-color: lightgray;
+  border: gray solid 1px;
+}
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0.5 solid gray;
+  margin-left: 0px;
+  padding-left: 0px;
+}

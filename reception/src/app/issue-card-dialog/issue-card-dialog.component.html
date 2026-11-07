@@ -1,0 +1,52 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color:white;" >
+        <span style="color:white;">{{getTranslation("ISSUE_CARD_TITLE")}}</span> 
+        {{setRoomOrSuite(reservation.RoomOrSuite)}}
+    </h2>
+    <mat-dialog-content class="container2">
+                <h3 [ngStyle]="{'color': DarkColor }" id="guestIn">Guest Information </h3>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Name: {{reservation.ClientFirstName}} {{reservation.ClientLastName}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Mobile: {{reservation.MobileNumber}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Additional Rooms: {{reservation.AddRoomNumber}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">CheckIn: {{reservation.StartDate}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">Nights: {{reservation.Nights}}</label><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }">CheckOut: {{reservation.EndDate}}</label><br>
+                <div  style="margin-top: 4mm ; display: inline-block; width: 100%;" *ngIf="suiteRoomsHidden">
+                    <h5 class="label" id="suiteRooms">Suite Rooms </h5>
+                    <ul style="list-style-type: none;" >
+                    <li *ngFor="let room of SuiteRooms ; index as i "  class="rooms">
+                        <app-small-room  [data]="room"></app-small-room>
+                    </li>
+                    </ul>
+                </div>
+                <div  style="margin-top: 4mm ; display: inline-block; width: 100%;" *ngIf="additionalRoomsHidden">
+                    <h5 class="label" id="additionalRooms">Additional Rooms </h5>
+                    <ul style="list-style-type: none;" >
+                    <li *ngFor="let room of AdditionalRooms ; index as i "  class="rooms">
+                        <app-small-room  [data]="room"></app-small-room>
+                    </li>
+                    </ul>
+                </div>
+
+                <div  style="margin-top: 4mm ; display: inline-block; width: 100%;">
+                    <h5 class="label" id="additionalRooms">Card Issuers</h5>
+                    <ul style="list-style-type: none; display: flex; " >
+                        <li *ngFor="let issuer of cardIssuers ; index as i " style="box-sizing: border-box; margin: 15px;">
+                            <div style="width: 100%; flex: 1; border-radius: 10px; border: solid 2px gray; box-sizing: border-box; margin: 10px; padding: 15px;">
+                                <mat-label style="width: 100%; font-size: larger; font-weight: bolder; display: block;" [ngStyle]="{'color': DarkColor}">{{getTranslation("issuerNumber")}} {{issuer.name}}</mat-label>
+                                <button class="OrderButton" (click)="issueCard(issuer)">{{getTranslation("issueCard")}}</button>
+                                <button class="OrderButton" (click)="readCard(issuer)">{{getTranslation("readCard")}}</button>
+                                <button class="OrderButton" (click)="cancelCard(issuer)">{{getTranslation("cancelCard")}}</button>
+                                <button class="OrderButton" (click)="stop(issuer)">{{getTranslation("stop")}}</button>
+                                <p style="font-size: large;">{{getActionResult(issuer)}}</p>
+                                <p style="font-size: large; color: red;">{{issuer.action_error}}</p>
+                                <mat-progress-spinner style="width: 30px; height: 30px; margin: auto; text-align: center;" *ngIf="getLoading(issuer)" mode="indeterminate"></mat-progress-spinner>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button class="cancelButton" (click)="closeDialog()" style="margin-right: 5mm;">{{getTranslation("ok")}}</button>
+    </mat-dialog-actions>
+</div>

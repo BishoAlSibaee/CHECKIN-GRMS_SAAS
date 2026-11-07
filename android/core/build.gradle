@@ -1,0 +1,28 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'com.ratco.checkin.core'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 29
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// what every app of the family needs (the apps get these through "api")
+dependencies {
+    api libs.androidx.appcompat
+    api libs.material
+    api 'com.android.volley:volley:1.2.1'
+    api 'com.google.code.gson:gson:2.14.0'
+    api 'com.google.firebase:firebase-auth:23.2.0'
+    api 'com.google.firebase:firebase-messaging:25.1.0'
+    api 'androidx.security:security-crypto:1.1.0-alpha06'
+}

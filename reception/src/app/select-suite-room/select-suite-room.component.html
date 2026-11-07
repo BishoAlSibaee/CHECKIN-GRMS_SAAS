@@ -1,0 +1,28 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+<h5 mat-dialog-title style="color:white;">Suite No: {{Suite.SuiteNumber}}</h5>
+    <mat-dialog-content class="container2">
+        <label class="label">Guest Info </label>
+        <label class="label">{{SuiteReservation.ClientFirstName}} {{SuiteReservation.ClientLastName}}</label>
+        <label class="label">Check In : {{SuiteReservation.StartDate}}</label>
+        <label class="label">Nights : {{SuiteReservation.Nights}}</label>
+        <label class="label">Check Out : {{SuiteReservation.EndDate}}</label>
+
+    <div class="card text-white bg-info mb-3" style="max-width: 20rem; padding: 1mm;">
+        <div class="card-header" style="font-size: 13px;"><span id="sendMessageToSuite"> Send Message To Suite </span> {{Suite.SuiteNumber}}</div>
+        <textarea style="margin-top: 2mm; margin-bottom: 2mm; width: 100%;" [(ngModel)]="messageToSuite" [ngModelOptions]="{standalone: true}"></textarea>
+        <button type="submit" class="btn btn-warning" style="width: 100%;" (click)="sendMessageToSuite(Suite)" >Send Message</button>
+    </div> 
+
+    <div  >
+        <h5>Select Suite {{Suite.SuiteNumber}} Room To Show Detailes </h5>
+        <ul style="list-style-type: none;" >
+            <li *ngFor="let room of Rooms ; index as i "  class="rooms">
+                <app-room-for-suite (click)="selectRoom(room)" [data]="room"></app-room-for-suite>
+            </li>
+        </ul>
+    </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button style="margin-right: 5mm;" (click)="closeDialog()"  id="cancel">Cancel</button>
+    </mat-dialog-actions>
+</div>

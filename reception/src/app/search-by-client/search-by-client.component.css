@@ -1,0 +1,104 @@
+.container {
+justify-content: center;
+}
+.mat-radio-button ~ .mat-radio-button {
+  margin-left: 16px;
+}
+.datePicker {
+  margin-right: 5mm;
+}
+.row {
+  border: lightgray 0.5mm solid;
+  font-size: x-small;
+  padding-top: 2mm;
+  padding-bottom: 2mm;
+  height: 1cm;
+}
+#row {
+  margin-bottom: 1mm;
+}
+th {
+  font-size: small;
+  text-align: center;
+  border: 0.5 solid lightgray;
+  color: white;
+}
+td {
+  font-size: smaller;
+  text-align: center;
+  border: 0.5 solid lightgray;
+}
+tr {
+  background-color: lightgray;
+  border: gray solid 1px;
+}
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0.5 solid gray;
+  margin-left: 0px;
+  padding-left: 0px;
+}
+.InneerContainer{
+  width: 60%;
+  margin: auto;
+}
+.label {
+  margin-top: 10px;
+  width: 100%;
+}
+.title{
+  margin-top: 10px; 
+  text-align: center; 
+  color: white; 
+  font-weight: bolder; 
+  font-size: large;
+  padding-top: 10px; 
+  padding-bottom: 10px; 
+  border-radius: 10px;
+}
+
+.backButton{
+  margin: auto;
+  padding: 10px; 
+  border-radius: 50%;
+}
+
+.AddButton{
+  margin: auto;
+  padding: 10px; 
+  border-radius: 50%; 
+  margin-left: 10px;
+}
+
+.DeleteButton {
+  padding-top:5px;
+  padding-bottom:5px;
+  padding-right:10px;
+  padding-right:10px;
+  background-color:rgb(124, 29, 29);
+  color: white;
+  border-radius:10px;
+  font-size: small;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  flex: 1;
+  border: 0;
+}
+
+.ModifyButton{
+  padding-top:5px;
+  padding-bottom:5px;
+  padding-right:10px;
+  padding-right:10px;
+  background-color:rgb(67, 125, 248);
+  color: white;
+  border-radius:10px;
+  font-size: small;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  flex: 1;
+  border: 0;
+}

@@ -1,0 +1,82 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The look of the app: tokens of values/ds_colors.xml (they change by themselves with the dark mode of the phone) -->
+    <style name="Base.Theme.Test" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ds_accent</item>
+        <item name="colorOnPrimary">@color/ds_on_accent</item>
+        <item name="colorSecondary">@color/ds_accent_text</item>
+        <item name="colorSurface">@color/ds_card</item>
+        <item name="colorOnSurface">@color/ds_text</item>
+        <item name="colorOnSurfaceVariant">@color/ds_text_secondary</item>
+        <item name="colorOutline">@color/ds_outline</item>
+        <item name="colorError">@color/ds_urgent</item>
+        <item name="android:colorBackground">@color/ds_background</item>
+        <item name="android:windowBackground">@color/ds_background</item>
+        <item name="android:statusBarColor">@color/ds_background</item>
+        <item name="android:navigationBarColor">@color/ds_background</item>
+        <item name="android:windowLightStatusBar">@bool/ds_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/ds_light_bars</item>
+        <item name="android:dialogTheme">@style/Ds.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Ds.AlertDialog</item>
+    </style>
+
+    <!-- the window of a dialog is transparent: the card of the layout is what is seen -->
+    <style name="Ds.Dialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="colorPrimary">@color/ds_accent</item>
+        <item name="colorOnPrimary">@color/ds_on_accent</item>
+        <item name="colorSurface">@color/ds_card</item>
+        <item name="colorOnSurface">@color/ds_text</item>
+    </style>
+
+    <style name="Ds.ButtonTonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="backgroundTint">@color/ds_card_raised</item>
+        <item name="android:textColor">@color/ds_text</item>
+        <item name="iconTint">@color/ds_text</item>
+    </style>
+
+    <style name="Ds.ButtonText" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ds_accent_text</item>
+    </style>
+
+    <style name="Theme.Test" parent="Base.Theme.Test" />
+
+    <!-- the fields of the forms -->
+    <style name="Ds.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">@color/ds_accent_text</item>
+        <item name="startIconTint">@color/ds_text_secondary</item>
+        <item name="endIconTint">@color/ds_text_secondary</item>
+    </style>
+
+    <!-- the main button -->
+    <style name="Ds.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="backgroundTint">@color/ds_accent</item>
+        <item name="android:textColor">@color/ds_on_accent</item>
+        <item name="iconTint">@color/ds_on_accent</item>
+    </style>
+
+    <style name="Ds.Label" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ds_text_secondary</item>
+    </style>
+</resources>

@@ -1,0 +1,25 @@
+.MenuBtn {
+  background-color: inherit;
+  border-radius: 8px;
+  width:1.3cm;
+  height:1.3cm;
+  font-size: small;
+  text-align: center;
+  box-shadow: 0px 0px 1px 1px rgba(255, 255, 255, 0.932);
+  background-image: url('../../../../assets/image/05.gif'); 
+  background-size: 50px 50px; 
+  background-repeat: no-repeat;
+}
+
+.ImgBtn {
+  width: 27px;
+  height: 27px;
+  padding-top:3px;
+  margin: 0;
+}
+
+.MenuBtn:hover {
+  background-color: #150036;
+  color: white;
+  box-shadow: 0px 0px 3px 3px rgba(255, 255, 255, 0.425);
+}

@@ -1,0 +1,15 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color:white;" id="setDoorWarningIntervalTitle"><!--Set Door Warning Interval--></h2>
+    <mat-dialog-content class="container2">
+        <!-- <div style="padding:10px; border:solid gray 1px ; border-radius: 10px;  color: white;"> -->
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="currentDoorWarningInterval"><!--Current Door Warning Interval : --></label><br>
+        <label class="CurrentTemp">{{CurrentInterval}} <span id="minutes"><!--Minutes--></span></label><br>
+        <!-- </div> -->
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterNewIntervalInMinutes"><!--Enter New Interval In Minutes--></label><br>
+        <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1" [(ngModel)]="NewInterval" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()" id="cancel" ><!--Cancel--></button>
+    <button class="SetButton" (click)="modifyDoorWarningInterval()"><span id="set"><!--Set--></span></button>
+    </mat-dialog-actions>
+</div>

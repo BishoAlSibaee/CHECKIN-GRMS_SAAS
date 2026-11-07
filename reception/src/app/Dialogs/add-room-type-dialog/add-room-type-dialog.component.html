@@ -1,0 +1,12 @@
+
+<div>
+    <h2 mat-dialog-title id="addRoomType"><!--Add Room Type--></h2>
+    <mat-dialog-content >
+    <label style="margin-bottom: 3mm; width: 100%; " id="enterRoomType"><!--Enter Room Type--></label><br>
+    <input style="margin-bottom: 3mm; width: 100%; " type="text" placeholder="Enter Rooms Number"  [(ngModel)]="roomType" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button (click)="closeDialog()" style="margin-right: 5mm;" id="cancel"><!--Cancel--></button>
+    <button (click)="addRoomType()" ><span id="add"><!--Add Room Type--></span><img style="margin-left: 20mm;" src="./assets/image/add.png" width="20mm" height="20mm"/></button>
+    </mat-dialog-actions>
+</div>

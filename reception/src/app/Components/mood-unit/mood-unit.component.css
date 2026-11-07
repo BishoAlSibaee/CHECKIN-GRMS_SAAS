@@ -1,0 +1,27 @@
+.container 
+{
+    width:120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    box-sizing: border-box;
+    margin: 1px;
+    border-radius: 10px;
+    padding:10px;
+    background-color: white;
+    border: 1px solid #28ba45;
+    box-sizing: border-box;
+    box-shadow: 0 0px 4px rgba(0,0,0,.2);
+}
+
+.info
+{
+    width: 100%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}

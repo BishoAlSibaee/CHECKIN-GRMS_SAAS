@@ -1,0 +1,19 @@
+button {
+  width: 40%;
+}
+.SetButton{
+  padding-top:5px;
+  padding-bottom:5px;
+  padding-right:10px;
+  padding-right:10px;
+  background-color:rgb(67, 125, 248);
+  border-width:1px;
+  border-color:black;
+  color: white;
+  border-radius:10px;
+  font-size: medium;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  flex: 1;
+}

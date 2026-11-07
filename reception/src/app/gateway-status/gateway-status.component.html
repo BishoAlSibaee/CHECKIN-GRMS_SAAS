@@ -1,0 +1,7 @@
+<div class="containerr">
+  <img src="./assets/image/soswarning.gif"
+    style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; margin-left: 0px;"
+    [ngStyle]="{'display':setSosWarning(Rooms.SOS)}">
+  <div class="number"> {{Rooms.RoomNumber}}</div>
+  <img src={{setRoomIcon(Rooms.online)}} class="icon">
+</div>

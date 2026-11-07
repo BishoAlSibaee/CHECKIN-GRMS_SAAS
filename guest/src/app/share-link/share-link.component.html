@@ -1,0 +1,12 @@
+<div style="background-color: #001e3d; text-align: center; padding: 30px; box-sizing: border-box;">
+    <h2 mat-dialog-title style="color: white;">Share Link With Family</h2>
+    <mat-dialog-content class="container2">
+        <div style="width: 100%; text-align: center;">
+            <div style="width: 100%; text-align: center; font-weight: bold;">QR Code</div> 
+            <img src='{{QRCodeUrl}}'>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions style="display: flex;">
+        <button style="margin-left:20px; margin-right: 10px; flex: 1; background-color: #001e3d; color: #8397ac; border:1px solid #8397ac; font-size: larger;" (click)="close()">OK</button>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,13 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color:white;" id="setSetpointInterval0"><!--Set Setpoint Interval--></h2>
+    <mat-dialog-content class="container2">
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="currentSetpointInterval"><!--Current SetPoint Interval : --></label><br>
+        <label class="CurrentTemp">{{CurrentInterval}} <span id="minutes"><!--Minutes--></span></label><br>
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterNewInterval"><!--Enter New Interval In Minutes--></label><br>
+        <input class="input" type="number" min="1" [(ngModel)]="NewInterval" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()" id="cancel"><!--Cancel--></button>
+    <button class="SetButton" (click)="modifySetpointInterval()" ><span id="set"><!--Set Interval--></span></button>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,13 @@
+<div class="containerr"  [ngStyle]="{'border-color': setRoomColor(Rooms.roomStatus) , 'background-color' : setRoomColor(Rooms.roomStatus) , 'display' : setroomDisplay(Rooms.SuiteStatus) , 'box-shadow' : setSelected(Rooms.Selected)}">
+    <!--<img src="./assets/image/soswarning.gif" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; margin-left: 0px;" [ngStyle]="{'display':setSosWarning(Rooms.SOS)}">-->
+    <!--<div [ngStyle]="{'background-image': setGradient(Rooms)}" style="float: right;  width: 1.2cm; height: 60%; margin: 0px; ">
+        <img src={{setRoomIcon(Rooms.dep)}} [ngStyle]="{'display': setIconNoActionRoom(Rooms.dep)}"  class="icon">
+    </div>-->
+
+<div class="number" [ngStyle]="{'background-color': setRoomColor(Rooms.roomStatus)}"> {{Rooms.RoomNumber}} <br><div style="float: left; font-size: small; margin-left: 5px;">{{Rooms.RoomType}}</div></div> 
+
+    
+    <!--<div [ngStyle]="{'background-image': setLowerGradient(Rooms)}" style="width: 100%; height: 0.9cm; margin-top: 22px;">
+        <img class="doorIcon"  [ngStyle]="{'display': setDoorIcon(Rooms)}" src="./assets/image/doors.png"><img [ngStyle]="{'display':setPowerIcon(Rooms)}" class="powerIcon" src="./assets/image/power.png"><img src="./assets/image/screen.png" class="screen" [ngStyle]="{'display':setScreen(Rooms)}" >
+    </div> --> 
+</div>

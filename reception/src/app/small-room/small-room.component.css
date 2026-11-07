@@ -1,0 +1,98 @@
+.containerr {
+    display: block;
+    width: 100%;
+    height: 1cm;
+    border: -2px solid DarkGreen;
+    background-color: #454545;
+  }
+  
+  .number {
+    font-size: medium;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    font-weight: bold;
+    display: inline;
+  }
+  .icon {
+    width: 1cm;
+    height: 1cm;
+    margin: auto;
+    display: block;
+    padding: 2px;
+    margin-top: 7px;
+  }
+  .containerr:hover {
+    opacity: 0.8;
+  }
+  
+  .doorIcon {
+    width: 26px;
+    height: 26px;
+    float: left;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 3px;
+    margin-left: 2px;
+  }
+  
+  .powerIcon {
+    width: 26px;
+    height: 26px;
+    float: left;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 3px;
+    margin-left: 2px;
+  }
+  .screen {
+    width: 26px;
+    height: 26px;
+    float: left;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 3px;
+    margin-left: 2px;
+  }
+  
+  .online{
+    float: right;
+    font-size: x-small;
+    margin-right: 6px;
+  }
+  
+  .loader {
+    border: 2px solid #c2c1c1dc; /* Light grey */
+    border-top: 2px solid #00a2ec; /* Blue */
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    animation: spin 2s linear infinite;
+    float: left;
+    margin-left: 5px;
+    margin-top: 5px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .popuptext{
+    position: absolute;
+    height:fit-content;
+    width:fit-content;
+    display: block;
+    z-index: 999;
+    color:rgb(0, 0, 0);
+    background-color: #dadadaf1;
+    font-size: x-small;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    border-width: 3px;
+    border-color: #000000;
+    justify-content: center;
+    margin-left: 5px;
+  }
+  

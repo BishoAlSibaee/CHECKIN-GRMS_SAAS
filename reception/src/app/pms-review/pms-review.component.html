@@ -1,0 +1,66 @@
+<div>
+  <h2 mat-dialog-title>PMS review</h2>
+  <mat-dialog-content>
+    <p *ngIf="!loading && !linked">This hotel is not linked to a PMS.</p>
+    <p *ngIf="!loading && linked && empty">Nothing needs a decision.</p>
+
+    <ng-container *ngIf="incoming.length > 0">
+      <h3>Refused by GRMS (what the PMS sent)</h3>
+      <table class="review">
+        <tr><th>Event</th><th>Reservation / room</th><th>Why</th><th></th></tr>
+        <tr *ngFor="let e of incoming">
+          <td>{{ e.type }}</td><td>{{ e.entity_id }}</td><td class="why">{{ e.reason }}</td>
+          <td class="buttons">
+            <button (click)="decide('event', e, 'reapply')" title="Apply it again (after the room was linked, for example)">Apply again</button>
+            <button (click)="decide('event', e, 'dismiss')">Dismiss</button>
+          </td>
+        </tr>
+      </table>
+    </ng-container>
+
+    <ng-container *ngIf="outgoing.length > 0">
+      <h3>Not sent to the PMS</h3>
+      <table class="review">
+        <tr><th>Event</th><th>Room</th><th>Tries</th><th>Why</th><th></th></tr>
+        <tr *ngFor="let o of outgoing">
+          <td>{{ o.type }}</td><td>{{ o.entity_id }}</td><td>{{ o.attempts }}</td><td class="why">{{ o.reason }}</td>
+          <td class="buttons">
+            <button (click)="decide('outbox', o, 'retry')">Send again</button>
+            <button (click)="decide('outbox', o, 'dismiss')">Dismiss</button>
+          </td>
+        </tr>
+      </table>
+    </ng-container>
+
+    <ng-container *ngIf="charges.length > 0">
+      <h3>Charges the PMS did not take</h3>
+      <table class="review">
+        <tr><th>Charge</th><th>Why</th><th></th></tr>
+        <tr *ngFor="let c of charges">
+          <td>{{ describe(c) }}</td><td class="why">{{ c.reason }}</td>
+          <td class="buttons">
+            <button (click)="decide('charge', c, 'retry')">Try again</button>
+            <button (click)="decide('charge', c, 'move')">Another room</button>
+            <button (click)="decide('charge', c, 'manual')" title="It was posted by hand at the PMS">Posted by hand</button>
+            <button (click)="decide('charge', c, 'cancel')">Cancel</button>
+          </td>
+        </tr>
+      </table>
+    </ng-container>
+
+    <ng-container *ngIf="differences.length > 0">
+      <h3>Differences found by the nightly comparison</h3>
+      <table class="review">
+        <tr><th>Day</th><th>What</th><th>Reference</th><th>Detail</th><th></th></tr>
+        <tr *ngFor="let d of differences">
+          <td>{{ d.day | slice:0:10 }}</td><td>{{ d.kind }}</td><td>{{ d.reference }}</td><td class="why">{{ d.detail }}</td>
+          <td class="buttons"><button (click)="decide('difference', d, 'resolve')">Solved</button></td>
+        </tr>
+      </table>
+    </ng-container>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button (click)="load()">Refresh</button>
+    <button (click)="close()">Close</button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,236 @@
+  /* .spacer {
+    flex: 1;
+  }
+
+  .toolbar {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #001e3d;
+    color: white;
+    font-weight: 600;
+    padding: 0;
+    margin: 0;
+  }
+
+  .logo {
+    float: left;
+    width: 80px;
+    position: relative;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+    margin-left: 7px;
+    margin-right: 7px;
+  }
+
+  .hotelName {
+    float: left;
+    position: relative;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+    font-size: large;
+    letter-spacing: 3px;
+  }
+
+  .main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .login-container {
+    background: #9a9fb1;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    width: 100%;
+  }
+
+  .login-container h2 {
+    margin-bottom: 15px;
+  }
+
+  .login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+
+  .login-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #001e3d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .login-container button:hover {
+    background-color: #003366;
+  } */
+
+
+
+
+
+
+
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e0e7ff;
+  }
+
+  .top-bar {
+    background-color: #001e3d;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 60px);
+  }
+
+  .login-box {
+    background-color: #ffffff;
+    padding: 70px 10px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    margin: 10px;
+  }
+
+  .logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    position: relative;
+    animation: float 3s ease-in-out infinite;
+    border: solid 7px #002e5d;
+  }
+
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+
+  .login-info {
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+
+  .welcome {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #001e3d;
+    font-weight: bold;
+  }
+
+  .input-group {
+    position: relative;
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  .input-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: silver;
+    pointer-events: none;
+  }
+
+  .input-group input[type="text"] {
+    width: 100%;
+    padding: 14px 18px 14px 45px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 15px;
+    background-color: #dddddd;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .input-group input[type="text"]:focus {
+    border-color: #001e3d;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.12);
+    background-color: #f5f7ff;
+  }
+
+
+  button {
+    width: 100%;
+    padding: 20px 15px;
+    background: linear-gradient(135deg, #001e3d, #003366);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #003366, #001e3d);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  button i {
+    margin-right: 5px;
+    color: silver;
+    font-size: 14px;
+  }

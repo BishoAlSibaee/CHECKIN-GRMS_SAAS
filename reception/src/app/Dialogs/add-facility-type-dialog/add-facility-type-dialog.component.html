@@ -1,0 +1,14 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h1 mat-dialog-title style="color: white;" id="addFacilityTyp"><!--Add Facility Type--></h1>
+    <mat-dialog-content class="container2">
+        <h5 id="currentTypes"><!--Current Types--></h5><br>
+        <p *ngFor="let type of FacilityTypes">{{type.Name}}</p>
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterFacilityTypeName"><!--Enter Facility Type Name--></label>
+        <input class="input" [ngStyle]="{'color': DarkColor }" type="text" [(ngModel)]="Name" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+
+    <mat-dialog-actions>
+        <button class="cancelButton" (click)="closeDialog()" id="cancel"><!--Cancel--></button>
+        <button class="SetButton" (click)="addFacilityType()" id="add"><!--Add Facility Type--></button>
+    </mat-dialog-actions>
+</div>

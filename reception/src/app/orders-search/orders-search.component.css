@@ -1,0 +1,47 @@
+.container {
+  width: 90%;
+}
+.ordersContainer {
+  width: 80%;
+  margin-left: 15%;
+  margin-top: 5mm;
+  margin-bottom: 5mm;
+}
+.mat-radio-button ~ .mat-radio-button {
+  margin-left: 16px;
+}
+.datePicker {
+  margin-right: 5mm;
+}
+.row {
+  border: lightgray 0.5mm solid;
+  font-size: x-small;
+  padding-top: 2mm;
+  padding-bottom: 2mm;
+  height: 1cm;
+}
+#row {
+  margin-bottom: 1mm;
+}
+th {
+  font-size: small;
+  text-align: center;
+  border: 0.5 solid lightgray;
+  color: white;
+}
+td {
+  font-size: smaller;
+  text-align: center;
+  border: 0.5 solid lightgray;
+}
+tr {
+  background-color: lightgray;
+  border: gray solid 1px;
+}
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0.5 solid gray;
+  margin-left: 0px;
+  padding-left: 0px;
+}

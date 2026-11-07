@@ -1,0 +1,138 @@
+.container 
+{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.conditionsLayout 
+{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #9abaeca6;
+    border: 2px solid #2860ba;
+    border-radius: 10px;
+    color: #2860ba;
+    box-sizing: border-box;
+    padding: 10px;
+    box-shadow: 0px 0px 5px #06214c;
+}
+
+.actionsLayout 
+{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #9aecb0a6;
+    border: 2px solid #28ba45;
+    border-radius: 10px;
+    color: #28ba51;
+    box-sizing: border-box;
+    padding: 10px;
+    box-shadow: 0px 0px 5px #064c2b;
+    margin-top: 10px;
+}
+
+.buttonsLayout 
+{
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.deleteButton 
+{
+    border: none; 
+    background-color: red; 
+    color: white; 
+    width: 100%; 
+    height: 35px; 
+    box-sizing: border-box; 
+    padding: 0 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+.deleteButton:hover 
+{
+    background-color: #fe5252;
+}
+.deleteButtonYes
+{
+    border: none; 
+    background-color: red; 
+    color: white; 
+    width: 80px; 
+    height: 35px; 
+    box-sizing: border-box;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+.deleteButtonYes:hover 
+{
+    background-color: #870a0a;
+}
+.deleteButtonNo 
+{
+    border: none; 
+    background-color: rgba(122, 121, 121, 0.695); 
+    color: white; 
+    width: 80px; 
+    height: 35px; 
+    box-sizing: border-box;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+.deleteButtonNo:hover 
+{
+    background-color: #e0e0e0ca;
+}
+
+
+.editButton 
+{
+    width: 100px;
+    height: 35px;
+    background-color: #4da6ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.editButton:hover 
+{
+    background-color: #1a8cff;
+}
+
+.closeButton 
+{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    color: rgb(50, 49, 49);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+}

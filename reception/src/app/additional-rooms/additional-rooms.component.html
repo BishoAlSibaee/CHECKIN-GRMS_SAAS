@@ -1,0 +1,43 @@
+
+<div [ngStyle]="{'background-color': DarkColor }" style="padding: 20px; box-sizing: border-box;">
+    <h2 mat-dialog-title style="margin-bottom: 0; padding-bottom: 0; color: white;" id="addRooms"><!--Add Rooms--></h2>
+    <mat-dialog-content class="CLientInfo" style="margin:0; width:100%;">
+    <div class="slector">
+        <label style="margin-bottom: 3mm; width: 100%; " for="exampleSelect1" id="selectBuilding"><!--Select Building--></label><br>
+        <select style="margin-bottom: 3mm; width: 100%; " (change)="onSelectBuilding()" [(ngModel)]="Building" [ngModelOptions]="{standalone: true}">
+          <option *ngFor="let building of Buildings ;index as i" [ngValue]="building">{{building.buildingName}}</option>
+        </select>
+    </div>
+
+    <div class="slector">
+        <label style="margin-bottom: 3mm; width: 100%; " for="exampleSelect1" id="selectFloor"><!--Select Floor--></label><br>
+        <select style="margin-bottom: 3mm; width: 100%;" (change)="onSelectFloor()" id="exampleSelect1" [(ngModel)]="Floor" [ngModelOptions]="{standalone: true}">
+          <option *ngFor="let floor of Floors ;index as i" [ngValue]="floor">{{floor.floorNumber}}</option>
+        </select>
+    </div>
+
+    <div style="border: 1px solid gray ; border-radius: 5px; box-sizing: border-box; padding: 10px;">
+      <div style="margin-top: 5px; width: 100%; display: inline-block;" >
+        <ul style="list-style-type: none;" >
+          <li *ngFor="let room of Rooms ; index as i "  class="rooms">
+              <app-small-room (click)="selectRoom(i,room)" [data]="room"></app-small-room>
+          </li>
+        </ul>
+      </div>
+
+      <div  style="margin-top: 5px; width: 100%; display: inline-block;">
+        <h5 id="selectedRooms" style="margin: 0; padding: 0;" [ngStyle]="{'color': DarkColor }"><!--Selected Rooms--></h5>
+        <ul style="list-style-type: none;" >
+          <li *ngFor="let room of SelectedRooms ; index as i "  class="rooms">
+              <app-small-room (click)="deleteRoom(i)" [data]="room"></app-small-room>
+          </li>
+        </ul>
+      </div>
+  </div>
+
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()" id="can" ><!--Cancel--></button>
+    <button class="CheckinButton" (click)="addRooms()" ><span id="ad"><!--Add Rooms--></span></button>
+    </mat-dialog-actions>
+</div>

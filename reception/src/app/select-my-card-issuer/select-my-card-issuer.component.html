@@ -1,0 +1,21 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color:white;" >
+        <span style="color:white;">{{getText("selectCardIssuer")}}</span> 
+    </h2>
+    <mat-dialog-content class="container2">
+                <h3 [ngStyle]="{'color': DarkColor }" id="guestIn">{{getText("cardIssuers")}}</h3>
+
+                <div  style="margin-top: 4mm ; display: inline-block; width: 100%;">
+                    <ul style="list-style-type: none; display: flex; " >
+                        <li *ngFor="let issuer of cardIssuers ; index as i " style="box-sizing: border-box; margin: 15px;">
+                            <div style="width: 100%; flex: 1; border-radius: 10px; border: solid 2px gray; box-sizing: border-box; margin: 10px; padding: 15px;" (click)="selectIssuer(issuer)">
+                                <mat-label style="width: 100%; font-size: larger; font-weight: bolder; display: block;" [ngStyle]="{'color': DarkColor}">{{getText("issuerNumber")}} {{issuer.name}}</mat-label>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button class="cancelButton" (click)="closeDialog()" style="margin-right: 5mm;">{{getText("ok")}}</button>
+    </mat-dialog-actions>
+</div>

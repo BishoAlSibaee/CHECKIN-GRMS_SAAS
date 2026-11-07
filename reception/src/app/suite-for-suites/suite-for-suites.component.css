@@ -1,0 +1,18 @@
+.container {
+  width: fit-content;
+  height: fit-content;
+  border: 1px solid;
+  margin-bottom: 1mm;
+  display: block;
+  padding: 2mm;
+  border-radius: 5px;
+}
+.number {
+  font-size: medium;
+  color: white;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  left: 0;
+  top: 0;
+}

@@ -1,0 +1,77 @@
+.rooms {
+  /* float: left;
+  width: 3.5cm;
+  height: 2.5cm;
+  display: block;
+  margin-right: 1mm;
+  position: relative;
+  left: 0;
+  top: 0;
+  margin-top: 1mm;
+  margin-bottom: 1mm; */
+
+  float: left;
+  width: 3.9cm;
+  height: 2.5cm;
+  display: block;
+  margin-right: 2px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  position: relative;
+  left: 0;
+  top: 0;
+}
+.container2{
+  margin-top: 10px; 
+  border-color: gray; 
+  border-width:3px ; 
+  border-radius: 10px; 
+  background-color: white; 
+  margin: 20px;
+}
+.label{
+  margin-bottom: 10px; 
+  width: 100%;
+  display: block;
+  font-size: small;
+  font-weight: bold;
+}
+
+.input{
+  margin-bottom: 10px; 
+  width: 100%;
+  font-size: small;
+  font-weight: bold;
+}
+.cancelButton {
+  padding-top:5px;
+  padding-bottom:5px;
+  padding-right:10px;
+  padding-right:10px;
+  background-color:rgb(255, 255, 255);
+  border-width:1px;
+  border-color:black;
+  border-radius:10px;
+  font-size: medium;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  flex: 1;
+}
+
+.AddButton{
+  padding-top:5px;
+  padding-bottom:5px;
+  padding-right:10px;
+  padding-right:10px;
+  background-color:rgb(67, 125, 248);
+  border-width:1px;
+  border-color:black;
+  color: white;
+  border-radius:10px;
+  font-size: medium;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  flex: 1;
+}

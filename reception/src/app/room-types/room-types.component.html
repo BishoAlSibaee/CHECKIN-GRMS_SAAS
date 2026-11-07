@@ -1,0 +1,29 @@
+
+  <div class="container">
+    <app-intro></app-intro>
+    <h5 style="margin-top: 10px; text-align: center; color: white; font-weight: bolder; padding-top: 10px; padding-bottom: 10px; border-radius: 10px;" [ngStyle]="{'background-color':DarkColor}">Room Types</h5>
+    <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" style="margin-bottom: 20px; margin-top: 20px; padding: 10px; width: fit-content; border-radius: 50%;" type="button" class="btn btn-secondary" (click)="goback()" > <img src="./assets/image/home.png" style="width: 35px; height: 35px;" /></button>
+    <button title="Add Rooms Type" (click)="addRoomType()" style=" width: 60px; height: 60px;margin-left: 10px;margin-right: 10px; margin-bottom: 20px; margin-top: 20px; padding: 10px; border-radius: 50%; color: white;" [ngStyle]="{'background-color': DarkColor }" ><img style="width: 30px; height: 30px;" src="./assets/image/add.png" /></button>
+
+
+    <div style="width: 100%;" class="card-header">
+      All Room Types
+    </div>
+  <table class="resultsTable">
+    <thead [ngStyle]="{'background-color': DarkColor }" >
+
+      <th>Room Type</th>
+      <th>Modify</th>
+      <th>Delete</th>
+
+  </thead>
+  <tbody >
+    <tr *ngFor="let type of RoomTypes ; index as i" >
+      <td >{{type.type}} </td>
+      <td><button title="Modify Room" class="btn btn-secondary" style="margin: auto;" (click)="modifyType(i)">Modify<img src="./assets/image/modify.png" width="20mm" height="20mm" style="margin-left: 2mm;"/></button></td>
+      <td><button title="Delete Room" class="btn btn-secondary" style="margin: auto;" (click)="deleteType(i)">Delete<img src="./assets/image/delete.png" width="20mm" height="20mm" style="margin-left: 2mm;"/></button></td>
+    </tr>
+  </tbody>
+  </table>
+  </div>
+  

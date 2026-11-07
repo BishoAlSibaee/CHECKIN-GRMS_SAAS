@@ -1,0 +1,36 @@
+
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title id="modifyUser00" style="color: white;" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle><!--modify User--></h2>
+      <mat-dialog-content class="container2">
+        <div>
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="name" id="name00"><!--Name--></label><br>
+          <input class="input" [ngStyle]="{'color': DarkColor }" type="text" id="name" aria-describedby="emailHelp"[(ngModel)]="name" [ngModelOptions]="{standalone: true}">
+        </div>
+  
+        <div>
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="jobNumber" id="jobNumber00"><!--Job Number--></label>
+          <input class="input" [ngStyle]="{'color': DarkColor }" type="number" id="jobNumber" aria-describedby="emailHelp" [(ngModel)]="jobNumber" [ngModelOptions]="{standalone: true}">
+        </div>
+  
+        <div>
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="mobile" id="mobil0"><!--Mobile--></label>
+          <input class="input" [ngStyle]="{'color': DarkColor }" type="number" maxlength="10" id="mobile" aria-describedby="emailHelp" [(ngModel)]="mobile" [ngModelOptions]="{standalone: true}">
+        </div>
+      
+      
+        <div>
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="department00"><!--Department--></label>
+          <select class="input" [ngStyle]="{'color': DarkColor }" id="exampleSelect1" [(ngModel)]="department" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let department of Departments ;index as i">{{department}}</option>
+          </select>
+        </div>
+    </mat-dialog-content>
+  
+    <mat-dialog-actions>
+  
+      <button class="cancelButton" (click)="closeDialog()"  id="cancel"><!--Cancel--></button>
+      <button class="SetButton"  type="submit"  (click)="modifyUser()"><span id="add"><!--Add--></span></button>
+  
+    </mat-dialog-actions>
+</div>
+  

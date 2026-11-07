@@ -1,0 +1,35 @@
+
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;" id="addRoom"><!--Add Room--></h2>
+    <mat-dialog-content class="container2">
+    
+      <div class="slector">
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectBuilding"><!--Select Building--></label><br>
+          <select style="margin-bottom: 3mm; width: 100%; " (change)="onSelectBuilding()" id="exampleSelect1" [(ngModel)]="SelectedBuilding" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let building of Buildings ;index as i">{{building.buildingName}}</option>
+          </select>
+      </div>
+
+      <div class="slector">
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectFloor"><!--Select Floor--></label><br>
+          <select style="margin-bottom: 3mm; width: 100%; " (change)="onSelectFloor()" id="exampleSelect1" [(ngModel)]="SelectedFloor" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let floor of Floors ;index as i">{{floor.floorNumber}}</option>
+          </select>
+      </div>
+
+      <label class="label" [ngStyle]="{'color': DarkColor }" id="enterNewRoomNumber"><!--Enter New Room Number--></label><br>
+      <input class="input" [ngStyle]="{'color': DarkColor }" type="number" min="1" max="100" [(ngModel)]="newRoomNumber" [ngModelOptions]="{standalone: true}"><br>
+
+      <div class="slector">
+          <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="selectRoomType"><!--Select RoomType--></label><br>
+          <select style="margin-bottom: 3mm; width: 100%; " id="exampleSelect1" [(ngModel)]="newRoomType" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let type of RoomTypes ;index as i">{{type.type}}</option>
+          </select>
+      </div>
+
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()"  id="cancel"><!--Cancel--></button>
+    <button class="SetButton" (click)="goAddRoom()" ><span id="add"><!--Add Room--></span></button>
+    </mat-dialog-actions>
+</div>

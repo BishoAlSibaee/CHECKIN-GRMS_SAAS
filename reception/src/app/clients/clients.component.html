@@ -1,0 +1,59 @@
+<div class="container">
+    <app-intro></app-intro>
+    <h5 class="title" [ngStyle]="{'background-color':DarkColor}" id="clients"><!--Users--></h5>
+    <div class="InneerContainer">
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+          <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+      </div>
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Add User" (click)="addUser()" class="AddButton" [ngStyle]="{'background-color': DarkColor }" >
+          <img src="./assets/image/plus.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; display:inline-block; margin: auto; text-align: center; font-size: smaller;">Add Client</span>
+      </div>
+      <div style="width: 100%; margin-bottom: 10px; margin-top: 10px; font-size: medium; font-weight: bold;" [ngStyle]="{'color': DarkColor }" id="allUsers"><!--All Users--></div>
+
+
+        <div >
+            <h5 mat-dialog-title style="color:white;" id="selectSearchMode"><!--Select Search Mode--></h5>
+                <mat-radio-group  [(ngModel)]="searchMode" aria-label="Select an option">
+                    <mat-radio-button value="0" >By Mobile Number</mat-radio-button>
+                    <mat-radio-button value="1" >By Id Number</mat-radio-button>
+                </mat-radio-group><br>
+                <label class="label" [ngStyle]="{'color': DarkColor }" id="enterSearchFieldll"><!--Enter Search Field--></label>
+                <input style="margin-bottom: 3mm; width: 100%; " placeholder="search field" min="1" [(ngModel)]="Search" [ngModelOptions]="{standalone: true}" (input)="search($event)">
+                <br>
+                <label style="color: red; font-size: large;">{{error}}</label>
+                <br>
+                <div class="loader" *ngIf="loader"></div>
+            <div>
+                <table class="resultsTable">
+                    <thead style="padding-top: 20px; padding-bottom: 20px;" [ngStyle]="{'background-color': DarkColor }" >
+                    <th id="id">id</th>
+                    <th id="firstName">First Name</th>
+                    <th id="lastName">Last Name</th>
+                    <th id="mobile">Mobile</th>
+                    <th id="email">Email</th>
+                    <th id="idType">Id Type</th>
+                    <th id="idNumber">IdNumber</th>
+                    <th id="modifyClient">Modify Client</th>
+                    </thead>
+                    <tr style="height: 1cm; padding: 2mm;" *ngFor="let client of Clients" class="list-group-item d-flex justify-content-between align-items-center">
+                    <td>{{client.id}}</td>
+                    <td>{{client.FirstName}}</td>
+                    <td>{{client.LastName}}</td>
+                    <td>{{client.Mobile}}</td>
+                    <td>{{client.Email}}</td>
+                    <td>{{client.IdType}}</td>
+                    <td>{{client.IdNumber}}</td>
+                    <td><button title="Modify User" class="ModifyButton" (click)="modifyUser(client)">Modify Client</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+</div>
+</div>

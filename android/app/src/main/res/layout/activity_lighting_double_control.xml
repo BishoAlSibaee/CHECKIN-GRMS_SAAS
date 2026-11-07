@@ -1,0 +1,1516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ds_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".Activities.LightingDoubleControl">
+
+    <LinearLayout
+        android:id="@+id/switchesLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/textView51"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/dc_title"
+            android:textColor="@color/ds_text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/dc_hint"
+            android:textColor="@color/ds_text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/dc_services" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:columnCount="@integer/sb_columns">
+        <LinearLayout
+            android:id="@+id/service1Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView32r112"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Service 1"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button2725112"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button192r112"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button1726112"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button2842112"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/service2Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView65yt1d"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Service 2"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button2723j1h"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button1923j1f"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button1723j1g"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button2823jv1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        </GridLayout>
+
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/dc_switches" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:columnCount="@integer/sb_columns">
+        <LinearLayout
+            android:id="@+id/switch1Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView32"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 1"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button272"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button192"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button172"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button282"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch2Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView65"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 2"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button2723"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button1923"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button1723"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button2823"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch3Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView66"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 3"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27236"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button19236"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17236"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28236"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch4Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView67"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 4"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27237"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button19237"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17237"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28237"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch5Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView32r"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 5"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button2725"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button192r"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button1726"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button2842"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch6Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView65yt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 6"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button2723j"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button1923j"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button1723j"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button2823j"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch7Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView66j"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 7"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27236k"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button19236k"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17236k"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28236k"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch8Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView67s"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 8"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27237a"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button19237A"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17237a"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28237a"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch9Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView32r0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 9"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27250"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button192r0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17260"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28420"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch10Layout0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView65yt0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 10"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button2723j0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button1923j0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button1723j0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button2823j0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch11Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView66j0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 11"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27236k0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button19236k0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17236k0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28236k0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch12Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView67s0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 12"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27237a0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button19237A0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17237a0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28237a0"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch13Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView32r1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 13"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27251"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button192r1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17261"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28421"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch14Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView65yt1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 14"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button2723j1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button1923j1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button1723j1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button2823j1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/switch15Layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_room_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/textView66j1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch 15"
+                android:textColor="@color/ds_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button27236k1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button19236k1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/button17236k1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/button28236k1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_tonal"
+                        android:text="4"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ds_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        </GridLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/create"
+            style="@style/Ds.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:onClick="create"
+            android:text="@string/dc_create" />
+
+        <TextView
+            style="@style/Ds.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/dc_existing" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/multi_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="24dp"
+            android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+</ScrollView>

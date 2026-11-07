@@ -1,0 +1,18 @@
+<div>
+ 
+  
+    <legend id="deleteUser">Remove User</legend>
+    <mat-dialog-content>
+
+    <div class="form-group">
+      <label for="exampleInputEmail1" id="jobNumber">Job Number</label>
+      <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter JobNumber" [(ngModel)]="jobNumber" [ngModelOptions]="{standalone: true}">
+      
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions style="margin-top: 10px;">
+    <button (click)="closeDialog()" style="margin-right: 5mm;" id="cancel">Cancel</button>
+    <button  type="button"  (click)="goRemoveUser()" ><span id="delete">Delete</span><img style="margin-left: 20mm;" src="./assets/image/add.png" width="20mm" height="20mm"/></button>
+  </mat-dialog-actions>
+  
+</div>

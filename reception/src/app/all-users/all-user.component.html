@@ -1,0 +1,41 @@
+<div class="container">
+  <app-intro></app-intro>
+  <h5 class="title" [ngStyle]="{'background-color':DarkColor}" id="users"><!--Users--></h5>
+  <div class="InneerContainer">
+    <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+      <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+        <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+      </button><br>
+      <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+    </div>
+    <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+      <button title="Add User" (click)="addUser()" class="AddButton" [ngStyle]="{'background-color': DarkColor }" >
+        <img src="./assets/image/plus.png" style="width:25px; height:25px; margin: auto;"/>
+      </button><br>
+      <span [ngStyle]="{'color':DarkColor}" style="width: 100%; display:inline-block; margin: auto; text-align: center; font-size: smaller;">Add User</span>
+    </div>
+    <div style="width: 100%; margin-bottom: 10px; margin-top: 10px; font-size: medium; font-weight: bold;" [ngStyle]="{'color': DarkColor }" id="allUsers"><!--All Users--></div>
+    <table class="resultsTable">
+      <thead style="padding-top: 20px; padding-bottom: 20px;" [ngStyle]="{'background-color': DarkColor }" >
+        <th id="name">Name</th>
+        <th id="jobNumber">Job Number</th>
+        <th id="mobile">Mobile</th>
+        <th id="department">Department</th>
+        <th id="control">Control</th>
+        <th id="modifyUser">Modify User</th>
+        <th id="modifyControl">Modify Control</th>
+        <th id="deleteUser">Delete User</th>
+      </thead>
+      <tr style="height: 1cm; padding: 2mm;" *ngFor="let user of users" class="list-group-item d-flex justify-content-between align-items-center">
+        <td>{{user.name}}</td>
+        <td>{{user.jobNumber}}</td>
+        <td>{{user.mobile}}</td>
+        <td>{{user.department}}</td>
+        <td>{{user.control}}</td>
+        <td><button title="Modify User" class="ModifyButton" (click)="modifyUser(user)">Modify User</button></td>
+        <td><button title="Modify Control" class="ModifyControl" [ngStyle]="{'background-color':DarkColor}" (click)="modifyControl(user)">Modify Control</button></td>
+        <td><button title="Delete User" class="DeleteButton" (click)="deleteUser(user)">Delete User</button></td>
+      </tr>
+    </table>
+</div>
+</div>

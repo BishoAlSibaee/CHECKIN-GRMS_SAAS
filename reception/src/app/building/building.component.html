@@ -1,0 +1,40 @@
+
+  <div class="container">
+    <app-intro></app-intro>
+    <h5 class="title" [ngStyle]="{'background-color':DarkColor}" id="buildings0"><!--Buildings--></h5>
+    <div class="InneerContainer">
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+          <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+      </div>
+      <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+        <button title="Add Building" (click)="addBuilding()" class="AddButton" [ngStyle]="{'background-color': DarkColor }" >
+          <img src="./assets/image/plus.png" style="width:25px; height:25px; margin: auto;"/>
+        </button><br>
+        <span [ngStyle]="{'color':DarkColor}" style="width: 100%; display:inline-block; margin: auto; text-align: center; font-size: smaller;">Add Building</span>
+      </div>
+      
+      <div style="width: 100%; margin-top: 20px; margin-bottom: 10px; font-size: medium; font-weight: bold;" [ngStyle]="{'color':DarkColor}" id="allBuildings">All Buildings</div>
+      <table class="resultsTable" >
+      <thead [ngStyle]="{'background-color': DarkColor }">
+        <th id="buildingNumber">Building Number</th>
+        <th id="buildingName">Building Name</th>
+        <th id="floors">Floors</th>
+        <th id="modify">Modify</th>
+        <th id="delete">Delete</th>
+      </thead>
+      <tbody >
+      <tr style="margin-top: 5mm;" *ngFor="let building of CurrentBuildings ; index as i" >
+        <td>{{building.buildingNo}}</td>
+        <td>{{building.buildingName}}</td>
+        <td>{{building.floorsNumber}}</td>
+        <td><button title="Modify Building" class="ModifyButton"  (click)="updateBuilding(building)">Modify</button></td>
+        <td><button title="Delete Building" class="DeleteButton"  (click)="deleteBuilding(building)">Delete</button></td>
+      </tr>
+      </tbody>
+      </table>
+    </div>
+</div>
+  

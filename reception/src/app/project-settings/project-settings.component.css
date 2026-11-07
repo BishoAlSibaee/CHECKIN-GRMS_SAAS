@@ -1,0 +1,84 @@
+.mainTitle{
+    margin-top: 10px; 
+    text-align: center; 
+    color: white; 
+    font-weight: bolder; 
+    padding-top: 10px; 
+    padding-bottom: 10px; 
+    border-radius: 10px;
+}
+.container{
+    width: 100%;
+}
+.InneerContainer{
+    width: 70%;
+    margin: auto;
+}
+.backButton{
+    margin: auto;
+    padding: 10px; 
+    border-radius: 50%;
+}
+.leftSection{
+    margin-top: 20px;
+    display: inline;
+    float: left;
+    width: 49.5%;
+    box-sizing: border-box;
+    margin-right: 1px;
+}
+
+.rightSection{
+    margin-top: 20px;
+    display: inline;
+    float: left;
+    width: 49.5%;
+    box-sizing: border-box;
+    margin-left: 1px;
+    margin-bottom: 5px;
+}
+.unitSection{
+    width: 100%; 
+    margin-top: 2px; 
+    box-sizing: border-box; 
+    padding: 10px;  
+    background-color: rgba(131, 133, 133, 0.459);
+    margin-bottom: 5px;
+}
+.CurrentValue{
+    font-size:large;
+    font-weight: bold;
+    display: inline-block;
+}
+.NewValue{
+    font-size:large;
+    font-weight: bold;
+    color: green;
+    display: inline-block;
+    width: 100%;
+}
+.label {
+    margin: 0;
+    width: 100%;
+    color: #0E223B;
+    display: block;
+    padding: 0;
+  }
+  .rangeItem{
+    width: 100%;
+  }
+  .SaveButton{
+    padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    background-color:rgb(15, 29, 66);
+    border: 0;
+    color: white;
+    font-size: medium;
+    font-weight: bold;
+    width: 20%;
+    display: block;
+    border-radius: 4px;
+    margin-top: 5px;
+  }

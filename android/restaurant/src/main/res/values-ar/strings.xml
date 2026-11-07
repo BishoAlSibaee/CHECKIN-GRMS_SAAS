@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مطعم Checkin</string>
+    <string name="restaurant_title">تطبيق المطعم</string>
+    <string name="restaurant_subtitle">موظفو المطعم والمقهى</string>
+</resources>

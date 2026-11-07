@@ -1,0 +1,78 @@
+<div class="container">
+    <button (click)="closeDialog()" class="closeButton">X</button>
+    <div style="display: flex; flex-direction: row; justify-content: space-between; width: 100%;">
+        <div style="flex: 2;"></div>
+        <p style="font-weight: bold; flex: 1; text-align: center; font-size:large;">{{getTranslation('moodName')}}</p>
+        <p style="font-weight: bold; flex: 1; text-align: center; color: #5b0505; font-size: large;">{{mood.name}}</p>
+        <div style="flex: 2;"></div>
+    </div>
+    <div class="conditionsLayout" *ngIf="mood.conditions != null && mood.conditions.length > 0">
+        <p style="font-size: medium; font-weight: bold; color: #05055b; padding:0; margin:0;">{{getTranslation('conditions')}} {{mood.conditions.length}}</p>
+        <p style="font-size: medium; font-weight: bold; color: #05055b; padding:0; margin:0;">{{getTranslation('matchType')}}: {{getMatchType(mood)}}</p>
+        <div style="display: flex; flex-direction: row; justify-content: space-between; width: 100%;">
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;">{{getTranslation('conditionNumber')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;">{{getTranslation('conditionType')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.conditions[0].deviceName != null && mood.conditions[0].deviceName != ''">{{getTranslation('deviceName')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.conditions[0].dpType != null && mood.conditions[0].dpType != ''">{{getTranslation('dpType')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.conditions[0].dp != null && mood.conditions[0].dp != ''">{{getTranslation('dp')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.conditions[0].dpStatus != null && mood.conditions[0].dpStatus != ''">{{getTranslation('dpStatus')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.conditions[0].loops != null && mood.conditions[0].loops != ''">{{getTranslation('loops')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.conditions[0].time != null && mood.conditions[0].time != ''">{{getTranslation('time')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.conditions[0].timeZoneId != null && mood.conditions[0].timeZoneId != ''">{{getTranslation('timeZoneId')}}</p>
+        </div>
+        <div style="display: flex; flex-direction: row; justify-content: space-between; width: 100%;" *ngFor="let condition of mood.conditions">
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;">{{condition.number}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;">{{condition.type}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="condition.deviceName != null && condition.deviceName != ''">{{condition.deviceName}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="condition.dpType != null && condition.dpType != ''">{{condition.dpType}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="condition.dp != null && condition.dp != ''">{{condition.dp}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="condition.dpStatus != null && condition.dpStatus != ''">{{getValue(condition.dpStatus)}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="condition.loops != null && condition.loops != ''">{{condition.loops}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="condition.time != null && condition.time != '' && !editMoodConfirmVisibility">{{condition.time}}</p>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center;" *ngIf="editMoodConfirmVisibility && condition.type == 'schedule'">
+                <button (click)="increaseConditionTimeHour(condition)">+</button>
+                <button (click)="decreaseConditionTimeHour(condition)">-</button>
+                <input type="text" disabled style=" width: 100px; font-weight: bold; text-align: center; padding:0; margin:0;" *ngIf="condition.time != null && condition.time != ''" value="{{condition.time}}">
+                <button (click)="increaseConditionTimeMinute(condition)">+</button>
+                <button (click)="decreaseConditionTimeMinute(condition)">-</button>
+            </div>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="condition.timeZoneId != null && condition.timeZoneId != ''">{{condition.timeZoneId}}</p>
+        </div>
+    </div>
+    <div class="actionsLayout" *ngIf="mood.actions != null && mood.actions.length > 0">
+        <p style="font-size: medium; font-weight: bold; padding:0; margin:0; color: #044424;">{{getTranslation('actions')}} {{mood.actions.length}}</p>
+        <div style="display: flex; flex-direction: row; justify-content: space-between; width: 100%;">
+            <p style="font-weight: bold; flex: 1; text-align: center;">{{getTranslation('actionNumber')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.actions[0].deviceName != null && mood.actions[0].deviceName != ''">{{getTranslation('deviceName')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.actions[0].dp != null && mood.actions[0].dp != ''">{{getTranslation('dp')}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center;" *ngIf="mood.actions[0].value.toString() != null && mood.actions[0].value.toString() != ''">{{getTranslation('value')}}</p>
+        </div>
+        <div style="display: flex; flex-direction: row; justify-content: space-between; width: 100%;" *ngFor="let action of mood.actions; let i = index;">
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;">{{action.number}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="action.deviceName != null && action.deviceName != ''">{{action.deviceName}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="action.dp != null && action.dp != ''">{{action.dp}}</p>
+            <p style="font-weight: bold; flex: 1; text-align: center; padding:0; margin:0;" *ngIf="action.value.toString() != null && action.value.toString() != '' && !editMoodConfirmVisibility">{{getValue(action.value)}}</p>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center;" *ngIf="editMoodConfirmVisibility">
+                <input type="radio" [name]="'on'+i" value="true" [(ngModel)]="action.value"/><label>On</label>
+                <input type="radio" [name]="'off'+i" value="false" [(ngModel)]="action.value"/><label>Off</label>
+            </div>
+        </div>
+    </div>
+    <div class="buttonsLayout">
+        <div style="display: flex; flex-direction: row; justify-content: center; align-items: center;">
+            <button (click)="editMood()" class="editButton" [ngStyle]="{ 'border-radius': !editMoodConfirmVisibility ? '5px' : '5px 0px 0px 5px' }">{{getTranslation('edit')}}</button>
+            <button class="editButton" *ngIf="editMoodConfirmVisibility" (click)="confirmEdit()" [ngStyle]="{ 'border-radius':'0px'}">{{getTranslation('yes')}}</button>
+            <button class="deleteButtonNo" [ngStyle]="{ 'border-radius': editMoodConfirmVisibility ? '0px 5px 5px 0px' : '0px' }" *ngIf="editMoodConfirmVisibility" (click)="cancelEdit()">{{getTranslation('no')}}</button>
+        </div>
+        <div style="display: flex; flex-direction: row; justify-content: center; align-items: center;">
+            <button class="deleteButton" [ngStyle]="{ 'border-radius': !enableDisableConfirmVisible ? '5px' : '5px 0px 0px 5px' }" (click)="disableOrEnableMood()">{{mood.isEnabled ? getTranslation('disableMood') : getTranslation('enableMood') }}</button>
+            <button class="deleteButtonYes" *ngIf="enableDisableConfirmVisible" (click)="confirmEnableDisable()">{{getTranslation('yes')}}</button>
+            <button class="deleteButtonNo" [ngStyle]="{ 'border-radius': enableDisableConfirmVisible ? '0px 5px 5px 0px' : '0px' }" *ngIf="enableDisableConfirmVisible" (click)="cancelEnableDisable()">{{getTranslation('no')}}</button>
+        </div>
+        <div style="display: flex; flex-direction: row; justify-content: center; align-items: center;">
+            <button class="deleteButton" [ngStyle]="{ 'border-radius': !confirmationVisible ? '5px' : '5px 0px 0px 5px' }" (click)="deleteMood()">{{!confirmationVisible ? getTranslation('delete') : getTranslation('areYouSureDelete') }}</button>
+            <button class="deleteButtonYes" *ngIf="confirmationVisible" (click)="confirmDelete()">{{getTranslation('yes')}}</button>
+            <button class="deleteButtonNo" [ngStyle]="{ 'border-radius': confirmationVisible ? '0px 5px 5px 0px' : '0px' }" *ngIf="confirmationVisible" (click)="cancelDelete()">{{getTranslation('no')}}</button>
+        </div>
+    </div>
+</div>

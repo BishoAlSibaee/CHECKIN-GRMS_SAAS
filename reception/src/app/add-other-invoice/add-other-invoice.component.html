@@ -1,0 +1,25 @@
+<div style="margin: 0; padding: 10px; box-sizing: border-box;" [ngStyle]="{'background-color': DarkColor }">
+    <h5 style="color: white;"><span style="color: white;" id="addInvoiceToRoom"><!--Add Invoice To Room--></span> {{ROOM.RoomNumber}}</h5>
+    <mat-dialog-content class="container2">
+        <div class="form-group" style="margin-top: 10px;">
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="enterInvoiceNumber"><!--Enter Invoice Number--></label>
+            <input class="input" [ngStyle]="{'color': DarkColor }" type="number" [(ngModel)]="InvoiceNumber" [ngModelOptions]="{standalone: true}"><br>
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="enterInvoiceType"><!--Enter Invoice Type--></label>
+            <input class="input" [ngStyle]="{'color': DarkColor }" type="text" [(ngModel)]="InvoiceType" [ngModelOptions]="{standalone: true}"><br>
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="enterInvoiceDate"><!--Enter Invoice Date--></label>
+            <input class="input" [ngStyle]="{'color': DarkColor }" type="date" [(ngModel)]="Date" [ngModelOptions]="{standalone: true}"><br>
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="total"><!--Total--></label>
+            <input class="input" [ngStyle]="{'color': DarkColor }" type="number" [(ngModel)]="Total" [ngModelOptions]="{standalone: true}"><br>
+        </div>
+        </mat-dialog-content>
+        <mat-dialog-actions>
+            <button (click)="closeDialog()" class="cancelButton" id="cancel" ><!--Cancel--> </button>
+            <button (click)="addInvoice()" class="SetButton"><span id="add"><!--Add Invoice--></span></button>
+        </mat-dialog-actions>
+</div>

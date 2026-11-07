@@ -1,0 +1,67 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title id="modifyControl00" style="color: white;" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle><!--modify Control--></h2>
+      <mat-dialog-content class="container2">
+        <div>
+          <label class="label" [ngStyle]="{'color': DarkColor }" id="buildingsLabel00"><!--Buildings--></label>
+          <ul style="list-style-type: none;" >
+            <li *ngFor="let building of Buildings ; index as i "  class="rows">
+                <button class="buildingButton" [ngStyle]="{'background-color': DarkColor }" (click)="addBuilding(building)" >{{building.buildingName}}</button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="floorsLabel00"><!--Floors--></label>
+            <ul style="list-style-type: none;" >
+                <li *ngFor="let floor of Floors ; index as i "  class="rows">
+                    <button class="floorButton" [ngStyle]="{'background-color': BlueColor }" (click)="addFloor(floor)" >{{getBuilding(floor)}} floor {{floor.floorNumber}}</button>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="roomsLabel00"><!--Rooms--></label>
+            <ul style="list-style-type: none;" >
+                <li *ngFor="let room of Rooms ; index as i "  class="rows">
+                    <button class="roomButton" [ngStyle]="{'background-color': GreenColor }" (click)="addRoom(room)" >{{room.RoomNumber}}</button>
+                </li>
+            </ul>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-content class="container2">
+        <div>
+          <label class="label" [ngStyle]="{'color': DarkColor }" id="buildingsLabel200"><!--Buildings--></label>
+          <ul style="list-style-type: none;" >
+            <li *ngFor="let building of SelectedBuildings ; index as i "  class="rows">
+                <button class="buildingButton" [ngStyle]="{'background-color': DarkColor }" (click)="deleteBuilding(building)" >{{building.buildingName}}</button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="floorsLabel200"><!--Floors--></label>
+            <ul style="list-style-type: none;" >
+                <li *ngFor="let floor of SelectedFloors ; index as i "  class="rows">
+                    <button class="floorButton" [ngStyle]="{'background-color': BlueColor }" (click)="deleteFloor(floor)" >{{getBuilding(floor)}} floor {{floor.floorNumber}}</button>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <label class="label" [ngStyle]="{'color': DarkColor }" id="roomsLabel200"><!--Rooms--></label>
+            <ul style="list-style-type: none;" >
+                <li *ngFor="let room of SelectedRooms ; index as i "  class="rows">
+                    <button class="roomButton" [ngStyle]="{'background-color': GreenColor }" (click)="deleteRoom(room)" >{{room.RoomNumber}}</button>
+                </li>
+            </ul>
+        </div>
+    </mat-dialog-content>
+  
+    <mat-dialog-actions>
+  
+      <button class="cancelButton" (click)="closeDialog()"  id="cancel000"><!--Cancel--></button>
+      <button class="SetButton"  type="submit"  (click)="modifyControl()"><span id="add000"><!--Add--></span></button>
+  
+    </mat-dialog-actions>
+</div>

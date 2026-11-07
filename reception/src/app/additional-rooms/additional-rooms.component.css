@@ -1,0 +1,88 @@
+.rooms {
+  float: left;
+  display: block;
+  margin-right: 1mm;
+  position: relative;
+  left: 0;
+  top: 0;
+}
+.CLientInfo{
+  border: grey 1mm solid; 
+  border-radius: 10px; 
+  width: 99%; 
+  background-color: white;
+  margin: 20px;
+}
+
+.NightsInfo{
+  border: grey 1mm solid; 
+  border-radius: 10px; 
+  margin-top: 10px; 
+  width: 99%;
+  background-color: white;
+}
+
+.label{
+  margin-bottom: 5px; 
+  font-size: small; 
+  width: 100%;
+  padding-left: 10px;
+  font-weight: bold;
+}
+
+.input{
+  margin-bottom: 5px; 
+  font-size: medium; 
+  width:96%;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.cancelButton {
+  padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    background-color:rgb(255, 255, 255);
+    border-width:1px;
+    border-color:black;
+    border-radius:10px;
+    font-size: medium;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-right: 2px;
+    flex: 1;
+}
+
+.addRoomsButton {
+  padding-top:5px;
+  padding-bottom:5px;
+  padding-right:10px;
+  padding-right:10px;
+  background-color:rgb(145, 145, 145);
+  border-width:1px;
+  border-color:black;
+  color: white;
+  border-radius:10px;
+  font-size: medium;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+.CheckinButton{
+  padding-top:5px;
+    padding-bottom:5px;
+    padding-right:10px;
+    padding-right:10px;
+    background-color:rgb(67, 125, 248);
+    border-width:1px;
+    border-color:black;
+    color: white;
+    border-radius:10px;
+    font-size: medium;
+    font-weight: bold;
+    margin-left: 2px;
+    margin-right: 2px;
+    flex: 1;
+}

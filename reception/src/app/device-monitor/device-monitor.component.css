@@ -1,0 +1,33 @@
+.box {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #fff;
+}
+.options label {
+  display: inline-block;
+  min-width: 260px;
+  margin: 4px 16px 4px 0;
+}
+.filters input, .filters select {
+  margin-right: 8px;
+  margin-bottom: 6px;
+}
+.on {
+  color: #2e8b57;
+  font-weight: bold;
+}
+.off {
+  color: #7a7f87;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: small;
+}
+th, td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid #eceff3;
+}

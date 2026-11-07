@@ -1,0 +1,14 @@
+<div [ngStyle]="{'background-color': DarkColor }">
+    <h2 mat-dialog-title style="color: white;" id="setWelcomeMessage"><!--Set Welcome Message--></h2>
+    <mat-dialog-content class="container2">
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="currentWelcomeMessage"><!--Current Welcome Message--></label><br>
+        <label class="CurrentTemp">{{CurrentWelcomeMessage}}</label><br>
+        <label class="label" [ngStyle]="{'color': DarkColor }" id="enterNewWelcomeMessage"><!--Enter New Welcome Message--></label><br>
+        <label style="margin-bottom: 3mm; width: 100%; color: red; font-style: italic;" id="forGuestName"><!--For Guest Name Enter *G With One Space Befor and After--></label><br>
+        <input class="input" type="textarea" [(ngModel)]="NewWelcomeMessage" [ngModelOptions]="{standalone: true}"><br>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+    <button class="cancelButton" (click)="closeDialog()" style="margin-right: 5mm;" id="cancel"><!--Cancel--> </button>
+    <button class="SetButton" (click)="setWelcomeMessage()" ><span id="set"><!--Set--></span></button>
+    </mat-dialog-actions>
+</div>

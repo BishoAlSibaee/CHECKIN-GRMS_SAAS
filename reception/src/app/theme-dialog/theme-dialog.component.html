@@ -1,0 +1,18 @@
+<div>
+    <mat-dialog-content >
+            <h5>Select Theme</h5>
+            <label style="margin-bottom: 3mm; width: 100%; ">Current Theme {{Current}}</label>
+            
+            <div class="slector">
+                <select (change)="onThemeSelected($event)" style="margin-bottom: 3mm; width: 100%; "   [(ngModel)]="NewTheme" [ngModelOptions]="{standalone: true}">
+                  <option *ngFor="let theme of ThemesNames ;let i = index" [value]="i">{{theme}}</option>
+                </select>
+              </div>
+
+        </mat-dialog-content>
+
+            <mat-dialog-actions>
+                <button (click)="closeDialog()" style="margin-right: 5mm;" >Cancel </button>
+                <button (click)="setTheme()" >SET<img style="margin-left: 20mm;" src="./assets/image/add.png" width="20mm" height="20mm"/></button>
+            </mat-dialog-actions>
+</div>

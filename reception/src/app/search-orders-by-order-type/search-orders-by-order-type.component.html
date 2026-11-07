@@ -1,0 +1,88 @@
+<div class="container">
+  <app-intro></app-intro>
+  <h5 style="margin-top: 10px; text-align: center; color: white; font-weight: bolder; padding-top: 10px; padding-bottom: 10px; border-radius: 10px;" [ngStyle]="{'background-color':DarkColor}" id="searchOrdersByOrderType">Search Orders By Order Type</h5>
+  <div class="InneerContainer">
+    <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+      <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+        <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+      </button><br>
+      <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+    </div>
+    <div *ngIf="forPrint" style="display: inline-block; justify-content: center; margin-right: 20px;">
+      <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" printSectionId="printingArea" ngxPrint>
+        <img src="./assets/image/printer.png" style="width:25px; height:25px; margin: auto;"/>
+      </button><br>
+      <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Print</span>
+    </div>
+    <div style="margin-top: 10px; border-style: solid; border-width: 2px; padding:10px; border-radius: 10px;" [ngStyle]="{'border-color':DarkColor}">
+        <mat-form-field color="accent" appearance="fill" class="datePicker">
+          <mat-label >Select Start Date</mat-label>
+          <input matInput  [matDatepicker]="picker1" [(ngModel)]="selectedStartDate">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1 color="primary"></mat-datepicker>
+        </mat-form-field>
+  
+        <mat-form-field color="accent" appearance="fill" class="datePicker">
+          <mat-label >Select End Date</mat-label>
+          <input matInput  [matDatepicker]="picker2" [(ngModel)]="selectedEndDate">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2 color="primary"></mat-datepicker>
+        </mat-form-field>
+
+
+        <div>
+            <h4 id="selectOrderType">Select Order Type</h4>
+            <mat-form-field  appearance="fill">
+                <mat-label>Order Type</mat-label>
+                <mat-select  [(ngModel)]="OrderType" name="food">
+                <mat-option *ngFor="let o of orderTypes" [value]="o">
+                    {{o}}
+                </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+  
+  
+        <mat-radio-group aria-label="Select Order Status" [(ngModel)]="RoomOrderStatus">
+          <mat-radio-button value="0">UnDone</mat-radio-button>
+          <mat-radio-button value="1">Done</mat-radio-button>
+        </mat-radio-group><br>
+      
+  
+        <button (click)="getOrdersByType()" style="width: 100%; margin-top: 5px; border-radius: 10px; color: white;" [ngStyle]="{'background-color': DarkColor }">GET</button>
+      </div>
+
+        <div id="printingArea" style="border-style: solid; border-width: 2px; padding:10px; border-radius: 10px; margin-top: 10px; margin-bottom: 10px;" [ngStyle]="{'border-color':DarkColor}">
+          <p style="font-size: x-large; margin-top: 10px; " *ngIf="forPrint">ORDERS</p>
+          <p style="padding: 0px; margin: 0px;" *ngIf="forPrint">From: {{this.START}}</p>
+          <p style=" padding: 0px; margin: 0px;" *ngIf="forPrint">To: {{this.END}}</p>
+          <p style="padding: 0px; margin: 0px;" *ngIf="forPrint">OrderType: {{this.OrderType}} </p>
+
+        <p *ngIf="noOrders" style="margin-top: 5mm;  color: gray; font-size: large;"> No Orders </p>
+
+        <div  style="margin-top: 5mm;" *ngIf="serviceordershidden">
+          <div >Service Orders</div>
+          <table  class="resultsTable" >
+            <thead [ngStyle]="{'background-color': DarkColor }" >
+              <th>Order</th>
+              <th>Room</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Done By</th>
+              <th>Done At</th>
+            </thead>
+            <tr *ngFor="let order of Orders" id="row">
+                <td>{{ order.dep }}</td>
+                <td>{{ order.roomNumber }}</td>
+                <td>{{ convertMillisToDateAndTime(order.dateTime) }}</td>
+                <td>{{ makeStatus( order.status )}}</td>
+                <td>{{  getTheUser( order.responseEmployee)}}</td>
+                <td>{{ convertMillisToDateAndTime(order.responseDateTime) }}</td>
+            </tr>
+          </table>
+            <div style="margin-top: 10px;" *ngIf="serviceordershidden">Total Orders : {{TotalOrders}}</div>
+        </div>
+      </div>
+    </div>
+     
+  </div>

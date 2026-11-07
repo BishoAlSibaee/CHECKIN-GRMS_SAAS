@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Test"
+        tools:replace="android:allowBackup">
+
+        <activity
+            android:name=".Activities.ControllersActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+
+        <activity
+            android:name=".Activities.MakeMoodNew"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"/>
+
+        <meta-data
+            android:name="THING_SMART_APPKEY"
+            android:value="ywywa4scv7ju7rn8u3ru" />
+        <meta-data
+            android:name="THING_SMART_SECRET"
+            android:value="tqxrfpwsvvnkjafycqam9rhxua84da3s" />
+
+        <activity
+            android:name=".Activities.Login"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Test">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".Activities.Rooms"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.RoomManager"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.EventsLogActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.LightingControl"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.IRManagerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.LightingDoubleControl"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.Moods"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.MakeMood"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.EditMood"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+        <activity
+            android:name=".Activities.ScreenButtons"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+
+    </application>
+
+</manifest>

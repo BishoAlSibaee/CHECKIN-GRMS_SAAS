@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menu_controllers" android:title="@string/menu_controllers" />
+    <item android:id="@+id/menu_events" android:title="@string/menu_events" />
+    <item android:id="@+id/menu_switch_hotel" android:title="@string/switch_hotel" />
+    <item android:id="@+id/menu_add_home" android:title="@string/menu_add_home" />
+    <item android:id="@+id/menu_delete_home" android:title="@string/menu_delete_home" />
+    <item android:id="@+id/menu_add_admin" android:title="@string/menu_add_admin" />
+    <item android:id="@+id/menu_logout" android:title="@string/menu_logout" />
+</menu>

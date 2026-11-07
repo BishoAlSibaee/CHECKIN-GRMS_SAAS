@@ -1,0 +1,182 @@
+<div class="container">
+    <app-intro></app-intro>
+    <!-- header -->
+    <div style="display: flex; justify-content: center; ">
+        <p style="font-size: x-large; color: black;">Moods Manager</p>
+    </div>
+    <!-- body -->
+    <div style="display: flex; justify-content: center; box-sizing: border-box; padding: 20px;">
+
+        <div style="flex: 2; box-sizing: border-box; padding: 20px;">
+
+            <mat-tab-group style="width: 100%; height: 100%;">
+
+                <mat-tab>
+                    <ng-template mat-tab-label>
+                        <p class="tabStyle">{{ getTranslation('manageMoods') }}</p>
+                    </ng-template>
+                    <div style="width:100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <p class="caption">{{ getTranslation('manageMoods') }}</p>
+                        <mat-tab-group style="width: 100%; height: 100%;" (selectedTabChange)="tabChanged($event)">
+                            <!-- <mat-tab style="height: 100%;">
+                                <ng-template mat-tab-label>
+                                    <p class="tabStyle">{{ getTranslation('allMoods') }}</p>
+                                </ng-template>
+                                <div style="width:100%; margin-top: 10px; display: flex; flex-direction: column; justify-content: center; align-items:center; box-sizing: border-box; padding: 20px; border-radius: 10px; background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,.2);">
+                                    <div style="width: 50%; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.2); border-radius: 5px;">
+                                        <mat-icon style="color: gray; margin-right: 20px; margin-left: 20px;">search</mat-icon>
+                                        <input type="search" style="border: none; font-size: large; width: 100%; outline: none;"  (input)="searchMood($event)"/>
+                                    </div>
+                                    <ul style="width: 100%; margin-top: 10px; list-style-type: none;padding: 0; display: flex; flex-wrap: wrap; gap: 5px; box-sizing: border-box;">
+                                        <li *ngFor="let mood of displayedMoods">
+                                            <app-mood-unit [data]="mood" (click)="viewMood(mood)"></app-mood-unit>
+                                        </li>
+                                    </ul>
+                                    <mat-paginator style="width: 100%; margin-top: 10px;" [length]="allMoods.length"[pageSize]="pageSize"[pageSizeOptions]="[60, 120]"(page)="onPageChange($event)"aria-label="Select page"></mat-paginator>
+                                </div>
+                            </mat-tab> -->
+                            <mat-tab style="height: 100%;">
+                                <ng-template mat-tab-label>
+                                    <p class="tabStyle">{{ getTranslation('moodsByRoom') }}</p>
+                                </ng-template>
+                                <div style="width:100%; height: 100%; display: flex; justify-content: center; align-items: start; box-sizing: border-box; padding: 20px;">
+
+                                    <div class="roomsSection">
+                                        <div *ngFor="let roomGroup of rooms; let i = index"style="width: 100%; box-sizing: border-box;">
+                                            <p style="font-weight: bold; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Building {{roomGroup[0].Building}} Floor {{roomGroup[0].Floor}}</p>
+                                            <ul style="list-style-type: none;padding: 0;margin: 0; display: flex; flex-wrap: wrap; gap: 3px;">
+                                                <li *ngFor="let room of roomGroup">
+                                                    <app-room-for-moods [Room]="room" [selectedRoom]="getSelectedRoom()" (click)="setSelectedRoom(room)"></app-room-for-moods>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div style="flex: 2; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: start; box-sizing: border-box; padding: 20px; background-color: white; border-radius: 10px; margin-top: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.2); margin-left: 20px;">
+                                        <div style="display: flex; align-items: center; justify-content: center;">
+                                            <p style="flex: 1; font-size: large; color: black; font-weight: bold; font-size: x-large;">{{ getSelectedRoom().RoomNumber }}</p>
+                                            <p style="flex: 1;">{{getTranslation("currentRoom")}}</p>
+                                        </div>
+                                        <p style="padding: 0; margin: 0; font-size: small; color:gray;">{{getTranslation("selectRequiredRoom")}}</p>
+                                        <div style="width: 100%; height: 100%; margin-top: 20px; display: flex; justify-content: center; align-items: start;">
+                                            <ul style="width: 100%; list-style-type: none;padding: 0;margin: 0; display: flex; flex-wrap: wrap; gap: 5px;">
+                                                <li *ngFor="let mood of getSelectedRoom().moods">
+                                                    <app-mood-unit [data]="mood" (click)="viewMood(mood)"></app-mood-unit>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                
+                            </mat-tab>
+                        </mat-tab-group>
+                        
+                    </div>
+                </mat-tab>
+
+                <mat-tab>
+                    <ng-template mat-tab-label>
+                        <p class="tabStyle">{{ getTranslation('addMoods') }}</p>
+                    </ng-template>
+                    <div style="width:100%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <p class="caption">{{ getTranslation('addMoods') }}</p>
+                        <div style="width: 100%; display: flex; justify-content: center; align-items: start; ">
+                            <div class="roomsSection">
+                                <p class="caption">{{ getTranslation('selectRooms') }}</p>
+                                <!-- <button class="allRoomsButton" (click)="selectAllRooms()" [ngStyle]="{'background-color': allSelected ? 'rgba(8, 45, 154, 0.553)' : 'rgba(105, 105, 106, 0.553)'}">{{ getTranslation('allRooms') }}</button> -->
+                                <div *ngFor="let roomGroup of rooms; let i = index"style="width: 100%; box-sizing: border-box;">
+                                    <div style="display: flex; width: 100%; justify-content: center; align-items: center;">
+                                        <input type="checkbox" [id]="'floor'+ i" (change)="checkChanged($event,roomGroup)">
+                                        <p style="flex: 1; font-weight: bold; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Building {{roomGroup[0].Building}} Floor {{roomGroup[0].Floor}}</p>
+                                    </div>
+
+                                    <ul style="list-style-type: none;padding: 0;margin: 0; display: flex; flex-wrap: wrap; gap: 3px;">
+                                        <li *ngFor="let room of roomGroup">
+                                            <app-room-for-moods [Room]="room" [Rooms]="selectedRooms" (click)="selectedRoomForCreat = room"></app-room-for-moods>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="roomsSection" style="flex: 2; height: 100%; margin-left: 20px;">
+                                <mat-tab-group style="width: 100%;">
+
+                                    <mat-tab>
+
+                                         <ng-template mat-tab-label>
+                                            <p style="width: 100%; color: blue; font-size: x-large; font-weight: bolder;">{{ getTranslation('scheduleMood') }}</p>
+                                        </ng-template>
+
+                                        <div class="roomsSection" style="margin: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                            <div style="width: 100%;">
+                                                <p class="caption">{{ getTranslation('conditions') }}</p>
+                                                <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+                                                    <button class="dayButton" [ngStyle]="{'background-color': sunday ? 'rgba(8, 45, 154, 0.553)' : 'rgba(100, 101, 101, 0.553)'}" (click)="sunday = !sunday">{{ getTranslation('sunday') }}</button>
+                                                    <button class="dayButton" [ngStyle]="{'background-color': monday ? 'rgba(8, 45, 154, 0.553)' : 'rgba(100, 101, 101, 0.553)'}" (click)="monday = !monday">{{ getTranslation('monday') }}</button>
+                                                    <button class="dayButton" [ngStyle]="{'background-color': tuesday ? 'rgba(8, 45, 154, 0.553)' : 'rgba(100, 101, 101, 0.553)'}" (click)="tuesday = !tuesday">{{ getTranslation('tuesday') }}</button>
+                                                    <button class="dayButton" [ngStyle]="{'background-color': wednesday ? 'rgba(8, 45, 154, 0.553)' : 'rgba(100, 101, 101, 0.553)'}" (click)="wednesday = !wednesday">{{ getTranslation('wednesday') }}</button>
+                                                    <button class="dayButton" [ngStyle]="{'background-color': thursday ? 'rgba(8, 45, 154, 0.553)' : 'rgba(100, 101, 101, 0.553)'}" (click)="thursday = !thursday">{{ getTranslation('thursday') }}</button>
+                                                    <button class="dayButton" [ngStyle]="{'background-color': friday ? 'rgba(8, 45, 154, 0.553)' : 'rgba(100, 101, 101, 0.553)'}" (click)="friday = !friday">{{ getTranslation('friday') }}</button>
+                                                    <button class="dayButton" [ngStyle]="{'background-color': saturday ? 'rgba(8, 45, 154, 0.553)' : 'rgba(100, 101, 101, 0.553)'}" (click)="saturday = !saturday">{{ getTranslation('saturday') }}</button>
+                                                </div>
+                                                <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px; align-items: center;">
+                                                    <button (click)="decreaseHours()" class="increaseDecreaseBtn">-</button>
+                                                    <button (click)="increaseHours()" class="increaseDecreaseBtn">+</button>
+                                                    <label style="width: 50px; text-align: center;">{{hour}} : {{minute}}</label>
+                                                    <button (click)="decreaseMinutes()" class="increaseDecreaseBtn">-</button>
+                                                    <button (click)="increaseMinutes()" class="increaseDecreaseBtn">+</button>
+                                                </div>
+                                            </div>
+                                            <div style="width: 100%;">
+                                                <p class="caption">{{ getTranslation('actions') }}</p>
+                                                <ul style="width: 100%;list-style-type: none; display: flex; justify-content: start; align-items:start; gap: 10px;" >
+                                                    <li *ngFor="let device of selectedRoomForCreat.devices; let i = index;">
+                                                        <div style="width:fit-content; font-size: small; background-color: white; border-radius: 5px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.2); box-sizing: border-box; padding: 10px;" *ngIf="!device.name?.includes('Gatway') && !device.name?.includes('Lock') && !device.name?.includes('ServiceSwitch')">
+                                                            <p style="font-size: small; color: blue; overflow: hidden; white-space-collapse: preserve;">{{device.name}}</p>
+                                                            <div *ngFor="let dp of device.dps; let j = index;" style="width: 100%;">
+                                                                <div *ngIf="dp.name.includes('Switch')" style="width: 100%; border: 1px solid blue; border-radius: 5px; box-sizing: border-box; padding: 5px; margin-bottom: 5px;">
+                                                                    <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
+                                                                        <mat-icon *ngIf="dp.type.toString() == 'bool'">power_settings_new</mat-icon>
+                                                                        <mat-icon *ngIf="dp.type.toString() == 'value'">repeat_one</mat-icon>
+                                                                        <mat-icon *ngIf="dp.type.toString() == 'enum'">format_list_bulleted</mat-icon>
+                                                                        <p style="flex: 1;">{{dp.name}}</p>
+                                                                        <input type="checkbox" [id]="'dpCheck'+i+j" (change)="deviceDpSelected($event,device,dp,j)"/>
+                                                                    </div>
+                                                                    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;" *ngIf="dp.selected">
+                                                                        <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
+                                                                            <p style="flex: 1;">{{ getTranslation('buttonNumber') }}</p>
+                                                                            <p style="flex: 1;">{{dp.dpId}}</p>
+                                                                        </div>
+                                                                        <div>
+                                                                            <input type="radio" [name]="'status' + i + j" value="true" [(ngModel)]="dp.selected" (change)="statusChenged(device,dp,i,j,true)"><label>{{dp.dataBool?.trueValue}}</label>
+                                                                            <input type="radio" [name]="'status' + i + j" value="false" [(ngModel)]="dp.selected" (change)="statusChenged(device,dp,i,j,false)"><label>{{dp.dataBool?.falseValue}}</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div style="width: 100%;">
+                                                <p class="caption">{{ getTranslation('moodName') }}</p>
+                                                <div style=" display: flex; align-items: center; justify-content: center;">
+                                                    <label style="margin-left: 10px; margin-right: 10px;">{{selectedRooms.length == 1 ? selectedRoomForCreat.RoomNumber : getTranslation('roomNumber') }}</label>
+                                                    <input type="text" id="moodName" (input)="setNewMoodName($event)" style="border: none; box-shadow: 0 2px 10px rgba(0,0,0,.2); box-sizing: border-box; padding: 5px; text-align: center;" [placeholder]="getTranslation('enterMoodName')">
+                                                    <label style="margin-left: 10px; margin-right: 10px;">{{random}}</label>
+                                                </div>
+                                            </div>
+                                            <button class="sendButton" (click)="sendAddOrder()">{{getTranslation("sendOrder")}}</button>
+                                        </div>
+                                    </mat-tab>
+                                </mat-tab-group>
+                            </div>
+                        </div> 
+                    </div>
+                </mat-tab>
+
+            </mat-tab-group>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<div class="containerr"  ><!--[ngStyle]="{'border-color': setRoomColor(Rooms.powerStatus) , 'background-color' : setBodyColor(Rooms.powerStatus)}"-->
+    <img src="./assets/image/soswarning.gif" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; margin-left: 0px;" [ngStyle]="{'display':setSosWarning(Rooms.SOS)}">
+    <div class="number" > {{Rooms.RoomNumber}}</div> <!--[ngStyle]="{'background-color': setRoomColor(Rooms.powerStatus)}"-->
+    <img src={{setRoomIcon(Rooms.curtainStatus)}} [ngStyle]="{'background-color': setRoomColor(Rooms.curtainStatus)}" class="icon"><!--[ngStyle]="{'display': setIconNoActionRoom(Rooms.dep)}"-->
+    </div>
