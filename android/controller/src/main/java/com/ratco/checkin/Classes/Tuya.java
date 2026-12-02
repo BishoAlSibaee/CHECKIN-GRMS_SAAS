@@ -91,20 +91,11 @@ public class Tuya {
             @Override
             public void onSuccess(List<HomeBean> homeBeans) {
                 List<HomeBean> homes = new ArrayList<>();
-                if (project.projectName.equals("apiTest")) {
-                    for (HomeBean hb : homeBeans) {
-                        if (hb.getName().contains("Test")) {
-                            homes.add(hb);
-                        }
-                    }
-                }
-                else {
                     for (HomeBean hb : homeBeans) {
                         if (hb.getName().contains(project.projectName)) {
                             homes.add(hb);
                         }
                     }
-                }
                 result.onSuccess(homes);
             }
 

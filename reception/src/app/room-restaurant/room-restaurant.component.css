@@ -1,28 +1,60 @@
+/* the card of a room: the state is shown by the colour of the side line and of the pill */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
 .containerr {
-  display: block;
-  width: 100%;
-  height: 2.5cm;
-  border: 0px solid;
-  margin-bottom: 1mm;
-  background-color: #757575;
-}
-.number {
-  font-size: smaller;
-  color: white;
-  width: 100%;
-  text-align: center;
+  --c: #006972;
+  --bg: #def2f4;
   position: relative;
-  left: 0;
-  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  min-height: 2.4cm;
+  padding: 6px 8px 5px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #c4c6cf;
+  border-inline-start: 4px solid var(--c);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
 }
-.icon {
-  width: 1.5cm;
-  height: 1.5cm;
-  margin: auto;
-  display: block;
-  padding: 2px;
-  margin-top: 2px;
+
+.containerr:hover { box-shadow: 0 2px 8px rgba(11, 42, 74, 0.18); transform: translateY(-1px); }
+
+
+.containerr.sos {
+  --c: #ba1a1a;
+  background: #fff5f4;
+  animation: sosPulse 1.2s ease-in-out infinite;
 }
-.containerr:hover {
-  opacity: 0.8;
+@keyframes sosPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(186, 26, 26, 0); }
 }
+
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.left { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: end; }
+.number { font-size: 19px; line-height: 22px; font-weight: 700; color: #0b1c30; }
+.pIcon { color: var(--c); font-size: 22px; width: 22px; height: 22px; }
+.pill { padding: 1px 8px; border-radius: 10px; background: var(--bg); color: var(--c); font-size: 11px; line-height: 16px; font-weight: 600; white-space: nowrap; align-self: flex-start; }
+.guest { font-size: 11px; color: #64748b; }
+.guest.in { color: #1d4ed8; font-weight: 600; }
+.online {
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  font-size: 10px;
+  color: #94a3b8;
+}
+.online.on { color: #0f9d6a; font-weight: 600; }
+
+.note { margin-top: 2px; font-size: 11px; color: #475569; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pIcon { font-size: 24px; width: 24px; height: 24px; }

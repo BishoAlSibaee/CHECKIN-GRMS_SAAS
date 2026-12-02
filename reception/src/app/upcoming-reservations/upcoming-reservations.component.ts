@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
+import { Translates } from '../Translates';
+import { Languages } from '../Languages';
 import { AppComponent } from '../app.component';
 import { UserDialogComponent } from '../user-dialog/user-dialog.component';
 
@@ -20,7 +22,7 @@ export class UpcomingReservationsComponent implements OnInit {
   linked = !!(AppComponent.ProjectVariables && AppComponent.ProjectVariables.pms_linked)
   loading = false
 
-  constructor(private dialogRef: MatDialogRef<UpcomingReservationsComponent>, private client: HttpClient, private dialog: MatDialog) { }
+  constructor(private client: HttpClient, private dialog: MatDialog) { }
 
   ngOnInit() {
     this.load()
@@ -72,7 +74,5 @@ export class UpcomingReservationsComponent implements OnInit {
     })
   }
 
-  close() {
-    this.dialogRef.close()
-  }
+  title() { return new Translates().getTranslation('upcomingReservations', localStorage.getItem('Language') == '2' ? Languages.ar : Languages.en) }
 }

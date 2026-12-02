@@ -32,6 +32,7 @@ class PmsSimulator
     public $revenueCodes = [];  // [['code', 'name']]
     public $suites = [];        // [['id', 'number', 'rooms' => [codes]]]
     public $postedCharges = []; // charge ids the PMS has in its folios (the comparison)
+    public $roomStates = null;  // code => status (occupied | dirty | clean | out_of_order) the PMS gives in the comparison; null: it gives no `rooms`
     public $rejectEvents = [];  // event id => reason: answered `rejected`
 
     // failures on purpose
@@ -171,7 +172,11 @@ class PmsSimulator
             $list[] = ['id' => (string) $r['id'], 'check_in_date' => $r['check_in_date'], 'check_out_date' => $r['check_out_date'], 'rooms' => $r['rooms']];
           }
         }
-        return Http::response(['date' => $day, 'reservations' => $list, 'charges' => array_values($this->postedCharges)], 200);
+        $answer = ['date' => $day, 'reservations' => $list, 'charges' => array_values($this->postedCharges)];
+        if ($this->roomStates !== null && $day === now()->setTimezone('Asia/Riyadh')->toDateString()) {
+          $answer['rooms'] = array_map(function ($code, $status) { return ['code' => (string) $code, 'status' => $status]; }, array_keys($this->roomStates), array_values($this->roomStates));
+        }
+        return Http::response($answer, 200);
     }
 
     // two pages: the rooms and the codes come with the first

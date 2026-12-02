@@ -1041,6 +1041,67 @@ public class Suite extends Bed {
         return curtains;
     }
 
+    // the check-out mood of the suite devices (same steps as a room)
+    public void turnLightsOff() {
+        if (isHasSwitch()) {
+            for (CheckinSwitch cs : switches) {
+                switchPointOff(cs.dp1);
+                switchPointOff(cs.dp2);
+                switchPointOff(cs.dp3);
+                switchPointOff(cs.dp4);
+            }
+        }
+    }
+
+    private void switchPointOff(com.ratco.checkin.Classes.Devices.DeviceDPBool point) {
+        if (point != null) {
+            point.turnOff(new IResultCallback() {
+                @Override
+                public void onError(String code, String error) {
+                    EventLog.scenario("checkout", SuiteNumber, "suite " + SuiteNumber + " light off failed " + code + " " + error);
+                }
+
+                @Override
+                public void onSuccess() {
+                }
+            });
+        }
+    }
+
+    public void closeCurtain() {
+        if (isHasCurtain()) {
+            for (CheckinCurtain cc : curtains) {
+                cc.close(new IResultCallback() {
+                    @Override
+                    public void onError(String code, String error) {
+                        EventLog.scenario("checkout", SuiteNumber, "suite " + SuiteNumber + " curtain close failed " + code + " " + error);
+                    }
+
+                    @Override
+                    public void onSuccess() {
+                    }
+                });
+            }
+        }
+    }
+
+    public void turnAcOff() {
+        if (isHasAC()) {
+            for (CheckinAC ac : acs) {
+                ac.turnOff(new IResultCallback() {
+                    @Override
+                    public void onError(String code, String error) {
+                        EventLog.scenario("checkout", SuiteNumber, "suite " + SuiteNumber + " ac off failed " + code + " " + error);
+                    }
+
+                    @Override
+                    public void onSuccess() {
+                    }
+                });
+            }
+        }
+    }
+
     public void powerOnSuite(IResultCallback result) {
         if (power == null) {
             result.onError("no code","room has no power module");

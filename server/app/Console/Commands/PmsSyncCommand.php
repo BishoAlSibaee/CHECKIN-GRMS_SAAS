@@ -43,6 +43,8 @@ class PmsSyncCommand extends Command
           $this->line('  refused '.$count.' event(s): '.$reason);
         }
         $this->line('Revenue codes: '.$report['revenue_codes']);
+        $states = $report['room_states'];
+        $this->line('Room states for the PMS (housekeeping flow '.$states['flow'].'): '.$states['sent'].($report['dry'] ? ' would be sent' : ' sent').', '.$states['occupied_skipped'].' occupied (told by the stays), '.$states['unlinked'].' rooms not linked');
         return 0;
     }
 }

@@ -1,31 +1,25 @@
-<div>
-    <h2 mat-dialog-title >Rating</h2>
-    <mat-dialog-content >
+<div class="container">
+  <h5 class="title">{{ title() }}</h5>
+  <div class="InneerContainer">
+    <mat-form-field color="accent" appearance="fill" class="datePicker">
+      <mat-label>Select Start Date</mat-label>
+      <input matInput [matDatepicker]="picker1" [(ngModel)]="RoomselectedStartDate">
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1 color="primary"></mat-datepicker>
+    </mat-form-field>
 
-        <mat-form-field color="accent" appearance="fill" class="datePicker">
-            <mat-label >Select Start Date</mat-label>
-            <input matInput  [matDatepicker]="picker1" [(ngModel)]="RoomselectedStartDate">
-            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-            <mat-datepicker #picker1 color="primary"></mat-datepicker>
-          </mat-form-field>
-    
-          <mat-form-field color="accent" appearance="fill" class="datePicker">
-            <mat-label >Select End Date</mat-label>
-            <input matInput [matDatepicker]="picker2" [(ngModel)]="RoomselectedEndDate">
-            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-            <mat-datepicker #picker2 color="primary"></mat-datepicker>
-          </mat-form-field>
+    <mat-form-field color="accent" appearance="fill" class="datePicker">
+      <mat-label>Select End Date</mat-label>
+      <input matInput [matDatepicker]="picker2" [(ngModel)]="RoomselectedEndDate">
+      <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+      <mat-datepicker #picker2 color="primary"></mat-datepicker>
+    </mat-form-field>
 
-            <!-- <div style="padding:10px; border:solid gray 1px ; border-radius: 10px;  color: white;" [ngStyle]="{'background-color': DarkColor }">
-            <label style="margin-bottom: 3mm; width: 100%; font-weight: bold; " id="currentDoorWarningInterval"></label>
-            <label style="margin-bottom: 3mm; width: 100%; ">{{CurrentInterval}} <span id="minutes"></span></label>
-            </div>
-            <label style="margin-bottom: 3mm; width: 100%; margin-top: 10px; " id="enterNewIntervalInMinutes"></label><br>
-            <input style="margin-bottom: 3mm; width: 100%; " type="number" min="1" [(ngModel)]="NewInterval" [ngModelOptions]="{standalone: true}"><br> -->
-    
-        </mat-dialog-content>
-    <mat-dialog-actions>
-    <button (click)="closeDialog()" style="margin-right: 5mm; width: auto; " id="cancel" >Cancel</button>
-    <button (click)="getPeriodRating()" style="width:auto"><span >Get Rating</span><img style="margin-left: 20mm;" src="./assets/image/modify.png" width="20mm" height="20mm"/></button>
-    </mat-dialog-actions>
+    <div class="actions"><button (click)="getPeriodRating()">Get Rating</button></div>
+
+    <div class="result" *ngIf="resultText">
+      <b class="avg" *ngIf="average">{{ average }}</b>
+      <span>{{ resultText }}</span>
+    </div>
+  </div>
 </div>

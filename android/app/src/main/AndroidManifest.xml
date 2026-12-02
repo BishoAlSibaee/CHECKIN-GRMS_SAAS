@@ -24,6 +24,11 @@
         tools:replace="android:allowBackup">
 
         <activity
+            android:name=".Activities.MaintenanceRequestsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Test" />
+
+        <activity
             android:name=".Activities.ControllersActivity"
             android:exported="false"
             android:theme="@style/Theme.Test" />

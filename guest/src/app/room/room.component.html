@@ -318,4 +318,8 @@
     <button id="xxx" style="background-color: transparent; color: white; visibility: hidden;"
       (click)="setLanguage()"></button>
   </div>
+
+  <button class="assistantFab" *ngIf="assistantActive()" (click)="openAssistant()" aria-label="Assistant">
+    <mat-icon>smart_toy</mat-icon>
+  </button>
 </div>

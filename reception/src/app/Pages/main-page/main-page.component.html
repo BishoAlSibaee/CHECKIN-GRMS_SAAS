@@ -5,810 +5,318 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 
-<body
-  style="width: 100%; height: 100%; box-sizing: border-box; position: absolute; top: 0; left: 0; margin: 0; padding: 0;">
+<body style="width: 100%; box-sizing: border-box; position: relative; height: 100%; margin: 0; padding: 0;">
 
-  <div style="width:100%; min-height:100vh; box-sizing: border-box;">
-
-    <!-- a hotel linked to a PMS: its reservations are managed there -->
-    <div *ngIf="pmsLinked" id="pmsBanner"
-      style="position: fixed; top: 0; left: 0; width: 100%; z-index: 2000; box-sizing: border-box; background-color: #0d47a1; color: white; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: bold;">
-      Reservations are managed from the PMS: booking, extending, check-out and room moves are done there.
-    </div>
+  <div class="shell" [class.noDetails]="RoomStatusHidden" [attr.dir]="isRtl() ? 'rtl' : 'ltr'">
 
     <!-- room details section start -->
-    <div [hidden]="RoomStatusHidden" [ngStyle]="{'background-color': DarkColor }"
-      style="width: 24vw; overflow-y: scroll; direction: rtl; position: fixed; padding: 10px; box-sizing: border-box;"
-      id="l">
-      <div style="display: flex; justify-content: center; align-items: center;">
-        <img src="./assets/image/web_intro_logo.png" style=" width:130px; height: 45px; display: block;">
-      </div>
-      <div style="width: 100%; display: flex; justify-content: center; align-items: center;">
-        <span style="font-size: x-small; color: white; text-align: center;"
-          [ngStyle]="{'background-color': DarkColor }">
-          <img src="./assets/image/web_page_icon.png" style="width: 15px; height: 15px; margin-right: 2px;">
-          CHECKIN V2
-          <span style="font-size: large; padding: 0px;"> ® </span>
-          Produced By RATCO</span>
-      </div>
+    <div [hidden]="RoomStatusHidden" class="dp" id="l">
 
-      <div [ngStyle]="{'display': selectedRoomHidden , 'border-color':setRoomBodyColor() }"
-        style="margin-top: 2mm; margin-bottom: 5mm; border: solid  2px ; background-color: white; border-radius: 10px 10px 5px 5px; transition: all 0.5s ease-in-out; direction: ltr; box-sizing: border-box;">
-        <div [ngStyle]="{'background-color' : setRoomBodyColor()}"
-          style="color: white; text-align: center; padding: 5px; border-radius: 5px 5px 0 0 ; transition: all 0.5s ease-in-out; box-sizing: border-box;">
-          ROOM
-          {{selectedRoom.RoomNumber}}
+      <div class="dpBox" [ngStyle]="{'display': selectedRoomHidden}">
+
+        <!-- header: the room, its state, the orders on it -->
+        <div class="dpHead" [ngClass]="roomStateClass(selectedRoom.roomStatus)">
+          <div class="dpRoom">
+            <h2>{{getTranslation('roomTitle')}} {{selectedRoom.RoomNumber}}</h2>
+            <span class="dpPill" [ngClass]="roomStateClass(selectedRoom.roomStatus)">{{roomStateLabel(selectedRoom.roomStatus)}}</span>
+          </div>
+          <ul *ngIf="guestInfo" class="dpOrders">
+            <li [hidden]="cleanupIcon" title="Cleanup"><mat-icon>cleaning_services</mat-icon></li>
+            <li [hidden]="checkoutIcon" title="Checkout"><mat-icon>logout</mat-icon></li>
+            <li [hidden]="roomserviceIcon" title="Room service"><mat-icon>room_service</mat-icon></li>
+            <li [hidden]="sosIcon" title="SOS"><mat-icon>warning</mat-icon></li>
+            <li [hidden]="laundryIcon" title="Laundry"><mat-icon>local_laundry_service</mat-icon></li>
+            <li [hidden]="restaurantIcon" title="Restaurant"><mat-icon>restaurant</mat-icon></li>
+            <li [hidden]="dndIcon" title="DND"><mat-icon>do_not_disturb_on</mat-icon></li>
+            <li id="noOrders" class="dpNoOrders" [ngStyle]="{'display': roomOrders}">No Orders</li>
+          </ul>
         </div>
 
-        <!-- orders icons start -->
-        <ul *ngIf="guestInfo"
-          style="list-style-type:none; width: 100%; margin: auto; padding: 5px; display: block; height: 30px; box-sizing: border-box;">
-          <li style=" float: left;" [hidden]="cleanupIcon">
-            <div style=" padding: 0mm; margin: 0mm;">
-              <img src="./assets/image/cleanup_btn_on.png" style="width: 30px; height: 30px; padding: 1px;" />
+        <!-- the guest -->
+        <section class="dpSec" *ngIf="guestInfo && SelectedRoomReservation && SelectedRoomReservation.id > 0">
+          <h3 id="guestInfo00">{{setGuestInfoTranslation()}}</h3>
+          <div class="dpGuest">
+            <span class="dpAvatar">{{guestInitials()}}</span>
+            <div>
+              <b>{{SelectedRoomReservation.ClientFirstName}} {{SelectedRoomReservation.ClientLastName}}</b>
+              <small>#{{SelectedRoomReservation.id}}</small>
             </div>
-          </li>
-          <li style=" float: left;" [hidden]="checkoutIcon">
-            <div style=" padding: 0mm; margin: 0mm;">
-              <img src="./assets/image/checkout_on.png" style="width: 30px; height: 30px; padding: 1px;" />
-            </div>
-          </li>
-          <li style=" float: left;" [hidden]="roomserviceIcon">
-            <div style=" padding: 0mm; margin: 0mm;">
-              <img src="./assets/image/towels_on.png" style="width: 30px; height: 30px; padding: 1px;" />
-            </div>
-          </li>
-          <li style=" float: left;" [hidden]="sosIcon">
-            <div style=" padding: 0mm; margin: 0mm;">
-              <img src="./assets/image/sos_on.png" style="width: 30px; height: 30px; padding: 1px;" />
-            </div>
-          </li>
-          <li style=" float: left;" [hidden]="laundryIcon">
-            <div style=" padding: 0mm; margin: 0mm;">
-              <img src="./assets/image/laundry_btn_on.png" style="width: 30px; height: 30px; padding: 1px;" />
-            </div>
-          </li>
-          <li style=" float: left;" [hidden]="restaurantIcon">
-            <div style=" padding: 0mm; margin: 0mm;">
-              <img src="./assets/image/restaurant_on.png" style="width: 30px; height: 30px; padding: 1px;" />
-            </div>
-          </li>
-          <li style=" float: left;" [hidden]="dndIcon">
-            <div style=" padding: 0mm; margin: 0mm;">
-              <img src="./assets/image/dnd_active.png" style="width: 30px; height: 30px; padding: 1px;" />
-            </div>
-          </li>
-          <p id="noOrders" style="font-size: small; margin-left: 10px; margin-top: 10px;"
-            [ngStyle]="{'display': roomOrders,'color':DarkColor}">
-            No Orders
-          </p>
-        </ul>
-        <!-- orders icons end -->
-
-        <!-- room sections start -->
-        <div>
-          <!-- guest info start -->
-          <div class="guestInfo" *ngIf="guestInfo" [ngStyle]="{'background-color': LightColor }">
-            <mat-accordion style="margin-top: 5px; width: 100%;">
-              <mat-expansion-panel [expanded]="1" [ngStyle]="{'background-color' : LightColor}">
-                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                  <mat-panel-title style="font-size:small; color: white;">
-                    <div class="RoomDevicesInfo" [ngStyle]="{'background-color' : setRoomBodyColor()}" id="guestInfo00">
-                      {{setGuestInfoTranslation()}}</div>
-                  </mat-panel-title>
-                </mat-expansion-panel-header>
-                <div style="font-size: medium; text-align: center; font-weight: bold;">
-                  <span>{{SelectedRoomReservation.ClientFirstName}} {{SelectedRoomReservation.ClientLastName}}</span>
-                </div>
-                <div style="display: flex;">
-                  <span id="checkin" class="CLientInfoCell">CheckIn</span>
-                  <span class="CLientInfoCell"> {{SelectedRoomReservation.StartDate}}</span><br>
-                </div>
-                <div style="display: flex;">
-                  <span id="nights" class="CLientInfoCell">Nights:</span>
-                  <span class="CLientInfoCell"> {{SelectedRoomReservation.Nights}}</span><br>
-                </div>
-                <div style="display: flex;">
-                  <span id="checkout" class="CLientInfoCell">CheckOut:</span>
-                  <span class="CLientInfoCell"> {{SelectedRoomReservation.EndDate}}</span><br>
-                </div>
-                <div style="display: flex;">
-                  <span id="roomNumber" class="CLientInfoCell">Room</span>
-                  <span class="CLientInfoCell"> {{SelectedRoomReservation.RoomNumber}}</span><br>
-                </div>
-                <div style="display: flex;">
-                  <span id="additionalRooms" class="CLientInfoCell">Additional Rooms</span>
-                  <span class="CLientInfoCell">{{getAdditionalRooms(SelectedRoomReservation.AddRoomNumber)}}</span>
-                </div>
-              </mat-expansion-panel>
-            </mat-accordion>
           </div>
-          <!-- guest info end -->
+          <dl class="dpGrid">
+            <div><dt id="checkin">CheckIn</dt><dd>{{SelectedRoomReservation.StartDate}}</dd></div>
+            <div><dt id="checkout">CheckOut:</dt><dd>{{SelectedRoomReservation.EndDate}}</dd></div>
+            <div><dt id="nights">Nights:</dt><dd>{{SelectedRoomReservation.Nights}}</dd></div>
+            <div><dt id="roomNumber">Room</dt><dd>{{SelectedRoomReservation.RoomNumber}}</dd></div>
+            <div class="wide"><dt id="additionalRooms">Additional Rooms</dt><dd>{{getAdditionalRooms(SelectedRoomReservation.AddRoomNumber)}}</dd></div>
+          </dl>
+        </section>
 
-          <!-- guest info start -->
-          <div class="guestInfo" *ngIf="cardIssuersVisibility" [ngStyle]="{'background-color': LightColor }">
-            <mat-accordion style="margin-top: 5px; width: 100%;">
-              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
-                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                  <mat-panel-title style="font-size:small; color: white;">
-                    <div class="RoomDevicesInfo" [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                      {{getTranslation("card")}}</div>
-                  </mat-panel-title>
-                </mat-expansion-panel-header>
-                <div class="OrderButtonsRow">
-                  <button class="OrderButton" (click)="issueCard()">
-                    <img style="width: 25px; height: 25px;" src="./assets/image/card.png">
-                    <p class="OrderButtonText">{{getTranslation("issueCard")}}</p>
-                  </button>
-                  <button class="OrderButton" (click)="readCard()">
-                    <!-- <img class="OrderButtonIcon" src="./assets/image/card.png"> -->
-                    <mat-icon>badge</mat-icon>
-                    <p class="OrderButtonText">{{getTranslation("readCard")}}</p>
-                  </button>
-                  <button class="OrderButton" (click)="cancelCard()">
-                    <!-- <img class="OrderButtonIcon" src="./assets/image/card.png"> -->
-                    <mat-icon>credit_card_off</mat-icon>
-                    <p class="OrderButtonText">{{getTranslation("cancelCard")}}</p>
-                  </button>
-                </div>
-                <div class="OrderButtonsRow">
-                  <mat-progress-spinner style="width: 20px; height: 20px; margin: auto; text-align: center;"
-                    *ngIf="getLoading(cardIssuer)" mode="indeterminate"></mat-progress-spinner>
-                </div>
-                <div class="OrderButtonsRow">
-                  <p style="font-size: large;">{{getActionResult()}}</p>
-                </div>
-                <div class="OrderButtonsRow">
-                  <p style="font-size: large; color: red;">{{cardIssuer.action_error}}</p>
-                </div>
-              </mat-expansion-panel>
-            </mat-accordion>
+        <!-- the card of the door -->
+        <section class="dpSec" *ngIf="cardIssuersVisibility">
+          <h3>{{getTranslation("card")}}</h3>
+          <div class="dpBtns">
+            <button type="button" class="dpBtn primary" (click)="issueCard()">
+              <mat-icon>credit_card</mat-icon>{{getTranslation("issueCard")}}
+            </button>
+            <button type="button" class="dpBtn" (click)="readCard()">
+              <mat-icon>badge</mat-icon>{{getTranslation("readCard")}}
+            </button>
+            <button type="button" class="dpBtn" (click)="cancelCard()">
+              <mat-icon>credit_card_off</mat-icon>{{getTranslation("cancelCard")}}
+            </button>
           </div>
-          <!-- guest info end -->
+          <mat-progress-spinner class="dpSpin" *ngIf="getLoading(cardIssuer)" mode="indeterminate" diameter="20"></mat-progress-spinner>
+          <p class="dpResult">{{getActionResult()}}</p>
+          <p class="dpError">{{cardIssuer.action_error}}</p>
+        </section>
 
-          <!-- devices info start -->
-          <div class="guestInfo" [ngStyle]="{'background-color': LightColor }"
-            style="transition: all 0.5s ease-in-out;">
-            <mat-accordion style="margin-top: 5px; width: 100%;">
-              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
-                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}"
-                  style="margin-bottom: 5px;">
-                  <mat-panel-title style="font-size:small; color: white;">
-                    <div class="RoomDevicesInfo" [ngStyle]="{'background-color' : setRoomBodyColor()}"
-                      id="roomDevicesInfo"></div>
-                  </mat-panel-title>
-                </mat-expansion-panel-header>
-                <div style="width: 100%; margin: auto;">
-                  <!-- Door Sensor & Lock start -->
-                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setDoorDataVisibility()">
-                    <mat-expansion-panel [expanded]="1">
-                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                        <mat-panel-title style="font-size:small; color: white;">
-                          Door
-                        </mat-panel-title>
-                      </mat-expansion-panel-header>
-                      <div style="display: flex; margin-top: 5px;" *ngIf="setDoorSensorVisibility()">
-                        <span class="CLientInfoCell">{{translateDoorStatus()}}</span>
-                        <span class="CLientInfoCell">{{setDoorStatus(selectedRoom.doorStatus)}}</span><br>
-                      </div>
-                      <div id="doorSensorBatteryDiv"
-                        [ngStyle]="{'display':setlockBatteryVisibility(selectedRoom.doorSensorBattery)}"
-                        *ngIf="setDoorSensorVisibility()">
-                        <span class="CLientInfoCell">{{translateDoorSensorBattery()}}</span>
-                        <span class="CLientInfoCell">
-                          {{setDoorSensorBattery(selectedRoom.doorSensorBattery)}}</span><br>
-                      </div>
-                      <div id="lockBatteryDiv"
-                        [ngStyle]="{'display':setlockBatteryVisibility(selectedRoom.lockBattery)}"
-                        *ngIf="setLockControlVisibility()">
-                        <span class="CLientInfoCell">{{translateLockBattery()}}</span>
-                        <span class="CLientInfoCell"> {{setLockBattery(selectedRoom.lockBattery)}}</span><br>
-                      </div>
-                      <button type="button" class="OrderButton" style="width: 100%;" (click)="openDoor()"
-                        *ngIf="setLockControlVisibility()">{{getDoorOpenTranslation()}}</button>
-                    </mat-expansion-panel>
-                  </mat-accordion>
-                  <!-- Door Sensor & Lock end -->
+        <!-- the devices of the room -->
+        <section class="dpSec">
+          <h3 id="roomDevicesInfo"></h3>
+          <div class="dpDevices">
 
-                  <!-- Power start -->
-                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setPowerVisibility()">
-                    <mat-expansion-panel [expanded]="1">
-                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                        <mat-panel-title style="font-size:small; color: white;">
-                          Power
-                        </mat-panel-title>
-                      </mat-expansion-panel-header>
-                      <div style="display: flex;">
-                        <span class="CLientInfoCell" id="power"></span>
-                        <span class="CLientInfoCell"> {{setDevicesStatus(selectedRoom.powerStatus)}}</span><br>
-                      </div>
-                      <div style="width: 100%; height: fit-content; display: flex;">
-                        <button type="button" class="OrderButton" (click)="powerOffRoom()"><img
-                            src="./assets/image/power_off.png" style="width:20px;height: 20px;">
-                          <p style="font-size:smaller;">{{translatePowerOff()}}</p>
-                        </button>
-                        <button type="button" class="OrderButton" (click)="powerOnByCard()" *ngIf="powerSaver"><img
-                            src="./assets/image/card.png" style="width:20px;height: 20px;">
-                          <p style="font-size:smaller;">{{translatePowerByCard()}}</p>
-                        </button>
-                        <button type="button" class="OrderButton" (click)="powerOn()"><img
-                            src="./assets/image/power.png" style="width:20px;height: 20px;">
-                          <p id="powerOn" style="font-size:smaller;">{{translatePowerOn()}}</p>
-                        </button>
-                      </div>
-                    </mat-expansion-panel>
-                  </mat-accordion>
-                  <!-- Power end -->
+            <div class="dpDev" *ngIf="setDoorDataVisibility()">
+              <h4><mat-icon>meeting_room</mat-icon>{{tr('Door')}}</h4>
+              <p *ngIf="setDoorSensorVisibility()"><span>{{translateDoorStatus()}}</span><b>{{tr(setDoorStatus(selectedRoom.doorStatus))}}</b></p>
+              <p id="doorSensorBatteryDiv" [ngStyle]="{'display':setlockBatteryVisibility(selectedRoom.doorSensorBattery)}"
+                *ngIf="setDoorSensorVisibility()"><span>{{translateDoorSensorBattery()}}</span><b>{{setDoorSensorBattery(selectedRoom.doorSensorBattery)}}</b></p>
+              <p id="lockBatteryDiv" [ngStyle]="{'display':setlockBatteryVisibility(selectedRoom.lockBattery)}"
+                *ngIf="setLockControlVisibility()"><span>{{translateLockBattery()}}</span><b>{{setLockBattery(selectedRoom.lockBattery)}}</b></p>
+              <button type="button" class="dpBtn" (click)="openDoor()" *ngIf="setLockControlVisibility()">
+                <mat-icon>lock_open</mat-icon>{{getDoorOpenTranslation()}}
+              </button>
+            </div>
 
-                  <!-- Shutter start -->
-                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setShutterVisibility()">
-                    <mat-expansion-panel [expanded]="1">
-                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                        <mat-panel-title style="font-size:small; color: white;">
-                          Shutter
-                        </mat-panel-title>
-                      </mat-expansion-panel-header>
-                      <div style="display: flex;">
-                        <span class="CLientInfoCell" id="power"><!--Power--></span>
-                        <span class="CLientInfoCell"> {{setShutterStatus(SelectedRoomDevices.shutter)}}</span><br>
-                      </div>
-                      <div style="width: 100%; height: fit-content; display: flex;">
-                        <button type="button" class="OrderButton"
-                          (click)="shutterOpen()"><mat-icon>roller_shades</mat-icon>
-                          <p style="font-size:smaller;">Open</p>
-                        </button>
-                        <button type="button" class="OrderButton"
-                          (click)="shutterClose()"><mat-icon>blinds_closed</mat-icon>
-                          <p style="font-size:smaller;">Close</p>
-                        </button>
-                      </div>
-                    </mat-expansion-panel>
-                  </mat-accordion>
-                  <!-- Shutter end -->
+            <div class="dpDev" *ngIf="setPowerVisibility()">
+              <h4><mat-icon>bolt</mat-icon>{{tr('Power')}}</h4>
+              <p><span id="power"></span><b>{{tr(setDevicesStatus(selectedRoom.powerStatus))}}</b></p>
+              <div class="dpBtns">
+                <button type="button" class="dpBtn" (click)="powerOffRoom()"><mat-icon>power_settings_new</mat-icon>{{translatePowerOff()}}</button>
+                <button type="button" class="dpBtn" (click)="powerOnByCard()" *ngIf="powerSaver"><mat-icon>credit_card</mat-icon>{{translatePowerByCard()}}</button>
+                <button type="button" class="dpBtn" (click)="powerOn()"><mat-icon>bolt</mat-icon><span id="powerOn">{{translatePowerOn()}}</span></button>
+              </div>
+            </div>
 
-                  <!-- Curtain start -->
-                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setCurtainVisibility()">
-                    <mat-expansion-panel [expanded]="1">
-                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                        <mat-panel-title style="font-size:small; color: white;">
-                          Curtain
-                        </mat-panel-title>
-                      </mat-expansion-panel-header>
-                      <div style="display: flex;">
-                        <span class="CLientInfoCell" *ngIf="curtainBtnHidden">{{translateCurtainStatus()}}</span>
-                        <span class="CLientInfoCell"
-                          *ngIf="curtainBtnHidden">{{SelectedRoomDevices.curtain.control}}</span><br>
-                      </div>
-                      <button type="button" *ngIf="curtainBtnHidden" class="OrderButton"
-                        (click)="openCurtain()"><mat-icon>curtains</mat-icon>
-                        <p style="font-size:smaller;">{{translateOpenCurtain()}}</p>
-                      </button>
-                      <button type="button" *ngIf="curtainBtnHidden" class="OrderButton"
-                        (click)="closeCurtain()"><mat-icon>curtains_closed</mat-icon>
-                        <p style="font-size:smaller;">{{translateCloseCurtain()}}</p>
-                      </button>
-                    </mat-expansion-panel>
-                  </mat-accordion>
-                  <!-- Curtain end -->
+            <div class="dpDev" *ngIf="setShutterVisibility()">
+              <h4><mat-icon>roller_shades</mat-icon>{{tr('Shutter')}}</h4>
+              <p><b>{{tr(setShutterStatus(SelectedRoomDevices.shutter))}}</b></p>
+              <div class="dpBtns">
+                <button type="button" class="dpBtn" (click)="shutterOpen()"><mat-icon>roller_shades</mat-icon>{{tr('Open')}}</button>
+                <button type="button" class="dpBtn" (click)="shutterClose()"><mat-icon>blinds_closed</mat-icon>{{tr('Close')}}</button>
+              </div>
+            </div>
 
-                  <!-- AC start -->
-                  <mat-accordion style="margin-top: 5px; width: 100%;" *ngIf="setACVisibility()">
-                    <mat-expansion-panel [expanded]="1">
-                      <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}">
-                        <mat-panel-title style="font-size:small; color: white;">
-                          AC
-                        </mat-panel-title>
-                      </mat-expansion-panel-header>
-                      <div style="display: flex;">
-                        <span class="CLientInfoCell" *ngIf="setRoomTempVisibility(selectedRoom)"
-                          id="temperature">{{getTempTranslation()}}</span>
-                        <span class="CLientInfoCell"
-                          *ngIf="setRoomTempVisibility(selectedRoom)">{{selectedRoom.temp}}</span>
-                      </div>
-                      <div style="width: 100%; height: fit-content; display: flex;" *ngIf="setAcControlVisibility()">
-                        <button type="button" class="OrderButton" (click)="acOnOff()"><mat-icon>ac_unit</mat-icon>
-                          <p style="font-size:smaller;">{{translateAcPower()}}</p>
-                        </button>
-                        <button type="button" class="OrderButton"
-                          (click)="acTempUp()"><mat-icon>arrow_drop_up</mat-icon>
-                          <p style="font-size:smaller;">{{translateAcUp()}}</p>
-                        </button>
-                        <button type="button" class="OrderButton"
-                          (click)="acTempDown()"><mat-icon>arrow_drop_down</mat-icon>
-                          <p style="font-size:smaller;">{{translateAcDown()}}</p>
-                        </button>
-                      </div>
-                    </mat-expansion-panel>
-                  </mat-accordion>
-                  <!-- AC end -->
-                </div>
-              </mat-expansion-panel>
-            </mat-accordion>
+            <div class="dpDev" *ngIf="setCurtainVisibility()">
+              <h4><mat-icon>curtains</mat-icon>{{tr('Curtain')}}</h4>
+              <p *ngIf="curtainBtnHidden"><span>{{translateCurtainStatus()}}</span><b>{{SelectedRoomDevices.curtain.control}}</b></p>
+              <div class="dpBtns" *ngIf="curtainBtnHidden">
+                <button type="button" class="dpBtn" (click)="openCurtain()"><mat-icon>curtains</mat-icon>{{translateOpenCurtain()}}</button>
+                <button type="button" class="dpBtn" (click)="closeCurtain()"><mat-icon>curtains_closed</mat-icon>{{translateCloseCurtain()}}</button>
+              </div>
+            </div>
+
+            <div class="dpDev" *ngIf="setACVisibility()">
+              <h4><mat-icon>ac_unit</mat-icon>{{tr('AC')}}</h4>
+              <p *ngIf="setRoomTempVisibility(selectedRoom)"><span id="temperature">{{getTempTranslation()}}</span><b>{{selectedRoom.temp}}</b></p>
+              <div class="dpBtns" *ngIf="setAcControlVisibility()">
+                <button type="button" class="dpBtn" (click)="acOnOff()"><mat-icon>ac_unit</mat-icon>{{translateAcPower()}}</button>
+                <button type="button" class="dpBtn" (click)="acTempUp()"><mat-icon>arrow_drop_up</mat-icon>{{translateAcUp()}}</button>
+                <button type="button" class="dpBtn" (click)="acTempDown()"><mat-icon>arrow_drop_down</mat-icon>{{translateAcDown()}}</button>
+              </div>
+            </div>
+
           </div>
-          <!-- devices info end -->
+        </section>
 
-          <!-- send message start -->
-          <div class="guestInfo" [ngStyle]="{'background-color': LightColor }"
-            style="transition: all 0.5s ease-in-out;">
-            <mat-accordion style="margin-top: 5px; width: 100%;">
-              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
-                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}"
-                  style="margin-bottom: 5px;">
-                  <mat-panel-title style="font-size:small; color: white;">
-                    <div [ngStyle]="{'background-color' : setRoomBodyColor()}"
-                      style="font-size:medium; color: #ffffff; padding: 2mm; transition: all 0.5s ease-in-out; text-align: center;">
-                      <div class="RoomDevicesInfo">
-                        <p id="sendMessageToRoom" style="font-size: medium; font-weight: bold; display: inline;">
-                          <!--Send Message To Room-->
-                        </p>
-                      </div>
-                    </div>
-                  </mat-panel-title>
-                </mat-expansion-panel-header>
-                <textarea class="MessageBox" [(ngModel)]="messageToRoom"
-                  [ngModelOptions]="{standalone: true}"></textarea>
-                <button type="submit" class="OrderButton" (click)="sendRoomMessage()" style="width: 100%;"><img
-                    src="./assets/image/message.png" style="width:20px;height: 15px; display: inline;">
-                  <p id="sendMessage" style="display: inline;font-size: smaller; padding-left: 10px;">
-                    <!--Send Message-->
-                  </p>
-                </button>
-              </mat-expansion-panel>
-            </mat-accordion>
+        <!-- a message to the room -->
+        <section class="dpSec">
+          <h3 id="sendMessageToRoom"></h3>
+          <textarea class="dpMessage" [(ngModel)]="messageToRoom" [ngModelOptions]="{standalone: true}"></textarea>
+          <button type="submit" class="dpBtn primary" (click)="sendRoomMessage()">
+            <mat-icon>send</mat-icon><span id="sendMessage"></span>
+          </button>
+        </section>
+
+        <!-- what the reception can do on the room -->
+        <section class="dpSec">
+          <h3>{{translateReservationActions()}}</h3>
+          <div class="dpBtns">
+            <button type="button" class="dpBtn" (click)="addCleanupOrder()">
+              <mat-icon>cleaning_services</mat-icon>{{getTranslation("addCleanupOrder")}}
+            </button>
+            <button type="button" class="dpBtn" (click)="AddInvoiceDialog()">
+              <mat-icon>receipt_long</mat-icon>{{getTranslation("addInvoice")}}
+            </button>
+            <button type="button" class="dpBtn" (click)="extendStay()" *ngIf="!pmsLinked">
+              <mat-icon>update</mat-icon>{{getTranslation("extendStay")}}
+            </button>
+            <button type="button" class="dpBtn" (click)="cancelRestaurantOrder()" *ngIf="selectedRoom && selectedRoom.Restaurant > 0">
+              <mat-icon>restaurant</mat-icon>{{tr('Cancel restaurant order')}}
+            </button>
+            <button type="button" class="dpBtn" (click)="SetRoomStatus()">
+              <mat-icon>build</mat-icon>{{getTranslation("setRoomOutOfService")}}
+            </button>
+            <button type="button" class="dpBtn" (click)="resendLinkSMSToClientMobile()" *ngIf="SMSHidden">
+              <mat-icon>sms</mat-icon>{{translateSendClientMessage()}}
+            </button>
+            <button type="button" class="dpBtn danger" (click)="CheckOutDialog()" *ngIf="!pmsLinked">
+              <mat-icon>logout</mat-icon>{{getTranslation("checkOut")}}
+            </button>
           </div>
-          <!-- send message end -->
-
-          <!-- actions start -->
-          <div class="guestInfo" [ngStyle]="{'background-color': LightColor }">
-            <mat-accordion style="margin-top: 5px; width: 100%;">
-              <mat-expansion-panel [ngStyle]="{'background-color' : LightColor}">
-                <mat-expansion-panel-header [ngStyle]="{'background-color' : setRoomBodyColor()}"
-                  style="margin-bottom: 5px;">
-                  <mat-panel-title style="font-size:small; color: white;">
-                    <div [ngStyle]="{'background-color' : setRoomBodyColor()}"
-                      style="font-size:medium; color: #ffffff; padding: 2mm; transition: all 0.5s ease-in-out; text-align: center;">
-                      <div class="RoomDevicesInfo">
-                        <p style="font-size: medium; font-weight: bold; display: inline;">
-                          {{translateReservationActions()}}</p>
-                      </div>
-                    </div>
-                  </mat-panel-title>
-                </mat-expansion-panel-header>
-                <div class="OrderButtonsRow">
-                  <button class="OrderButton" (click)="addCleanupOrder()">
-                    <img class="OrderButtonIcon" src="./assets/image/cleaining2.gif">
-                    <p class="OrderButtonText">{{getTranslation("addCleanupOrder")}}</p>
-                  </button>
-                  <button class="OrderButton" (click)="AddInvoiceDialog()">
-                    <img class="OrderButtonIcon" src="./assets/image/invoice.png">
-                    <p class="OrderButtonText">{{getTranslation("addInvoice")}}</p>
-                  </button>
-                  <button class="OrderButton" (click)="extendStay()" *ngIf="!pmsLinked">
-                    <img class="OrderButtonIcon" src="./assets/image/extend_stay.png">
-                    <p class="OrderButtonText">{{getTranslation("extendStay")}}</p>
-                  </button>
-                </div>
-                <div class="OrderButtonsRow">
-                  <button class="OrderButton" (click)="cancelRestaurantOrder()" *ngIf="selectedRoom && selectedRoom.Restaurant > 0">
-                    <img class="OrderButtonIcon" src="./assets/image/resturant.gif">
-                    <p class="OrderButtonText">Cancel restaurant order</p>
-                  </button>
-                  <button class="OrderButton" (click)="SetRoomStatus()">
-                    <img class="OrderButtonIcon" src="./assets/image/oosroom.gif">
-                    <p class="OrderButtonText">{{getTranslation("setRoomOutOfService")}}</p>
-                  </button>
-                  <button type="button" class="OrderButton" (click)="resendLinkSMSToClientMobile()" *ngIf="SMSHidden">
-                    <img class="OrderButtonIcon" src="./assets/image/send_sms.png">
-                    <p class="OrderButtonText">{{translateSendClientMessage()}}</p>
-                  </button>
-                </div>
-
-                <div class="OrderButtonsRow" *ngIf="!pmsLinked">
-                  <button class="OrderButton" (click)="CheckOutDialog()">
-                    <img class="OrderButtonIcon" src="./assets/image/checkout.png">
-                    <p class="OrderButtonText">{{getTranslation("checkOut")}}</p>
-                  </button>
-                </div>
-              </mat-expansion-panel>
-            </mat-accordion>
-          </div>
-          <!-- actions end -->
-        </div>
-        <!-- room sections end -->
+        </section>
 
       </div>
     </div>
     <!-- room details section end -->
 
-    <div style="position: relative; left: 24vw; width: 75vw; box-sizing: border-box;">
-
-      <!-- header section start -->
-      <app-intro style="width: 100%; padding: 0; margin: 0; box-sizing: border-box;"></app-intro>
-      <!-- header section end -->
-
-      <!-- menues section start -->
-      <nav style="width: 100%; padding: 0; margin: 0; box-sizing: border-box;">
-        <div style="display: block;  box-sizing: border-box;">
-          <ul class="menu" [ngStyle]="{'background-color': DarkColor }" id="buttonsMenu">
-
-            <li class="menu_item" id="mainBtn" title="Home">
-              <app-home-button (callParentAction)="setMainPageAfterBack()"></app-home-button>
-            </li>
-
-            <li class="menu_item">
-              <div
-                style="width: 3px; height: 50px; background-color: white; border-radius: 5px; margin-right: 10px; margin-left: 10px; box-sizing: border-box;">
-              </div>
-            </li>
-
-            <li class="menu_item" id="vacantBtn" title="Vacant Rooms">
-              <app-vacant-button (callParentAction)="showVacant()" [data]="vacant"></app-vacant-button>
-            </li>
-
-            <li class="menu_item" id="occupiedBtn" title="Occupied Rooms">
-              <app-occupied-button (callParentAction)="showOccupied()" [data]="occupied"></app-occupied-button>
-            </li>
-
-            <li class="menu_item" id="outOfServiceBtn" title="Out Of Service Rooms">
-              <app-out-of-service-button (callParentAction)="showOOS()" [data]="oos"></app-out-of-service-button>
-            </li>
-
-            <li class="menu_item" id="notReadyBtn" title="Not Ready Rooms">
-              <app-preparing-required-button (callParentAction)="showVacantx()"
-                [data]="vacantx"></app-preparing-required-button>
-            </li>
-
-            <li class="menu_item">
-              <div
-                style="width: 3px; height: 50px; background-color: white; border-radius: 5px; margin-right: 10px; margin-left: 10px; box-sizing: border-box;">
-              </div>
-            </li>
-
-            <li class="menu_item" *ngIf="doorBtnHidden" id="doorsBtn" title="Doors Status">
-              <app-devices-button (callParentAction)="getRoomsDoorStatus()"
-                [data]="{value: doorOpen, icon: './assets/image/doors.png', warning: DoorsWarning}"></app-devices-button>
-            </li>
-
-            <li class="menu_item" *ngIf="curtainBtnHidden" id="curtainBtn" title="Curtains Status">
-              <app-devices-button (callParentAction)="getRoomsCurtainStatus()"
-                [data]="{value: curtainOpen, icon: './assets/image/curtains.png'}"></app-devices-button>
-            </li>
-
-            <li class="menu_item" [hidden]="powerBtnHidden" id="powerBtn" title="Rooms Power Status">
-              <app-devices-button (callParentAction)="getRoomsPowerStatus()"
-                [data]="{value: powerOnCount, icon: './assets/image/power.gif'}"></app-devices-button>
-            </li>
-
-            <li class="menu_item" id="gatewayBtn" title="Gateway Status">
-              <app-devices-button (callParentAction)="getGatewayStatus()"
-                [data]="{value: gatewayOffline, icon: './assets/image/gateway.png'}"></app-devices-button>
-            </li>
-
-            <li class="menu_item" *ngIf="batteryHidden" id="batteryStatus" title="Lock Battery And Sensor Status">
-              <app-devices-button (callParentAction)="getBatteryStatus()"
-                [data]="{value: batterySensorAndLock, icon: './assets/image/battery.png'}"></app-devices-button>
-            </li>
-
-            <li class="menu_item">
-              <div
-                style="width: 3px; height: 50px; background-color: white; border-radius: 5px; margin-right: 10px; margin-left: 10px; box-sizing: border-box;">
-              </div>
-            </li>
-
-            <li class="menu_item" id="checkoutBtn" title="Checkout Orders">
-              <app-services-button (callParentAction)="showCheckOutOrders()"
-                [data]="{value: messaging.checkoutcounts, icon: './assets/image/checkout.png'}"></app-services-button>
-            </li>
-
-            <li class="menu_item" id="roomserviceBtn" title="RoomService Orders">
-              <app-services-button (callParentAction)="showRoomServiceOrders()"
-                [data]="{value: messaging.roomservicecount, icon: './assets/image/room_service_btn.png'}"></app-services-button>
-            </li>
-
-            <li class="menu_item" id="cleanupBtn " title="Clean Up Orders">
-              <app-services-button (callParentAction)="showCleanupOrders()"
-                [data]="{value: messaging.cleanupcount, icon: './assets/image/cleanup_btn.png'}"></app-services-button>
-            </li>
-
-            <li class="menu_item" *ngIf="laundryBtnHidden" id="laundryBtn" title="Laundry Orders">
-              <app-services-button (callParentAction)="showLaundryOrders()"
-                [data]="{value: messaging.laundrycount, icon: './assets/image/laundry.gif'}"></app-services-button>
-            </li>
-
-            <li class="menu_item" *ngIf="restaurantBtnHidden" id="restaurantBtn" title="Restaurant Orders">
-              <app-services-button (callParentAction)="showRestaurantOrders()"
-                [data]="{value: messaging.restaurantcount, icon: './assets/image/resturant.gif'}"></app-services-button>
-            </li>
-
-            <li class="menu_item" id="sosBtn" title="SOS Orders">
-              <app-sosbutton (callParentAction)="showSosOrders()" [data]="messaging.soscount"></app-sosbutton>
-            </li>
-
-            <li class="menu_item" style="float: right; padding-top: 8px; box-sizing: border-box; position: relative;" title="{{getTranslation('statusOfControllerDevice')}}" *ngFor="let controller of controllers">
-    
-                <!-- الدائرة الملونة -->
-                <div style="width: 20px; height: 20px; background-color: lightgreen; align-items: center; border-radius: 30px; border: gray 2px solid; box-sizing: border-box;" [ngStyle]="{'background-color': getControllerOnline(controller) }">
-                </div>
-
-                <!-- صندوق الرسالة على يسار الدائرة مع المثلث -->
-                <div style="
-                    width: 200px;
-                    background: white;
-                    border: 1px solid #ccc;
-                    border-radius: 5px;
-                    padding: 10px;
-                    z-index: 1000;
-                    box-shadow: 0 2px 10px rgba(0,0,0,.2);
-                    /* التعديلات الجديدة للتموضع على اليسار */
-                    position: absolute;
-                    top: 50%;
-                    right: 100%; /* يدفع الصندوق كاملاً ليسار العنصر الأب */
-                    transform: translateY(-50%); /* يضمن توسيط الرسالة عمودياً مع الدائرة */
-                    margin-right: 10px; /* مسافة بسيطة بين الصندوق والدائرة */
-                " *ngIf="!controller.running || controller.error || !controller.listenersWorking">
-                  
-                  <p *ngIf="!controller.running" style="color: black; margin: 0; font-size: small;">{{getTranslation('controllerDeviceFailedPleaseCheckIt')}}</p>
-                  <p *ngIf="controller.running && !controller.listenersWorking && !controller.error" style="color: #b45309; margin: 4px 0 0 0; font-size: small;">{{getTranslation('controllerDeviceListenersStopped')}}</p>
-                  <p *ngIf="controller.error" style="color: #b45309; margin: 4px 0 0 0; font-size: small;">{{getTranslation('controllerDeviceStartError')}}: {{controller.error}} ({{controller.errorTime | date:'short'}})</p>
-                  
-                  <!-- المثلث المنبثق جهة اليمين -->
-                  <div style="
-                      position: absolute;
-                      right: -6px; /* يبرز من يمين الصندوق ليلمس الدائرة */
-                      top: 50%;
-                      transform: translateY(-50%);
-                      width: 0;
-                      height: 0;
-                      border-top: 6px solid transparent;
-                      border-bottom: 6px solid transparent;
-                      border-left: 6px solid white; /* لون المثلث يطابق خلفية الصندوق */
-                      z-index: 1001;
-                  "></div>
-                  
-                  <!-- حدود المثلث (ليتماشى مع حد الصندوق الرمادي) -->
-                  <div style="
-                      position: absolute;
-                      right: -7px;
-                      top: 50%;
-                      transform: translateY(-50%);
-                      width: 0;
-                      height: 0;
-                      border-top: 7px solid transparent;
-                      border-bottom: 7px solid transparent;
-                      border-left: 7px solid #ccc; /* نفس لون حدود الصندوق border */
-                      z-index: 999;
-                  "></div>
-
-                </div>
-            </li>
 
 
-            <li class="menu_item" style="float: right; padding-top: 8px; box-sizing: border-box;"
-              title="Toggle Language To English">
-              <a>
-                <div id="english"
-                  style="width: 25px; height: 25px; align-items: center; border-radius: 5px; border: white 0.5px solid; background-image: url(./assets/image/02.gif); background-size: 25px 25px; background-repeat: no-repeat; box-sizing: border-box;"
-                  (click)="SetLanguageEnglish()">
-                  <p style="margin: 0; padding: 0; font-size: smaller; margin-top: 4px; box-sizing: border-box;">EN</p>
-                </div>
-              </a>
-            </li>
+    <div class="mn">
 
-            <li class="menu_item" style="float: right; padding-top: 8px; box-sizing: border-box;"
-              title="Toggle Language To Arabic">
-              <a>
-                <div id="arabic"
-                  style="width: 25px; height: 25px; border-radius: 5px; align-items: center; border: white 0.5px solid; background-image: url(./assets/image/02.gif); background-size: 25px 25px; background-repeat: no-repeat; box-sizing: border-box;"
-                  (click)="SetLanguageArabic()">
-                  <p style="margin: 0; padding: 0; font-size: smaller; margin-top: 4px; box-sizing: border-box;">AR</p>
-                </div>
-              </a>
-            </li>
-
-          </ul>
-
-          <ul class="menus" [ngStyle]="{'background-color': LightColor }">
-            <li class="menus-item" *ngIf="permission">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="generalSettings0" [ngStyle]="{'color': DarkColor }">
-                    General Settings
-                  </button>
-                </a>
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="openProjectSettings()"
-                    [data]="getTranslation('modifySystemConfigurations')"></app-menu-button>
-                  
-                  <!-- <app-menu-button (callParentAction)="openMoodsManager()"
-                    [data]="getTranslation('manageMoods')" *ngIf="permission"></app-menu-button> -->
-
-                  <app-menu-button (callParentAction)="OpenWelcomeMessageDialog()"
-                    [data]="getTranslation('setWelcomeMessage')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="UpdateLogo()"
-                    [data]="getTranslation('changeLogo')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="goToControlDevices()"
-                    [data]="getTranslation('controlDevices')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="goToDeviceMonitor()"
-                    [data]="getTranslation('deviceMonitoring')"></app-menu-button>
-
-                </div>
-              </div>
-            </li>
-
-            <li class="menus-item" *ngIf="permission">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="roomSettings11" [ngStyle]="{'color': DarkColor }">
-                    Rooms Setting
-                  </button>
-                </a>
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="goToBuildings()"
-                    [data]="getTranslation('buildings')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="goToFloors()"
-                    [data]="getTranslation('floors')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="goToRoomTypes()"
-                    [data]="getTranslation('roomTypes')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="goToRooms()" [data]="getTranslation('rooms')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="goToSuites()"
-                    [data]="getTranslation('suites')"></app-menu-button>
-                </div>
-              </div>
-            </li>
-
-            <li class="menus-item">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="users" [ngStyle]="{'color': DarkColor }">
-                    Users
-                  </button>
-                </a>
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="showallusers()"
-                    [data]="getTranslation('showAllUsers')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="ChangePassword()"
-                    [data]="getTranslation('changePassword')"></app-menu-button>
-
-                  <button class="btn" style="font-size: small; width: 100%; text-align: left;">
-                    Service Application
-                    <img src='{{QRCodeUrl}}'>
-                  </button>
-                </div>
-              </div>
-            </li>
-
-            <li class="menus-item">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="reservationsMenu" [ngStyle]="{'color': DarkColor }">
-                    Reservations
-                  </button>
-                </a>
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="upcomingReservations()" [data]="'Upcoming reservations'"></app-menu-button>
-                  <app-menu-button (callParentAction)="rating()" [data]="'Guests rating'"></app-menu-button>
-                  <app-menu-button (callParentAction)="pmsReview()" [data]="'PMS review'"></app-menu-button>
-                </div>
-              </div>
-            </li>
-
-            <li class="menus-item">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="clients" [ngStyle]="{'color': DarkColor }">
-                    Clients
-                  </button>
-                </a>
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="goToClients()"
-                    [data]="getTranslation('clients')"></app-menu-button>
-                </div>
-              </div>
-            </li>
-
-            <li class="menus-item" *ngIf="permission">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="facilities" [ngStyle]="{'color': DarkColor }">
-                    Facility
-                  </button>
-                </a>
-
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="addFacility()"
-                    [data]="getTranslation('addFacility')"></app-menu-button>
-
-                  <button style="font-size: small; width: 100%; text-align: left; " class="btn"
-                    *ngFor="let f of Facilities " (click)="goToFacility(f)">
-                    <span>{{f.Name}}</span> /
-                    <span style="font-size: xx-small;">{{f.TypeName}}</span>
-                  </button>
-
-                </div>
-              </div>
-            </li>
-
-            <li class="menus-item">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="orderReports" [ngStyle]="{'color': DarkColor }">
-                    Orders Reports
-                  </button>
-                </a>
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="searchByRoom()"
-                    [data]="getTranslation('ordersByRoom')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="searchBySuite()" [data]="getTranslation('ordersBySuite')"
-                    hidden="hideSuites"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="searchByReservation()"
-                    [data]="getTranslation('ordersByReservation')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="searchByClient()"
-                    [data]="getTranslation('ordersByClient')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="searchByType()"
-                    [data]="getTranslation('ordersByType')"></app-menu-button>
-                </div>
-              </div>
-            </li>
-
-            <li class="menus-item">
-              <div class="dropdown">
-                <a>
-                  <button class="dropbtn" id="reports" [ngStyle]="{'color': DarkColor }">
-                    Reports
-                  </button>
-                </a>
-                <div class="dropdown-content" [ngStyle]="{'background-color':DarkColor}">
-                  <app-menu-button (callParentAction)="doorOpensByRoom()"
-                    [data]="getTranslation('doorOpensByRoom')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="doorOpensByUser()"
-                    [data]="getTranslation('doorOpensByUser')"></app-menu-button>
-
-                  <app-menu-button (callParentAction)="reservations()"
-                    [data]="getTranslation('reservations')"></app-menu-button>
-                </div>
-              </div>
-            </li>
-          </ul>
+      <!-- top bar start -->
+      <header class="tb">
+        <div class="tbTitle">
+          <h1>{{tr(current)}}</h1>
+          <span class="tbSub">{{getTranslation('updatedJustNow')}}</span>
         </div>
-      </nav>
-      <!-- menues section end -->
+
+        <div class="tbSel">
+          <label>{{getTranslation('building')}}
+            <select [(ngModel)]="selectedBuilding" (change)="onSelectBuilding($event)">
+              <option *ngFor="let building of AllBuildings ; let i=index" [value]="i">{{building}}</option>
+            </select>
+          </label>
+          <label>{{getTranslation('floor')}}
+            <select [(ngModel)]="selectedFloor0" (change)="onSelectFloor($event)">
+              <option *ngFor="let floor of AllFloors ">{{floor}}</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tbRight">
+          <!-- the control devices (each one: a coloured dot, and a note when it does not work) -->
+          <div class="ctl" *ngFor="let controller of controllers" title="{{getTranslation('statusOfControllerDevice')}}">
+            <span class="ctlDot" [ngStyle]="{'background-color': getControllerOnline(controller) }"></span>
+            <div class="ctlNote" *ngIf="!controller.running || controller.error || !controller.listenersWorking">
+              <p *ngIf="!controller.running">{{getTranslation('controllerDeviceFailedPleaseCheckIt')}}</p>
+              <p *ngIf="controller.running && !controller.listenersWorking && !controller.error">{{getTranslation('controllerDeviceListenersStopped')}}</p>
+              <p *ngIf="controller.error">{{getTranslation('controllerDeviceStartError')}}: {{controller.error}} ({{controller.errorTime | date:'short'}})</p>
+            </div>
+          </div>
+
+          <div class="lang">
+            <div id="english" title="Toggle Language To English" (click)="SetLanguageEnglish()">EN</div>
+            <div id="arabic" title="Toggle Language To Arabic" (click)="SetLanguageArabic()">AR</div>
+          </div>
+        </div>
+      </header>
+      <!-- top bar end -->
+
+      <div class="mnBody">
+
+      <!-- cards start (the filters: the page looks for the items of this block by their ids) -->
+      <div id="buttonsMenu" class="dash">
+
+        <section class="card wide">
+          <div class="cardHead">
+            <h2><mat-icon>dashboard</mat-icon>{{getTranslation('occupancyOverview')}}</h2>
+            <div class="today">
+              <span>{{getTranslation('checkinsToday')}}: <b>{{arrivedToday}}/{{expectedToday}}</b></span>
+              <span>{{getTranslation('checkoutsToday')}}: <b>{{dueOutToday}}</b></span>
+            </div>
+          </div>
+          <ul class="kpis">
+            <li class="kpi" id="mainBtn" title="Home" (click)="setMainPageAfterBack()">
+              <span class="kpiName"><mat-icon>bed</mat-icon>{{getTranslation('allRooms')}}</span>
+              <b class="kpiNum">{{totalRooms}}</b>
+            </li>
+            <li class="kpi vacant" id="vacantBtn" title="Vacant Rooms" (click)="showVacant()">
+              <span class="kpiName"><mat-icon>check_circle</mat-icon>{{getTranslation('vacantRooms')}}</span>
+              <b class="kpiNum">{{vacant}}</b>
+              <span class="kpiPct">{{pct(vacant)}}%</span>
+            </li>
+            <li class="kpi occupied" id="occupiedBtn" title="Occupied Rooms" (click)="showOccupied()">
+              <span class="kpiName"><mat-icon>person</mat-icon>{{getTranslation('occupiedRooms')}}</span>
+              <b class="kpiNum">{{occupied}}</b>
+              <span class="kpiPct">{{pct(occupied)}}%</span>
+            </li>
+            <li class="kpi prep" id="notReadyBtn" title="Not Ready Rooms" (click)="showVacantx()">
+              <span class="kpiName"><mat-icon>cleaning_services</mat-icon>{{getTranslation('needsPrep')}}</span>
+              <b class="kpiNum">{{vacantx}}</b>
+              <span class="kpiPct">{{pct(vacantx)}}%</span>
+            </li>
+            <li class="kpi oos" id="outOfServiceBtn" title="Out Of Service Rooms" (click)="showOOS()">
+              <span class="kpiName"><mat-icon>build</mat-icon>{{getTranslation('outOfService')}}</span>
+              <b class="kpiNum">{{oos}}</b>
+              <span class="kpiPct">{{pct(oos)}}%</span>
+            </li>
+            <li class="kpi sos" id="sosBtn" title="SOS Orders" (click)="showSosOrders()">
+              <span class="kpiName"><mat-icon>warning</mat-icon>{{getTranslation('sosAlarm')}}</span>
+              <b class="kpiNum">{{messaging.soscount || 0}}</b>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="cardHead">
+            <h2><mat-icon>receipt_long</mat-icon>{{getTranslation('openOrders')}}</h2>
+          </div>
+          <ul class="chips">
+            <li class="chip" id="checkoutBtn" title="Checkout Orders" (click)="showCheckOutOrders()">
+              <mat-icon>logout</mat-icon>{{getTranslation('orderCheckout')}}<b>{{messaging.checkoutcounts || 0}}</b>
+            </li>
+            <li class="chip" id="roomserviceBtn" title="RoomService Orders" (click)="showRoomServiceOrders()">
+              <mat-icon>room_service</mat-icon>{{getTranslation('orderRoomService')}}<b>{{messaging.roomservicecount || 0}}</b>
+            </li>
+            <li class="chip" id="cleanupBtn" title="Clean Up Orders" (click)="showCleanupOrders()">
+              <mat-icon>cleaning_services</mat-icon>{{getTranslation('orderCleanup')}}<b>{{messaging.cleanupcount || 0}}</b>
+            </li>
+            <li class="chip" *ngIf="laundryBtnHidden" id="laundryBtn" title="Laundry Orders" (click)="showLaundryOrders()">
+              <mat-icon>local_laundry_service</mat-icon>{{getTranslation('orderLaundry')}}<b>{{messaging.laundrycount || 0}}</b>
+            </li>
+            <li class="chip" *ngIf="restaurantBtnHidden" id="restaurantBtn" title="Restaurant Orders" (click)="showRestaurantOrders()">
+              <mat-icon>restaurant</mat-icon>{{getTranslation('orderRestaurant')}}<b>{{messaging.restaurantcount || 0}}</b>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="cardHead">
+            <h2><mat-icon>sensors</mat-icon>{{getTranslation('deviceAlerts')}}</h2>
+            <span class="state" [class.bad]="gatewayOffline > 0">
+              {{gatewayOffline > 0 ? getTranslation('devicesOffline') : getTranslation('devicesOnline')}}
+            </span>
+          </div>
+          <ul class="chips">
+            <li class="chip" *ngIf="doorBtnHidden" id="doorsBtn" title="Doors Status" (click)="getRoomsDoorStatus()"
+              [class.alert]="doorOpen > 0 && DoorsWarning">
+              <mat-icon>meeting_room</mat-icon>{{getTranslation('doorsOpen')}}<b>{{doorOpen}}</b>
+            </li>
+            <li class="chip" *ngIf="batteryHidden" id="batteryStatus" title="Lock Battery And Sensor Status" (click)="getBatteryStatus()"
+              [class.alert]="batterySensorAndLock > 0">
+              <mat-icon>battery_alert</mat-icon>{{getTranslation('lowBattery')}}<b>{{batterySensorAndLock}}</b>
+            </li>
+            <li class="chip" id="gatewayBtn" title="Gateway Status" (click)="getGatewayStatus()" [class.alert]="gatewayOffline > 0">
+              <mat-icon>router</mat-icon>{{getTranslation('gatewaysOffline')}}<b>{{gatewayOffline}}</b>
+            </li>
+            <li class="chip" *ngIf="curtainBtnHidden" id="curtainBtn" title="Curtains Status" (click)="getRoomsCurtainStatus()">
+              <mat-icon>curtains</mat-icon>{{getTranslation('curtainsOpen')}}<b>{{curtainOpen}}</b>
+            </li>
+            <li class="chip" [hidden]="powerBtnHidden" id="powerBtn" title="Rooms Power Status" (click)="getRoomsPowerStatus()">
+              <mat-icon>bolt</mat-icon>{{getTranslation('powerOnRooms')}}<b>{{powerOnCount}}</b>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+      <!-- cards end -->
+
 
       <!-- body section start -->
       <div style="height: 100%; margin: 0; padding: 0; box-sizing: border-box;">
 
-        <div style="float: left; width: 100%; padding-top: 6px; padding-bottom: 6px; box-sizing: border-box;"
-          [ngStyle]="{'background-color': LightColor }">
-          <span style="margin-left: 22px; font-weight: bold; box-sizing: border-box;"
-            [ngStyle]="{'color': DarkColor }">Building:</span>
-          <select [(ngModel)]="selectedBuilding" style="margin-left: 10px;" (change)="onSelectBuilding($event)">
-            <option *ngFor="let building of AllBuildings ; let i=index" [value]="i">{{building}}</option>
-          </select>
-          <span style="font-weight: bold; margin-left: 20px; box-sizing: border-box;"
-            [ngStyle]="{'color': DarkColor }">Floor:</span>
-          <select [(ngModel)]="selectedFloor0" style="margin-left: 10px;" (change)="onSelectFloor($event)">
-            <option *ngFor="let floor of AllFloors ">{{floor}}</option>
-          </select>
-        </div>
 
-        <div class="mainHeading" [ngStyle]="{'background-color': DarkColor }">
-          {{current}}
-        </div>
-
-        <div [ngStyle]="{'border-color': DarkColor }"
-          style=" height:100%; width:100%; margin-bottom:10px; float: left; border-style: solid; border-width: 2px ;  border-radius: 0 0 5px 5px; box-sizing: border-box;">
+        <div class="board">
 
           <div layout-gt-xs="column" class="FloorsRooms" *ngIf="mainRoomsList">
             <ul style="list-style-type:none; width:100%; margin:0px; padding:0px;">
@@ -819,7 +327,7 @@
                     <mat-expansion-panel [(expanded)]="floor.isCollapse">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -856,7 +364,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -888,7 +396,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -921,7 +429,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -950,7 +458,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -983,7 +491,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1016,7 +524,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1048,7 +556,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1078,7 +586,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1115,7 +623,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1147,7 +655,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1179,7 +687,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1211,7 +719,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1244,7 +752,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1274,7 +782,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1306,7 +814,7 @@
                     <mat-expansion-panel [expanded]="1">
                       <mat-expansion-panel-header style="background-image: linear-gradient(#8397ac,white);">
                         <mat-panel-title [ngStyle]="{'color': DarkColor }" style="font-size:large; font-weight: bold;">
-                          Building {{getBuildingNumberAndName(floor.building_id)}} Floor {{floor.floorNumber}}
+                          {{getTranslation('building')}} {{getBuildingNumberAndName(floor.building_id)}} {{getTranslation('floor')}} {{floor.floorNumber}}
                         </mat-panel-title>
                         <mat-panel-description>
                           B {{getBuildingNumberAndName(floor.building_id)}} F {{floor.floorNumber}}
@@ -1333,6 +841,7 @@
       </div>
       <!-- body section end -->
 
+      </div>
     </div>
 
   </div>

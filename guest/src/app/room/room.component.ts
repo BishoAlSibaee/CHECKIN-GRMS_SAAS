@@ -26,6 +26,8 @@ import { environment } from '../../enviroments/environment.prod';
 import { CommonModule } from '@angular/common';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { MatTabsModule } from '@angular/material/tabs';
+import { ORDER_ITEM } from '../ORDER_ITEM';
+import { AssistantDialogComponent, AssistantDevice } from '../assistant-dialog/assistant-dialog.component';
 
 
 
@@ -1813,6 +1815,117 @@ export class RoomComponent {
   continueCurtain() {
     this.curtainRef?.set("none")
     this.curtainRef?.set("continue")
+  }
+
+  // ---- assistant: the chat gives the devices of this room and does what the server answers with ----
+  assistantActive(): boolean {
+    return (AppComponent.ProjectVariables as any)?.AssistantActive == 1
+  }
+
+  openAssistant() {
+    let cfg = new MatDialogConfig()
+    cfg.width = "min(520px, 94vw)"
+    cfg.maxWidth = "94vw"
+    cfg.panelClass = "assistantPanel"
+    cfg.data = { devices: this.assistantDevices(), execute: (a: any) => this.assistantDo(a) }
+    this.dialog.open(AssistantDialogComponent, cfg)
+  }
+
+  assistantDevices(): AssistantDevice[] {
+    let list: AssistantDevice[] = []
+    let switches = [this.Switch1, this.Switch2, this.Switch3, this.Switch4, this.Switch5, this.Switch6, this.Switch7, this.Switch8]
+    switches.forEach((sw, i) => {
+      [sw.Button1, sw.Button2, sw.Button3, sw.Button4].forEach((b, j) => {
+        if (b.visible && b.name && b.name != String(j + 1)) {
+          list.push({ key: "S" + (i + 1) + "B" + (j + 1), label: b.name, type: "switch" })
+        }
+      })
+    })
+    if (this.curtainVisible && this.curtainRef != null) {
+      list.push({ key: "curtain", label: this.getCurtain(), type: "curtain" })
+    }
+    if (this.acVisible) {
+      list.push({ key: "ac", label: this.getAc(), type: "ac" })
+    }
+    return list
+  }
+
+  assistantDo(a: any) {
+    if (a.type == "service") {
+      if (a.service == "cleanup" && this.CleanupValue == 0) { this.CleanupRef.set(Date.now()) }
+      else if (a.service == "laundry" && this.LaundryValue == 0) { this.LaundryRef.set(Date.now()) }
+      else if (a.service == "dnd_on" && this.DNDValue == 0) { this.DNDRef.set(Date.now()) }
+      else if (a.service == "dnd_off" && this.DNDValue > 0) { this.DNDRef.set(0) }
+    }
+    else if (a.type == "room_service") {
+      let text = (a.items || []).join(", ")
+      if (text != "") {
+        this.RoomServiceRef.set(Date.now())
+        this.RoomServiceTextRef.set(text)
+        this.addRoomServiceOrder(text)
+      }
+    }
+    else if (a.type == "cart") {
+      this.assistantCart(a)
+    }
+    else if (a.type == "device") {
+      if (a.device_type == "switch") {
+        let ref = (this as any)[a.device]
+        if (ref != null) { ref.set(a.action == "on" ? 1 : 2) }
+      }
+      else if (a.device_type == "curtain") {
+        if (a.action == "open") { this.openCurtain() }
+        else if (a.action == "close") { this.closeCurtain() }
+        else if (a.action == "stop") { this.stopCurtain() }
+      }
+      else if (a.device_type == "ac") {
+        this.assistantAc(a.action, a.value)
+      }
+    }
+  }
+
+  // food: the items go to the cart and the cart screen opens; the guest still has to press Send there
+  private assistantCart(a: any) {
+    let restaurant = (AppComponent.Restaurants || []).find((r: FACILITY) => r.id == a.facility_id)
+    if (!restaurant) { return }
+    if (AppComponent.ORDER_ITEMS.length > 0 && AppComponent.ORDER_ITEMS[0].Item.facility_id != a.facility_id) {
+      AppComponent.ORDER_ITEMS = []
+    }
+    for (let i of a.items || []) {
+      // the items of a restaurant and of a coffee shop have their fields in different cases (name / Name...); the cart reads both, so only one is given
+      let item: any = i.coffee
+        ? { id: i.id, facility_id: a.facility_id, Name: i.name, Desc: i.desc, Price: i.price, Discount: i.discount, photo: i.photo }
+        : { id: i.id, facility_id: a.facility_id, name: i.name, desc: i.desc, price: i.price, descount: i.discount, photo: i.photo }
+      let same = AppComponent.ORDER_ITEMS.find((o: ORDER_ITEM) => o.Item.id == i.id)
+      if (same) { same.Quantity += i.quantity }
+      else { AppComponent.ORDER_ITEMS.push(new ORDER_ITEM(item, i.quantity)) }
+    }
+    AppComponent.SelectedRestaurant = restaurant
+    this.dialog.closeAll()
+    this.router.navigate(['cart'])
+  }
+
+  private assistantAc(action: string, value: any) {
+    let isOn = !(this.ACPowerValue == 0 || this.ACPowerValue == 2)
+    let powerOn = () => { this.ACPower.set("4"); this.ACPower.set("1") }
+    if (action == "on") { if (!isOn) { powerOn() } }
+    else if (action == "off") { if (isOn) { this.ACPower.set("4"); this.ACPower.set("2") } }
+    else if (action == "set_temperature") {
+      if (!isOn) { powerOn() }
+      this.ACSetTemp.set(Number(value))
+    }
+    else if (action == "set_fan") {
+      let idx = ["low", "medium", "high", "auto"].indexOf(String(value))
+      if (idx < 0) { return }
+      let cur = this.ACFanValue
+      if (/^[0-3]$/.test(cur)) { this.ACFan.set(String(idx)) }
+      else {
+        let w = ["low", "med", "high", "auto"][idx]
+        if (cur == cur.toUpperCase()) { w = w.toUpperCase() }
+        else if (cur[0] == cur[0].toUpperCase()) { w = w[0].toUpperCase() + w.slice(1) }
+        this.ACFan.set(w)
+      }
+    }
   }
 
   acPowerClick() {

@@ -17,6 +17,32 @@ export class RoomCleanupComponent implements OnInit {
     this.Rooms = this.data;
   }
 
+
+  private ar() { return localStorage.getItem("Language") == "2" }
+
+  serviceIcon() { return "cleaning_services" }
+  serviceLabel() { return this.ar() ? "طلب تنظيف" : "Cleanup" }
+
+  guestText(clientIn: number) {
+    if (clientIn == 1) { return this.ar() ? "النزيل بالداخل" : "Guest in" }
+    return this.ar() ? "النزيل بالخارج" : "Guest out"
+  }
+
+  statusClass(status: number) {
+    if (status == 2) { return "occupied" }
+    if (status == 3) { return "prep" }
+    if (status == 4) { return "oos" }
+    return "vacant"
+  }
+
+  statusLabel(status: number) {
+    const ar = localStorage.getItem("Language") == "2"
+    if (status == 2) { return ar ? "مشغولة" : "Occupied" }
+    if (status == 3) { return ar ? "تحتاج تحضير" : "Needs prep" }
+    if (status == 4) { return ar ? "خارج الخدمة" : "Out of service" }
+    return ar ? "شاغرة" : "Vacant"
+  }
+
   setRoomColor(status: number) {
     let roomColor: string = "";
 

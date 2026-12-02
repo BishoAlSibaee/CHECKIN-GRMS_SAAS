@@ -11,5 +11,6 @@ class Projectsvariable extends Model
 {
     use HasFactory, BelongsToHotel, HasApiTokens;
     public $table='projectsvariables';
-    protected $hidden = ['projectPassword','TuyaClientSecret','created_at','updated_at'];
+    // the text about the hotel for the assistant is read through its own route (getAssistantSettings), not with the variables every app loads
+    protected $hidden = ['projectPassword','TuyaClientSecret','AssistantInfo','created_at','updated_at'];
 }

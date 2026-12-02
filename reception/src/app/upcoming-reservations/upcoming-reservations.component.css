@@ -1,4 +1,3 @@
-.upcoming { width: 100%; border-collapse: collapse; }
-.upcoming th, .upcoming td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #ccc; }
 .upcoming .note { color: #a04040; max-width: 260px; }
-.upcoming .buttons button { margin-right: 6px; }
+.upcoming .buttons button { margin-inline-end: 6px; }
+.actions { margin-top: 12px; }

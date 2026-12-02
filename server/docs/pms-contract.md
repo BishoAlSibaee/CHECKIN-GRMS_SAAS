@@ -120,15 +120,17 @@ What GRMS does: creates / updates the reservation with `source = pms`, makes the
 * Every item carries a neutral `category` (the enum of `department` below) and an optional `code`. The **code is opaque**: it is whatever the PMS of the hotel uses (a transaction code, a ledger account, a category id). GRMS keeps `pms_item_map` (menu item / service <-> code, per hotel, filled with the accountant); a PMS that classifies by category only maps `category` itself and ignores `code`.
 
 ## 7. Reconciliation
-* `GET /api/pms/v1/reconcile?date=YYYY-MM-DD` (GRMS) and `GET /api/grms/v1/reconcile?date=...` (PMS): the list of the reservations in house that day and of the charges posted that day, with ids and totals.
+* `GET /api/pms/v1/reconcile?date=YYYY-MM-DD` (GRMS) and `GET /api/grms/v1/reconcile?date=...` (PMS): the list of the reservations in house that day and of the charges posted that day, with ids and totals, and (for **today of the hotel only**) the current state of the rooms.
 * The shape is exactly this on both sides (`rooms` are the room codes of the PMS, as strings; amounts in minor units; only the reservations that are not cancelled, not closed and whose stay covers the day: `check_in_date <= date < check_out_date`; only the charges that are posted, not voided, and were posted on that day):
   ```json
   { "date": "2026-11-04",
     "reservations": [ { "id": "6", "check_in_date": "2026-11-04", "check_out_date": "2026-11-06", "rooms": ["201"] } ],
-    "charges": [ { "charge_id": "5d0985f4-....", "reservation_id": "6", "total": { "amount": 3600, "currency": "SAR" } } ] }
+    "charges": [ { "charge_id": "5d0985f4-....", "reservation_id": "6", "total": { "amount": 3600, "currency": "SAR" } } ],
+    "rooms": [ { "code": "201", "status": "occupied" } ] }
   ```
-* A daily job on each side compares both lists and writes the differences (missing, different dates, different totals) for review; nothing is corrected by itself.
-* The job runs every night at 03:00 in the time zone of the hotel. It compares reservations and charges only (room states are momentary and correct themselves). Every difference is shown, however small. The hotel manager of each side sees them in the morning; the administration dashboard shows a summary for the operator.
+* **`rooms` (added 2026-11-09, approved by both owners):** one entry for each room linked in `pms_room_map` (`code` = the PMS room code, a string) with `status` from the closed list `occupied` | `dirty` | `clean` | `out_of_order` (`occupied` wins over the housekeeping states; `inspected` counts as `clean` when compared). It is the state **now**, so it is given and compared only when `date` is today of the hotel; for another day the key is left out. A side that sends no `rooms` (an older PMS) is simply not compared for rooms. Mapping of the native PMS: `occupied` = `occupied`, `preparation` = `dirty`, `available` = `clean`, `out_of_service` = `out_of_order`. GRMS stays the only source of cleanliness: the comparison shows differences, it does not move a state in either direction by itself.
+* A daily job on each side compares both lists and writes the differences (missing, different dates, different totals, different room state) for review; nothing is corrected by itself.
+* The job runs every night at 03:00 in the time zone of the hotel. It compares reservations, charges and (for today) the state of the rooms. The kinds of difference are `reservation_missing_in_grms`, `reservation_missing_in_pms`, `dates_differ`, `rooms_differ`, `charge_missing_in_grms`, `charge_missing_in_pms`, `amount_differs`, `room_status_differs`, `room_missing_in_grms`, `room_missing_in_pms`. A difference of a room is marked solved by the next comparison that no longer finds it. The same comparison can be asked at any time (`php artisan pms:reconcile <hotel>` or the dashboard), for example right after a hotel goes back to the link (protocol `v1`) following an outage, to see at once which rooms must catch up. Every difference is shown, however small. The hotel manager of each side sees them in the morning; the administration dashboard shows a summary for the operator.
 
 ## 8. Operation modes (per hotel, on the GRMS side)
 `off` (nothing is sent or accepted) -> `shadow` (events are accepted, stored and answered, **nothing changes** in the hotel; charges are logged and not sent) -> `live`. Each flow (reservations, stays, housekeeping, charges) can be switched on by itself.
@@ -142,7 +144,8 @@ A command / dashboard action, run **before `shadow`** and repeatable at any time
 3. **In-house guests:** the reservations with a guest in the house now arrive as `reservation.created` + `stay.checked_in` (marked `sync = true`). Sending them a code is an **option of the sync** (default: no code, the guest is already inside; reception can send a code to one guest or to all from a screen).
 4. **Upcoming reservations:** the next N days (default 60, adjustable) arrive as `reservation.created` in the state *upcoming* (section 1 of `grms-changes-for-pms.md`); the code goes out when the reservation is created, as in section 5.
 5. **Items:** the PMS sends the list of its revenue codes to fill `pms_item_map` (the accountant links menu items to codes).
-6. The result is a report: how many rooms linked / not linked, reservations created, refused (with reasons). In `shadow` mode the sync only produces the report and changes nothing.
+6. **Room states to the PMS (added 2026-11-09):** GRMS sends `room.housekeeping_status_changed` for every linked room (`clean`, `dirty` or `out_of_order`; an occupied room is not a state of housekeeping and is told by the stays), so a room the PMS knows differently catches up. The same step runs again whenever the sync is run again, for example when a hotel returns to the link (protocol `v1`) after an outage. It follows the mode of the housekeeping flow (`shadow` keeps the events and does not send them; with a report only run nothing is sent).
+7. The result is a report: how many rooms linked / not linked, reservations created, refused (with reasons). In `shadow` mode the sync only produces the report and changes nothing.
 After the sync the first nightly reconciliation (section 7) must show no difference before `live` is switched on.
 
 ## 9. Migration from earlier links

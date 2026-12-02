@@ -19,75 +19,43 @@ class ControlDevices extends Controller
 {
   use ControlDeviceFirebase;
 
+    // The first ten numbers keep the old names (they are in Firebase and in the paired devices); after them: Device11, Device12...
+    const ORDINALS = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Forth', 5 => 'Fifth', 6 => 'Sixth', 7 => 'Seventh', 8 => 'Eighth', 9 => 'Ninth', 10 => 'Tenth'];
+
+    public static function deviceName(int $number): string
+    {
+      return self::ORDINALS[$number] ?? 'Device'.$number;
+    }
+
+    // the number a name stands for (null: a name that is not made by this numbering)
+    public static function deviceNumber(string $name): ?int
+    {
+      $n = array_search($name, self::ORDINALS, true);
+      if ($n !== false) {
+        return (int) $n;
+      }
+      return preg_match('/^Device([1-9][0-9]*)$/', $name, $m) ? (int) $m[1] : null;
+    }
+
+    // the smallest number that no control device of the hotel has: a deleted device's number is given again before a new number is opened
+    public static function nextDeviceNumber(iterable $names): int
+    {
+      $used = [];
+      foreach ($names as $name) {
+        $n = self::deviceNumber((string) $name);
+        if ($n !== null) { $used[$n] = true; }
+      }
+      $n = 1;
+      while (isset($used[$n])) { $n++; }
+      return $n;
+    }
+
     public function addControlDevice() {
-        $devices = Serverdevice::all();
       $device = new Serverdevice;
-      if ($devices == null || count($devices) == 0) {
-        $device->name = "First";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 1) {
-        $device->name = "Second";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 2) {
-        $device->name = "Third";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 3) {
-        $device->name = "Forth";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 4) {
-        $device->name = "Fifth";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 5) {
-        $device->name = "Sixth";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 6) {
-        $device->name = "Seventh";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 7) {
-        $device->name = "Eighth";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 8) {
-        $device->name = "Ninth";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else if(count($devices) == 9) {
-        $device->name = "Tenth";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
-      else {
-          $device->name = "Tenth";
-        $device->roomsIds = "all";
-        $device->status = 1;
-        $device->token = "";
-      }
+      $device->name = self::deviceName(self::nextDeviceNumber(Serverdevice::pluck('name')));
+      $device->roomsIds = "all";
+      $device->status = 1;
+      $device->token = "";
       try{
           $device->save();
           $this->addControlDeviceToFirebase($device);

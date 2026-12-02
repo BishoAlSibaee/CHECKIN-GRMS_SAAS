@@ -18,6 +18,24 @@ export class RoomDoorComponent implements OnInit {
     this.Rooms = this.data;
   }
 
+  private ar() { return localStorage.getItem("Language") == "2" }
+
+  // door: 0 closed, 1 open, more than 1 open for a long time (warning)
+  doorClass(status: number) { return status > 1 ? "warn" : status == 1 ? "open" : "closed" }
+
+  doorIcon(status: number) { return status > 1 ? "warning" : status == 1 ? "meeting_room" : "door_front" }
+
+  doorLabel(status: number) {
+    if (status > 1) { return this.ar() ? "مفتوح لفترة طويلة" : "Open too long" }
+    if (status == 1) { return this.ar() ? "مفتوح" : "Open" }
+    return this.ar() ? "مغلق" : "Closed"
+  }
+
+  guestText(clientIn: number) {
+    if (clientIn == 1) { return this.ar() ? "النزيل بالداخل" : "Guest in" }
+    return this.ar() ? "النزيل بالخارج" : "Guest out"
+  }
+
   setRoomIcon(status: number) {
     let icon: string = "";
 

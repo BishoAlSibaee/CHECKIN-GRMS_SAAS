@@ -30,6 +30,21 @@ export class GatewayStatusComponent implements OnInit {
     return res
   }
 
+  private ar() { return localStorage.getItem("Language") == "2" }
+
+  // gateway of the room: 1 online, 0 offline
+  gatewayClass(online: number) { return online == 1 ? "open" : "closed" }
+  gatewayIcon(online: number) { return online == 1 ? "router" : "wifi_off" }
+  gatewayLabel(online: number) {
+    if (online == 1) { return this.ar() ? "متصل" : "Online" }
+    return this.ar() ? "غير متصل" : "Offline"
+  }
+
+  guestText(clientIn: number) {
+    if (clientIn == 1) { return this.ar() ? "النزيل بالداخل" : "Guest in" }
+    return this.ar() ? "النزيل بالخارج" : "Guest out"
+  }
+
   setRoomIcon(status: number) {
     let icon: string = "";
 

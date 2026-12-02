@@ -18,6 +18,24 @@ export class RoomDevicesComponent implements OnInit {
     this.Rooms = this.data;
   }
 
+  private ar() { return localStorage.getItem("Language") == "2" }
+
+  // power: 2 on, 1 by card (power saver), 0 off
+  powerClass(status: number) { return status == 2 ? "on" : status == 1 ? "card" : "off" }
+
+  powerIcon(status: number) { return status == 2 ? "bolt" : status == 1 ? "credit_card" : "power_off" }
+
+  powerLabel(status: number) {
+    if (status == 2) { return this.ar() ? "يعمل" : "On" }
+    if (status == 1) { return this.ar() ? "بالبطاقة" : "By card" }
+    return this.ar() ? "مطفأ" : "Off"
+  }
+
+  guestText(clientIn: number) {
+    if (clientIn == 1) { return this.ar() ? "النزيل بالداخل" : "Guest in" }
+    return this.ar() ? "النزيل بالخارج" : "Guest out"
+  }
+
   setRoomIcon(status: number) {
     let icon: string = "";
 

@@ -1,0 +1,139 @@
+<div class="app" [class.pms]="pmsLinked" [attr.dir]="isRtl() ? 'rtl' : 'ltr'">
+
+  <!-- a hotel linked to a PMS: its reservations are managed there -->
+  <div *ngIf="pmsLinked" id="pmsBanner" class="pmsBanner">
+    Reservations are managed from the PMS: booking, extending, check-out and room moves are done there.
+  </div>
+
+  <div class="frame">
+  <!-- side menu: shown on every page -->
+  <aside class="sb">
+    <div class="sbBrand">
+      <img src="./assets/image/web_intro_logo.png" alt="logo">
+      <span>CHECKIN V2 · RATCO</span>
+    </div>
+
+    <nav class="sbNav">
+
+      <div class="sbGroup" [class.open]="navOpen=='rooms'">
+        <button type="button" class="sbHead" (click)="toggleNav('rooms')">
+          <mat-icon>bed</mat-icon><span class="sbLabel">{{t('navRooms')}}</span>
+          <span class="sbBadge" *ngIf="badgeRooms > 0">{{badgeRooms}}</span><mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='rooms'">
+          <button type="button" [class.on]="is('/mainPage')" (click)="roomMap()">{{t('roomMap')}}</button>
+          <button type="button" [class.on]="is('/maintenanceRequests')" (click)="go('maintenanceRequests')">{{t('maintenanceOrders')}}</button>
+        </div>
+      </div>
+
+      <div class="sbGroup" [class.open]="navOpen=='bookings'">
+        <button type="button" class="sbHead" (click)="toggleNav('bookings')">
+          <mat-icon>event</mat-icon><span class="sbLabel">{{t('navBookings')}}</span>
+          <mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='bookings'">
+          <button type="button" [class.on]="is('/upcomingReservations')" (click)="go('upcomingReservations')">{{t('upcomingReservations')}}</button>
+          <button type="button" [class.on]="is('/reservations')" (click)="go('reservations')">{{t('reservations')}}</button>
+          <button type="button" [class.on]="is('/pmsReview')" (click)="go('pmsReview')">{{t('pmsReview')}}</button>
+        </div>
+      </div>
+
+            <div class="sbGroup" [class.open]="navOpen=='guests'">
+        <button type="button" class="sbHead" (click)="toggleNav('guests')">
+          <mat-icon>groups</mat-icon><span class="sbLabel">{{t('navGuests')}}</span>
+          <mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='guests'">
+          <button type="button" [class.on]="is('/clients')" (click)="go('clients')">{{t('clients')}}</button>
+          <button type="button" [class.on]="is('/guestsRating')" (click)="go('guestsRating')">{{t('guestsRating')}}</button>
+        </div>
+      </div>
+
+      <div class="sbGroup" [class.open]="navOpen=='services'" *ngIf="permission">
+        <button type="button" class="sbHead" (click)="toggleNav('services')">
+          <mat-icon>room_service</mat-icon><span class="sbLabel">{{t('navServices')}}</span>
+          <mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='services'">
+          <button type="button" (click)="addFacility()">{{t('addFacility')}}</button>
+          <button type="button" *ngFor="let f of Facilities" (click)="goToFacility(f)">
+            {{f.Name}} <small>{{f.TypeName}}</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="sbGroup" [class.open]="navOpen=='reports'">
+        <button type="button" class="sbHead" (click)="toggleNav('reports')">
+          <mat-icon>bar_chart</mat-icon><span class="sbLabel">{{t('navReports')}}</span>
+          <mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='reports'">
+          <span class="sbSub">{{t('navOrders')}}</span>
+          <button type="button" [class.on]="is('/searchByRoom')" (click)="go('searchByRoom')">{{t('ordersByRoom')}}</button>
+          <button type="button" [class.on]="is('/searchBySuite')" (click)="go('searchBySuite')" [hidden]="hideSuites">{{t('ordersBySuite')}}</button>
+          <button type="button" [class.on]="is('/searchByReservation')" (click)="go('searchByReservation')">{{t('ordersByReservation')}}</button>
+          <button type="button" [class.on]="is('/searchByClient')" (click)="go('searchByClient')">{{t('ordersByClient')}}</button>
+          <button type="button" [class.on]="is('/searchByType')" (click)="go('searchByType')">{{t('ordersByType')}}</button>
+          <span class="sbSub">{{t('navDoors')}}</span>
+          <button type="button" [class.on]="is('/DoorOpensByRoom')" (click)="go('DoorOpensByRoom')">{{t('doorOpensByRoom')}}</button>
+          <button type="button" [class.on]="is('/DoorOpensByUser')" (click)="go('DoorOpensByUser')">{{t('doorOpensByUser')}}</button>
+        </div>
+      </div>
+
+      <div class="sbGroup" [class.open]="navOpen=='roomsSetup'" *ngIf="permission">
+        <button type="button" class="sbHead" (click)="toggleNav('roomsSetup')">
+          <mat-icon>apartment</mat-icon><span class="sbLabel">{{t('navRoomsSetup')}}</span>
+          <mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='roomsSetup'">
+          <button type="button" [class.on]="is('/buildings')" (click)="go('buildings')">{{t('buildings')}}</button>
+          <button type="button" [class.on]="is('/floors')" (click)="go('floors')">{{t('floors')}}</button>
+          <button type="button" [class.on]="is('/roomTypes')" (click)="go('roomTypes')">{{t('roomTypes')}}</button>
+          <button type="button" [class.on]="is('/rooms')" (click)="go('rooms')">{{t('rooms')}}</button>
+          <button type="button" [class.on]="is('/suites')" (click)="go('suites')">{{t('suites')}}</button>
+        </div>
+      </div>
+
+      <div class="sbGroup" [class.open]="navOpen=='users'">
+        <button type="button" class="sbHead" (click)="toggleNav('users')">
+          <mat-icon>manage_accounts</mat-icon><span class="sbLabel">{{t('navUsers')}}</span>
+          <mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='users'">
+          <button type="button" [class.on]="is('/allUsers')" (click)="go('allUsers')">{{t('showAllUsers')}}</button>
+          <button type="button" (click)="changePassword()">{{t('changePassword')}}</button>
+          <div class="sbQr">
+            <span>{{t('serviceApplication')}}</span>
+            <img [src]="QRCodeUrl" alt="QR">
+          </div>
+        </div>
+      </div>
+
+      <div class="sbGroup" [class.open]="navOpen=='settings'" *ngIf="permission">
+        <button type="button" class="sbHead" (click)="toggleNav('settings')">
+          <mat-icon>settings</mat-icon><span class="sbLabel">{{t('navSettings')}}</span>
+          <mat-icon class="sbArrow">expand_more</mat-icon>
+        </button>
+        <div class="sbItems" *ngIf="navOpen=='settings'">
+          <button type="button" [class.on]="is('/setProjectSettings')" (click)="go('setProjectSettings')">{{t('modifySystemConfigurations')}}</button>
+          <button type="button" (click)="openWelcomeMessage()">{{t('setWelcomeMessage')}}</button>
+          <button type="button" (click)="updateLogo()">{{t('changeLogo')}}</button>
+          <button type="button" [class.on]="is('/guestAssistant')" (click)="go('guestAssistant')">{{t('guestAssistant')}}</button>
+          <button type="button" [class.on]="is('/controlDevices')" (click)="go('controlDevices')">{{t('controlDevices')}}</button>
+          <button type="button" [class.on]="is('/deviceMonitor')" (click)="go('deviceMonitor')">{{t('deviceMonitoring')}}</button>
+        </div>
+      </div>
+
+    </nav>
+
+    <div class="sbFoot">
+      <button type="button" (click)="signOut()"><mat-icon>logout</mat-icon>{{t('signOut')}}</button>
+    </div>
+  </aside>
+
+  <!-- the page -->
+  <main class="content" dir="ltr">
+    <router-outlet></router-outlet>
+  </main>
+  </div>
+</div>

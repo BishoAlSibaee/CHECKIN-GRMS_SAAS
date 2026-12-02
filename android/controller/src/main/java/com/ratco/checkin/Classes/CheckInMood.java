@@ -121,28 +121,6 @@ public class CheckInMood {
     }
 
     public void startCheckInMood(Room room, IResultCallback result) {
-        if (MyApp.My_PROJECT.projectName.equals("P0007")) {
-            if (isActive()) {
-                if (isPower()) {
-                    room.powerOnRoom(new IResultCallback() {
-                        @Override
-                        public void onError(String code, String error) {
-                            Log.e("checkinMood","code: "+code+" , error: "+error);
-                            result.onError(code,error);
-                        }
-
-                        @Override
-                        public void onSuccess() {
-                            result.onSuccess();
-                            Log.d("checkinMood","checkin mood success on "+room.RoomNumber+" room");
-                        }
-                    });
-                }
-                else {
-                }
-            }
-        }
-        else {
             room.getRoomReservationType(new GetReservationType() {
                 @Override
                 public void onSuccess(int type) {
@@ -170,7 +148,6 @@ public class CheckInMood {
 
                 }
             });
-        }
 //        if (isActive()) {
 //            if (isPower()) {
 //                room.powerOnRoom(new IResultCallback() {

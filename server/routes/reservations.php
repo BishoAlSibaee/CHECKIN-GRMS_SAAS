@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Cards;
 use App\Http\Controllers\GuestAuth;
+use App\Http\Controllers\GuestAssistantController;
 use App\Http\Controllers\HotelSettings;
 use App\Http\Controllers\Reports;
 use App\Http\Controllers\Activations;
@@ -25,6 +26,10 @@ Route::post('login',[GuestAuth::class,'login'])->middleware('throttle:20,1');
 Route::post('resendGuestCode',[GuestAuth::class,'resendGuestCode'])->middleware('throttle:10,1');
 Route::post('guestFirebaseToken',[GuestAuth::class,'firebaseToken'])->middleware(['token:guest','throttle:30,1']);
 Route::post('rateStay',[GuestAuth::class,'rateStay'])->middleware('token:guest');
+Route::post('guestAssistant',[GuestAssistantController::class,'chat'])->middleware(['token:guest','throttle:20,1']);
+Route::get('getAssistantSettings',[GuestAssistantController::class,'getSettings'])->middleware('token:staff');
+Route::post('setAssistantSettings',[GuestAssistantController::class,'setSettings'])->middleware('token:staff,Admin');
+Route::get('getAssistantUsage',[GuestAssistantController::class,'usage'])->middleware('token:staff,Admin');
 Route::get('getAverageRating',[GuestAuth::class,'getAverageRating'])->middleware('token:staff');
 Route::post('checkReservationValidity',[Reservations::class,'checkReservationValidity'])->middleware('token:guest,upcoming');
 

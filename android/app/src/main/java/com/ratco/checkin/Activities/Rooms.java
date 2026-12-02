@@ -242,6 +242,8 @@ public class Rooms extends Activity {
             int id = item.getItemId();
             if (id == R.id.menu_controllers) {
                 openControllers(anchor);
+            } else if (id == R.id.menu_maintenance) {
+                startActivity(new Intent(act, MaintenanceRequestsActivity.class));
             } else if (id == R.id.menu_events) {
                 startActivity(new Intent(act, EventsLogActivity.class));
             } else if (id == R.id.menu_switch_hotel) {

@@ -1,5 +1,13 @@
-<div class="containerr"  [ngStyle]="{'border-color': setRoomColor(Rooms.roomStatus) , 'background-color' : setRoomColor(Rooms.roomStatus), 'display' : setroomDisplay(Rooms.Laundry)}">
-    <img src="./assets/image/soswarning.gif" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; margin-left: 0px;" [ngStyle]="{'display':setSosWarning(Rooms.SOS)}">
-    <div class="number" [ngStyle]="{'background-color': setRoomColor(Rooms.roomStatus)}"> {{Rooms.RoomNumber}} </div> 
-    <img src={{setRoomIcon(Rooms.dep)}} [ngStyle]="{'display': setIconNoActionRoom(Rooms.dep)}" class="icon">
+<div class="containerr" [class.sos]="Rooms.SOS > 0 || false" [style.display]="setroomDisplay(Rooms.Laundry)">
+    <div class="top">
+        <div class="left">
+            <span class="number">{{Rooms.RoomNumber}}</span>
+            <span class="pill">{{serviceLabel()}}</span>
+        </div>
+        <div class="right">
+            <mat-icon class="pIcon">{{serviceIcon()}}</mat-icon>
+            <span class="guest" *ngIf="Rooms.roomStatus == 2" [class.in]="Rooms.ClientIn == 1">{{guestText(Rooms.ClientIn)}}</span>
+        </div>
+    </div>
+    <span class="online" [class.on]="Rooms.online == 1">{{Rooms.online == 1 ? 'online' : 'offline'}}</span>
 </div>

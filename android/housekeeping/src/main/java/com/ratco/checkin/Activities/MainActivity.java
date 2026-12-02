@@ -550,12 +550,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onSuccess(List<HomeBean> homeBeans) {
                 for (HomeBean h : homeBeans) {
-                    if (MyApp.MyProject.projectName.equals("apiTest")) {
-                        if (h.getName().equals("Test") || h.getName().contains("apiTest")) {
-                            MyApp.ProjectHomes.add(h);
-                        }
-                    }
-                    else if (h.getName().contains(MyApp.MyProject.projectName)) {
+                    if (h.getName().contains(MyApp.MyProject.projectName)) {
                         MyApp.ProjectHomes.add(h);
                     }
                 }

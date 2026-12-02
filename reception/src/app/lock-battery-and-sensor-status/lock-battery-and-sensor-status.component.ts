@@ -34,6 +34,25 @@ export class LockBatteryAndSensorStatusComponent implements OnInit {
     return res
   }
 
+  private ar() { return localStorage.getItem("Language") == "2" }
+
+  // the card is red when a battery (lock or door sensor) is at 30% or less
+  private low() {
+    return (this.hiddenDivLock && this.Rooms.lockBattery <= 30) || (this.hiddenDivDoorSensor && this.Rooms.doorSensorBattery <= 30)
+  }
+  pct(v: any) { const n = Number(v); return isNaN(n) ? 0 : Math.max(0, Math.min(100, n)) }
+
+  batteryClass() { return this.low() ? "open" : "closed" }
+  batteryIcon() { return this.low() ? "battery_alert" : "battery_full" }
+  batteryLabel() {
+    if (this.low()) { return this.ar() ? "بطارية منخفضة" : "Low battery" }
+    if (!this.hiddenDivLock && !this.hiddenDivDoorSensor) { return "" }
+    return this.ar() ? "البطارية جيدة" : "Battery ok"
+  }
+  noDataText() { return this.ar() ? "لا توجد بيانات" : "No data" }
+  lockText() { return this.ar() ? "القفل" : "Lock" }
+  sensorText() { return this.ar() ? "حساس الباب" : "Door sensor" }
+
   changeColor(status: any) {
     let color;
     if (status <= 30) {

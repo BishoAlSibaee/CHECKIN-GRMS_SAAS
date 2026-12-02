@@ -191,4 +191,71 @@ class PmsReconcileTest extends TestCase
         $this->call('GET', '/api/pms/v1/reconcile', [], [], [], $server)->assertStatus(422);
         $this->call('GET', $path)->assertStatus(401);
     }
+
+    // the rooms of GRMS get these states: 101 clean, 102 occupied, 103 dirty
+    private function setRoomStates(): void
+    {
+        Tenant::runAs($this->hotel, function () {
+          foreach ([101 => 1, 102 => 2, 103 => 3] as $number => $status) {
+            $room = \App\Models\Room::where('RoomNumber', $number)->first();
+            $room->roomStatus = $status;
+            $room->save();
+          }
+        });
+    }
+
+    private function roomDifferences(): array
+    {
+        return $this->differences()->filter(function ($d) { return strpos($d->kind, 'room_') === 0; })->map(function ($d) { return $d->kind.':'.$d->reference.':'.$d->detail; })->sort()->values()->all();
+    }
+
+    public function test_the_state_of_the_rooms_is_compared_for_today_and_inspected_counts_as_clean()
+    {
+        $this->setRoomStates();
+        $this->pms->roomStates = ['0101' => 'inspected', '0102' => 'occupied', '0103' => 'dirty'];
+
+        $this->assertSame(0, $this->reconcile());
+        $this->assertSame([], $this->roomDifferences());
+    }
+
+    public function test_a_room_with_another_state_or_missing_on_one_side_is_written()
+    {
+        $this->setRoomStates();
+        $this->pms->roomStates = ['0101' => 'dirty', '0102' => 'occupied', '0199' => 'clean'];   // 101 differs, 103 is missing at the PMS, 0199 is not linked in GRMS
+
+        $this->reconcile();
+
+        $this->assertSame([
+          'room_missing_in_grms:0199:The PMS lists the room, GRMS has no room linked to this code.',
+          'room_missing_in_pms:0103:GRMS lists the room, the PMS does not.',
+          'room_status_differs:0101:PMS dirty, GRMS clean',
+        ], $this->roomDifferences());
+
+        // after the catch-up (the PMS takes the state of GRMS) the differences are marked solved
+        $this->pms->roomStates = ['0101' => 'clean', '0102' => 'occupied', '0103' => 'dirty'];
+        $this->reconcile();
+        $this->assertCount(3, $this->differences());
+        $this->assertCount(0, $this->differences()->where('resolved', false));
+    }
+
+    public function test_a_pms_that_sends_no_rooms_and_another_day_are_not_compared_for_rooms()
+    {
+        $this->setRoomStates();
+        $this->pms->roomStates = null;
+        $this->assertSame(0, $this->reconcile());
+        $this->assertSame([], $this->roomDifferences());
+
+        $this->pms->roomStates = ['0101' => 'dirty'];   // wrong, but yesterday has no state of rooms (and the simulator gives none for it)
+        $this->reconcile(['--date' => '2026-10-23']);
+        $this->assertSame([], $this->roomDifferences());
+    }
+
+    public function test_grms_answers_the_state_of_its_linked_rooms_only_for_today()
+    {
+        $this->setRoomStates();
+        $today = Tenant::runAs($this->hotel, function () { return app(\App\Services\Pms\PmsReconciler::class)->ours('2026-10-24'); });
+        $this->assertSame([['code' => '0101', 'status' => 'clean'], ['code' => '0102', 'status' => 'occupied'], ['code' => '0103', 'status' => 'dirty']], $today['rooms']);
+        $other = Tenant::runAs($this->hotel, function () { return app(\App\Services\Pms\PmsReconciler::class)->ours('2026-10-23'); });
+        $this->assertArrayNotHasKey('rooms', $other);
+    }
 }

@@ -273,6 +273,17 @@ public class Login extends AppCompatActivity {
         return null;
     }
 
+    private static final int REQUEST_MAINTENANCE = 4711;
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_MAINTENANCE && App.installerToken != null) {
+            busy(true);
+            chooseHotel();
+        }
+    }
+
     // 1b. the hotels this installer may enter
     private void chooseHotel() {
         CoreApp.queue().add(new InstallerRequest(Request.Method.GET, "hotels", App.installerToken, null, response -> {
@@ -294,6 +305,9 @@ public class Login extends AppCompatActivity {
                     } catch (Exception e) {
                         showError(String.valueOf(e.getMessage()));
                     }
+                }).setNeutralButton(R.string.menu_maintenance, (d, which) -> {
+                    // the requests of all his hotels, without entering one; back here, the list of the hotels is shown again
+                    startActivityForResult(new Intent(act, MaintenanceRequestsActivity.class), REQUEST_MAINTENANCE);
                 }).show();
             } catch (Exception e) {
                 showError(String.valueOf(e.getMessage()));
@@ -401,12 +415,7 @@ public class Login extends AppCompatActivity {
                         Homes = homeBeans ;
                         for(int i = 0; i< Homes.size(); i++) {
                             Log.d("tuyaHomeResp", Homes.get(i).getName());
-                            if (App.THE_PROJECT.projectName.equals("apiTest")) {
-                                if (Homes.get(i).getName().contains("Test")) {
-                                    App.ProjectHomes.add(new CheckInHome(Homes.get(i)));
-                                }
-                            }
-                            else if (Homes.get(i).getName().contains(App.THE_PROJECT.projectName)) {
+                            if (Homes.get(i).getName().contains(App.THE_PROJECT.projectName)) {
                                 App.ProjectHomes.add(new CheckInHome(Homes.get(i)));
                             }
                         }
@@ -468,12 +477,7 @@ public class Login extends AppCompatActivity {
                 Homes = homeBeans ;
                 for(int i = 0; i< Homes.size(); i++) {
                     Log.d("tuyaHomeResp", Homes.get(i).getName());
-                    if (App.THE_PROJECT.projectName.equals("apiTest")) {
-                        if (Homes.get(i).getName().contains("Test")) {
-                            App.ProjectHomes.add(new CheckInHome(Homes.get(i)));
-                        }
-                    }
-                    else if (Homes.get(i).getName().contains(App.THE_PROJECT.projectName)) {
+                    if (Homes.get(i).getName().contains(App.THE_PROJECT.projectName)) {
                         App.ProjectHomes.add(new CheckInHome(Homes.get(i)));
                     }
                 }

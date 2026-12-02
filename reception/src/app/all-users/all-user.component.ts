@@ -12,6 +12,7 @@ import { ConfermationDialogComponent } from '../Dialogs/confermation-dialog/conf
 import { LoadingDialogComponent } from '../Dialogs/loading-dialog/loading-dialog.component';
 import { ModifyUserComponent } from '../modify-user/modify-user.component';
 import { ModifyControlComponent } from '../modify-control/modify-control.component';
+import { PageDialogService } from '../form-page/page-dialog.service';
 
 export interface DialogData {
   animal: string;
@@ -31,7 +32,7 @@ export class AllUserComponent implements OnInit {
   DarkColor
 
   constructor(private client: HttpClient, public dialog: MatDialog, public dd: UserDialogComponent,
-    public router: Router) {
+    public router: Router, private pages: PageDialogService) {
     this.DarkColor = AppComponent.DarkColor
     this.MyTexts = new Texts()
   }
@@ -57,9 +58,7 @@ export class AllUserComponent implements OnInit {
   }
 
   addUser() {
-    let d = this.dialog.open(AddUserComponent,{
-      width:'40%'
-    })
+    let d = this.pages.open(AddUserComponent,{ title: 'Add User' })
     d.afterClosed().subscribe((data)=>{
       if (data == "1") {
         this.getUsers()
@@ -68,7 +67,7 @@ export class AllUserComponent implements OnInit {
   }
 
   modifyControl(user:USER){
-    let d = this.dialog.open(ModifyControlComponent,{data:user,width:'60%'})
+    let d = this.pages.open(ModifyControlComponent,{data:user,title:'Modify Control'})
     d.afterClosed().subscribe((data)=>{
       if (data == "1") {
         this.getUsers()
@@ -77,7 +76,7 @@ export class AllUserComponent implements OnInit {
   }
 
   modifyUser(user:any) {
-    let d = this.dialog.open(ModifyUserComponent,{data:user,width:'40%'})
+    let d = this.pages.open(ModifyUserComponent,{data:user,title:'Modify User'})
     d.afterClosed().subscribe((data)=>{
       if (data == "1") {
         this.getUsers()

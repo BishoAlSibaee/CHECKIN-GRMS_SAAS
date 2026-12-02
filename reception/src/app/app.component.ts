@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { Component , Inject } from '@angular/core';
+import { Component , Inject, NgZone } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { MessagingService } from './service/messaging.service';
 import * as firebase from 'firebase/compat';
 import { installCommandSource } from './command-source';
+import { UiTranslate } from './ui-translate';
 import { BUILDING } from './BUILDING';
 import { PROJECTVARIABLES } from './PROJECTVARIABLES';
 import { SUITECLASS } from './SUITECLASS';
@@ -94,7 +95,8 @@ export class AppComponent {
      constructor(
      private messagingService:MessagingService ,
      public client: HttpClient,
-     @Inject(DOCUMENT) private document : any)
+     @Inject(DOCUMENT) private document : any,
+     private ngZone: NgZone)
     {
       AppComponent.theUser = {department:'Admin'}
       AppComponent.httpCaler = client
@@ -106,6 +108,8 @@ export class AppComponent {
     }
 
       async ngOnInit() {
+        // outside Angular: the observer must not trigger a change detection at each change it sees (the pages that write text in their own cycle would loop)
+        this.ngZone.runOutsideAngular(() => UiTranslate.start())
         if (this.message == null) {
           this.message = " ";
         }

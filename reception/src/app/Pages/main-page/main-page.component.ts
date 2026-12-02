@@ -1,5 +1,7 @@
 import { SessionService } from '../../session.service';
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, DoCheck, Inject, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { ShellComponent } from '../../shell/shell.component';
 import { GetOrdersService } from '../../get-orders.service';
 import { MatDialog, MatDialogConfig, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { LoginPageComponent } from '../login-page/login-page.component';
@@ -32,9 +34,6 @@ import { RemoveUserComponent } from '../../remove-user/remove-user.component';
 import { ChangePasswordComponent } from '../../change-password/change-password.component';
 import { Texts } from '../../texts'
 import { IntroComponent } from '../../Components/intro/intro.component';
-import { RatingDialogComponent } from '../../rating-dialog/rating-dialog.component';
-import { UpcomingReservationsComponent } from '../../upcoming-reservations/upcoming-reservations.component';
-import { PmsReviewComponent } from '../../pms-review/pms-review.component';
 import { Observable, of } from 'rxjs';
 import { BUILDING } from '../../BUILDING';
 import { FLOOR } from '../../FLOOR';
@@ -71,7 +70,8 @@ import { FirebaseDB } from 'src/app/Classes/FirebaseDB';
 })
 
 
-export class MainPageComponent implements OnInit {
+export class MainPageComponent implements OnInit, DoCheck {
+  private roomMapSub: Subscription | null = null
   user:any;
   pass:any;
   theUser: any;
@@ -180,8 +180,8 @@ export class MainPageComponent implements OnInit {
   ServiceEmps :any = []
   AllBuildings = ['all']
   AllFloors = ['all']
-  selectedBuilding:any
-  selectedFloor0:any
+  selectedBuilding:any = 0
+  selectedFloor0:any = "all"
   r211:any
   r212:any
   hideSuites = true;
@@ -203,6 +203,120 @@ export class MainPageComponent implements OnInit {
   SelectedRoomDevices:ROOM_Devices = new ROOM_Devices(101)
   LANGUAGE:Languages = Languages.en
   QRCodeUrl:any
+
+  // ---- the dashboard shell (side menu, cards) ----
+  navOpen = 'rooms'
+  upcomingList: any[] = []
+  upcomingTimer: any = null
+
+  toggleNav(group: string) {
+    this.navOpen = this.navOpen == group ? '' : group
+  }
+
+  // the state of the selected room in the details panel
+  roomStateClass(status: number): string {
+    return status == 2 ? 'occupied' : status == 3 ? 'prep' : status == 4 ? 'oos' : 'vacant'
+  }
+
+  roomStateLabel(status: number): string {
+    const key = status == 2 ? 'occupiedRooms' : status == 3 ? 'needsPrep' : status == 4 ? 'outOfService' : 'vacantRooms'
+    return this.getTranslation(key)
+  }
+
+  // English words that come from the old page logic, shown in Arabic when the page is Arabic
+  tr(en: string): string {
+    if (!this.isRtl()) { return en }
+    const m: any = {
+      "Rooms": "الغرف", "ROOMS": "الغرف", "Room Service Orders": "طلبات خدمة الغرف", "Cleanup Orders": "طلبات التنظيف",
+      "Laundry Orders": "طلبات المغسلة", "CheckOut Orders": "طلبات المغادرة", "Restaurant Orders": "طلبات المطعم",
+      "SOS Orders": "نداءات الاستغاثة", "Vacant Rooms": "الغرف الشاغرة", "Occupied Rooms": "الغرف المشغولة",
+      "Out Of Service Rooms": "غرف خارج الخدمة", "Vacant Not Ready Rooms": "غرف شاغرة تحتاج تحضير",
+      "Rooms Power Status": "حالة طاقة الغرف", "Rooms Curtain Status": "حالة الستائر", "Rooms Door Status": "حالة الأبواب",
+      "Gateway Status": "حالة البوابات", "Lock Battery And Sensor Status": "بطارية القفل والحساس",
+      "Door": "الباب", "Power": "الطاقة", "Shutter": "الستارة", "Curtain": "الستارة", "AC": "المكيف",
+      "Open": "مفتوح", "Closed": "مغلق", "Close": "إغلاق", "Off": "مطفأ", "On": "يعمل", "By Card": "بالبطاقة",
+      "Cancel restaurant order": "إلغاء طلب المطعم"
+    }
+    return m[en] || en
+  }
+
+  guestInitials(): string {
+    const r: any = this.SelectedRoomReservation
+    if (r == null) {
+      return ''
+    }
+    return ((r.ClientFirstName || '').charAt(0) + (r.ClientLastName || '').charAt(0)).toUpperCase()
+  }
+
+  isRtl(): boolean {
+    return this.LANGUAGE == Languages.ar
+  }
+
+  get totalRooms(): number {
+    return this.vacant + this.occupied + this.vacantx + this.oos
+  }
+
+  pct(n: number): number {
+    const t = this.totalRooms
+    return t > 0 ? Math.round(n * 1000 / t) / 10 : 0
+  }
+
+  get openOrdersCount(): number {
+    const m: any = this.messaging
+    return (m.checkoutcounts || 0) + (m.roomservicecount || 0) + (m.cleanupcount || 0) + (m.laundrycount || 0) + (m.restaurantcount || 0)
+  }
+
+  private todayKey(): string {
+    const d = new Date()
+    const two = (n: number) => (n < 10 ? '0' : '') + n
+    return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate())
+  }
+
+  private dayOf(value: any): string {
+    return value == null ? '' : String(value).replace('T', ' ').substring(0, 10)
+  }
+
+  // the reservations that are in the rooms now, as a flat list
+  private inHouse(): Reservation[] {
+    const list: Reservation[] = []
+    for (const floor of this.RESERVATIONS || []) {
+      for (const r of floor || []) {
+        if (r != null && r.id != 0) {
+          list.push(r)
+        }
+      }
+    }
+    return list
+  }
+
+  // guests who arrived today
+  get arrivedToday(): number {
+    const today = this.todayKey()
+    return this.inHouse().filter(r => this.dayOf(r.StartDate) == today).length
+  }
+
+  // everyone expected today: the ones who arrived and the upcoming reservations of today
+  get expectedToday(): number {
+    const today = this.todayKey()
+    return this.arrivedToday + this.upcomingList.filter(r => this.dayOf(r.StartDate) == today).length
+  }
+
+  // guests who leave today (still in the rooms)
+  get dueOutToday(): number {
+    const today = this.todayKey()
+    return this.inHouse().filter(r => this.dayOf(r.EndDate) == today).length
+  }
+
+  loadUpcoming() {
+    this.client.get<any>(AppComponent.apiUrlReservation + "getUpcomingReservations").subscribe({
+      next: (result) => { this.upcomingList = result.reservations || [] },
+      error: () => { }
+    })
+  }
+
+  signOut() {
+    this.x()
+  }
   issuersRef
   cardIssuers: CardIssuer[] = []
   cardIssuer: CardIssuer
@@ -274,6 +388,9 @@ export class MainPageComponent implements OnInit {
         }
       }
     }
+    this.roomMapSub = ShellComponent.roomMapClicked.subscribe(() => this.setMainPageAfterBack())
+    this.loadUpcoming()
+    this.upcomingTimer = setInterval(() => this.loadUpcoming(), 60000)
     this.setDefaultLanguage()
     let vvv = encodeURIComponent("https://checkin-grms.com/apps/HouseKeeping.apk")
     this.QRCodeUrl = AppComponent.qrCodeUrl+vvv+"&size=120x120"
@@ -290,7 +407,18 @@ export class MainPageComponent implements OnInit {
     }
   }
 
+  // the numbers on the side menu (it lives in the frame of the pages)
+  ngDoCheck() {
+    ShellComponent.badgeRooms = this.totalRooms
+    ShellComponent.badgeOrders = this.openOrdersCount
+  }
+
   ngOnDestroy() {
+    this.roomMapSub?.unsubscribe()
+    if (this.upcomingTimer != null) {
+      clearInterval(this.upcomingTimer)
+      this.upcomingTimer = null
+    }
     if (this.controllerTimer != null) {
       clearInterval(this.controllerTimer)
       this.controllerTimer = null
@@ -776,7 +904,7 @@ export class MainPageComponent implements OnInit {
       AppComponent.Floors = this.Floors
       for (let i=0;i<this.Floors.length;i++) {
         this.AllFloors.push(this.Floors[i].floorNumber.toString())
-        this.Floors[i].isCollapse = false
+        this.Floors[i].isCollapse = true    // the floors start open: the rooms are seen at once
         this.FloorsVisible[i] = true
       }
       AppComponent.AllFloors = this.AllFloors
@@ -2744,6 +2872,10 @@ export class MainPageComponent implements OnInit {
     this.router.navigate(['deviceMonitor'])
   }
 
+  goToMaintenanceRequests(){
+    this.router.navigate(['maintenanceRequests'])
+  }
+
   searchByRoom() {
     this.router.navigate(['searchByRoom']);
   }
@@ -3725,18 +3857,6 @@ export class MainPageComponent implements OnInit {
 
   reservations() {
     this.router.navigate(['reservations'])
-  }
-
-  pmsReview() {
-    this.dialog.open(PmsReviewComponent, { width: '85vw', maxWidth: '1200px' })
-  }
-
-  upcomingReservations() {
-    this.dialog.open(UpcomingReservationsComponent, { width: '80vw', maxWidth: '1100px' })
-  }
-
-  rating() {
-    this.dialog.open(RatingDialogComponent)
   }
 
   floorClicked(i:number) {

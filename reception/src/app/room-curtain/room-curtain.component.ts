@@ -18,6 +18,21 @@ export class RoomCurtainComponent implements OnInit {
     this.Rooms = this.data;
   }
 
+  private ar() { return localStorage.getItem("Language") == "2" }
+
+  // curtain: 1 open, 0 closed
+  curtainClass(status: number) { return status == 1 ? "open" : "closed" }
+  curtainIcon(status: number) { return status == 1 ? "curtains" : "curtains_closed" }
+  curtainLabel(status: number) {
+    if (status == 1) { return this.ar() ? "مفتوحة" : "Open" }
+    return this.ar() ? "مغلقة" : "Closed"
+  }
+
+  guestText(clientIn: number) {
+    if (clientIn == 1) { return this.ar() ? "النزيل بالداخل" : "Guest in" }
+    return this.ar() ? "النزيل بالخارج" : "Guest out"
+  }
+
   setRoomIcon(status: number) {
     let icon: string = "";
 

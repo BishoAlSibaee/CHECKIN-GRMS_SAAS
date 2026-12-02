@@ -9,6 +9,7 @@ import { isEmpty } from 'rxjs';
 import { ModifyClientComponent } from '../modify-client/modify-client.component';
 import { AddNewClientComponent } from '../add-new-client/add-new-client.component';
 import { Texts } from '../texts';
+import { PageDialogService } from '../form-page/page-dialog.service';
 
 @Component({
   selector: 'app-clients',
@@ -32,14 +33,23 @@ export class ClientsComponent {
     private client: HttpClient, 
     public dialog: MatDialog, 
     public dd: UserDialogComponent,
-    public router: Router
+    public router: Router,
+    private pages: PageDialogService
   ) {
     this.DarkColor = AppComponent.DarkColor
     this.MyTexts = new Texts()
   }
 
+  // the last search stays when the page comes back from the add / modify form
+  private static lastSearch: { mode: number, word: any } | null = null
+
   ngOnInit() {
     this.setLanguage()
+    if (ClientsComponent.lastSearch) {
+      this.searchMode = ClientsComponent.lastSearch.mode
+      this.Search = ClientsComponent.lastSearch.word
+      this.search(null)
+    }
   }
 
   async search(event:any) {
@@ -47,6 +57,7 @@ export class ClientsComponent {
       this.error = "please enter search"
       return
     }
+    ClientsComponent.lastSearch = { mode: this.searchMode, word: this.Search }
     setTimeout(async ()=>{
       this.Clients = []
       let params = new FormData()
@@ -79,10 +90,7 @@ export class ClientsComponent {
 
 
   modifyUser(client:CLIENT) {
-    let conf = new MatDialogConfig()
-    conf.width = "60%"
-    conf.data = client
-    let d = this.dialog.open(ModifyClientComponent,conf)
+    let d = this.pages.open(ModifyClientComponent,{ data: client, title: 'Modify Client' })
     d.afterClosed().subscribe((result)=>{
       if (result != null) {
         client = result
@@ -91,9 +99,7 @@ export class ClientsComponent {
   }
 
   addUser() {
-    this.dialog.open(AddNewClientComponent,{
-      width:'60%'
-    })
+    this.pages.open(AddNewClientComponent,{ title: 'Add Client' })
   }
 
   goback() {

@@ -30,8 +30,41 @@ class PmsOutboxService
         if ($code === null) {
           return;
         }
-        $this->event('room.housekeeping_status_changed', 'housekeeping', 'room', (string) $code, [
-          'room' => ['code' => (string) $code],
+        $this->housekeepingEvent($room, (string) $code);
+    }
+
+    /**
+     * After a link starts or comes back (a first synchronisation, a protocol that returns to v1 after an outage): tells the PMS how every linked room is now,
+     * one event each (docs/pms-contract.md, section 8b). An occupied room is not a state of housekeeping and is not sent (the stays tell the PMS about it).
+     * With $dry nothing is sent. @return array ['flow' => the mode of the housekeeping flow, 'sent' => n, 'occupied_skipped' => n, 'unlinked' => n]
+     */
+    public function replayRoomStates(bool $dry): array
+    {
+        $report = ['flow' => PmsSetting::current()->mode('housekeeping'), 'sent' => 0, 'occupied_skipped' => 0, 'unlinked' => Room::count() - PmsRoomMap::count()];
+        foreach (PmsRoomMap::get(['code', 'room_id']) as $row) {
+          $room = Room::find($row->room_id);
+          if ($room === null) {
+            continue;
+          }
+          if (!isset(self::HOUSEKEEPING[(int) $room->roomStatus])) {
+            $report['occupied_skipped']++;
+            continue;
+          }
+          // a room counts as sent when the flow is on; in a dry run when it would be
+          if ($report['flow'] === 'off') {
+            continue;
+          }
+          if ($dry || $this->housekeepingEvent($room, (string) $row->code) !== null) {
+            $report['sent']++;
+          }
+        }
+        return $report;
+    }
+
+    private function housekeepingEvent(Room $room, string $code): ?PmsOutbox
+    {
+        return $this->event('room.housekeeping_status_changed', 'housekeeping', 'room', $code, [
+          'room' => ['code' => $code],
           'status' => self::HOUSEKEEPING[(int) $room->roomStatus],
           'changed_at' => $this->iso(now()),
         ]);

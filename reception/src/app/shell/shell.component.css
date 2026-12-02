@@ -1,0 +1,201 @@
+:host {
+  --navy: #0b2a4a;
+  --navy-deep: #00152d;
+  --accent: #2f6fe4;
+  --teal: #006972;
+  --bg: #f8f9ff;
+  --card: #ffffff;
+  --line: #c4c6cf;
+  --ink: #0b1c30;
+  --muted: #43474e;
+  --green: #0f9d6a;
+  --blue: #1d4ed8;
+  --amber: #b45309;
+  --gray: #64748b;
+  --red: #ba1a1a;
+  display: block;
+  font-family: 'Inter', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  color: var(--ink);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  --banner: 0px;
+}
+.frame {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+}
+.frame > .sb { grid-column: 1; grid-row: 1; }
+.frame > .content { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; overflow-y: auto; }
+
+.pmsBanner {
+  flex: none; width: 100%; box-sizing: border-box;
+  background-color: #0d47a1; color: #fff; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: bold;
+}
+
+/* ---- side menu ---- */
+.sb {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy);
+  color: #dbe6f5;
+  box-sizing: border-box;
+}
+
+.sbBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sbBrand img { width: 130px; height: 45px; object-fit: contain; }
+.sbBrand span { font-size: 10px; letter-spacing: 0.08em; color: #8da6c8; font-family: 'JetBrains Mono', 'Noto Sans Arabic', Consolas, monospace; }
+
+.sbNav { flex: 1; overflow-y: auto; padding: 10px 8px; }
+
+.sbGroup { margin-bottom: 4px; }
+
+.sbHead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: start;
+}
+
+.sbHead:hover { background: rgba(255, 255, 255, 0.08); }
+.sbGroup.open > .sbHead { background: var(--accent); color: #fff; }
+.sbLabel { flex: 1; }
+
+.sbBadge {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  font-family: 'JetBrains Mono', 'Noto Sans Arabic', Consolas, monospace;
+}
+
+.sbBadge.warn { background: #d97706; }
+.sbArrow { font-size: 18px; width: 18px; height: 18px; transition: transform 0.2s; }
+.sbGroup.open .sbArrow { transform: rotate(180deg); }
+
+.sbItems { padding: 4px 0 6px; }
+
+.sbItems button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  padding-inline-start: 44px;
+  border: 0;
+  background: transparent;
+  color: #c3d2e8;
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.sbItems button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.sbItems small { opacity: 0.6; font-size: 11px; }
+
+.sbSub {
+  display: block;
+  padding: 8px 14px 2px;
+  padding-inline-start: 44px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8da6c8;
+  font-family: 'JetBrains Mono', 'Noto Sans Arabic', Consolas, monospace;
+}
+
+.sbQr { padding: 8px 14px; padding-inline-start: 44px; font-size: 12px; color: #c3d2e8; }
+.sbQr img { display: block; margin-top: 6px; width: 100px; height: 100px; background: #fff; padding: 4px; border-radius: 6px; }
+
+.sbFoot { padding: 10px 8px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.sbFoot button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #dbe6f5;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sbFoot button:hover { background: rgba(255, 255, 255, 0.08); }
+
+
+.sbItems button.on { background: rgba(255, 255, 255, 0.16); color: #fff; font-weight: 600; }
+
+@media (max-width: 1500px) {
+  .frame { grid-template-columns: 220px minmax(0, 1fr); }
+}
+
+/* ---- the pages inside the frame: the old logo header and Home button are replaced by the side menu ---- */
+.content ::ng-deep app-intro { display: none; }
+.content ::ng-deep div:has(> .backButton) { display: none !important; }
+.content ::ng-deep .container { box-sizing: border-box; max-width: none; width: 100%; padding: 16px 20px; font-family: 'Inter', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif; }
+/* panels (the boxes with the navy 2px frame) */
+.content ::ng-deep .InneerContainer {
+  box-sizing: border-box; width: 100%; max-width: 1180px; margin: 0 auto 12px;
+  background: #fff; border: 1px solid var(--line) !important; border-radius: 12px !important; padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(11, 42, 74, 0.04);
+}
+/* the old inline navy frames inside a panel become soft cards */
+.content ::ng-deep div[style*="border-width: 2px"] { border: 1px solid #e3e7ee !important; border-radius: 10px !important; background: #f9fafc; }
+.content ::ng-deep mat-form-field input { border: 0 !important; border-radius: 0 !important; padding: 0 !important; background: transparent !important; }
+/* tables: navy header, white rows, soft lines */
+.content ::ng-deep table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; }
+.content ::ng-deep table th {
+  background: var(--navy); color: #fff; font-size: 12px; font-weight: 600; padding: 9px 8px;
+  text-align: center; border: 0;
+}
+.content ::ng-deep table th:first-child { border-top-left-radius: 8px; }
+.content ::ng-deep table th:last-child { border-top-right-radius: 8px; }
+.content ::ng-deep table tr { background: #fff; border: 0; }
+.content ::ng-deep table tbody tr:nth-child(even) { background: #f6f8fb; }
+.content ::ng-deep table td { font-size: 13px; padding: 8px; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+/* plain buttons and fields */
+.content ::ng-deep :where(button) { font-family: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+.content ::ng-deep button:not([class]):not([style]) { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+.content ::ng-deep button:not([class]):not([style]):hover { background: #eef2f7; }
+.content ::ng-deep input:not([type]):not(.mat-input-element), .content ::ng-deep input[type=text]:not(.mat-input-element),
+.content ::ng-deep input[type=search], .content ::ng-deep input[type=email], .content ::ng-deep input[type=password], .content ::ng-deep input[type=tel], .content ::ng-deep input[type=number]:not(.mat-input-element), .content ::ng-deep select, .content ::ng-deep textarea {
+  box-sizing: border-box; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.content ::ng-deep h5.title, .content ::ng-deep .container > h5 {
+  margin: 0 0 12px; padding: 12px 16px; text-align: center !important;
+  background: #fff !important; color: var(--navy) !important;
+  border: 1px solid var(--line); border-radius: 8px;
+  font-size: 18px; font-weight: 700;
+}

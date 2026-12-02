@@ -1,0 +1,16 @@
+<div class="box" [attr.dir]="rtl ? 'rtl' : 'ltr'">
+  <div class="head">
+    <span class="title">{{ t('title') }}</span>
+    <span class="grow"></span>
+    <button class="link" (click)="newChat()" [disabled]="busy">{{ t('fresh') }}</button>
+    <button class="link" (click)="close()">{{ t('close') }}</button>
+  </div>
+  <div class="lines" #scroller>
+    <div *ngFor="let l of lines" class="line" dir="auto" [ngClass]="l.from">{{ l.text }}</div>
+    <div *ngIf="busy" class="line assistant dots"><span></span><span></span><span></span></div>
+  </div>
+  <form class="foot" (ngSubmit)="send()">
+    <input name="m" [(ngModel)]="text" [placeholder]="t('placeholder')" maxlength="500" autocomplete="off" [disabled]="busy">
+    <button type="submit" [disabled]="busy || !text.trim()">{{ t('send') }}</button>
+  </form>
+</div>

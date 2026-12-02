@@ -426,3 +426,17 @@
   }
 
   
+.assistantFab {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: #f0c040;
+  color: #001e3d;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .4);
+  cursor: pointer;
+  z-index: 50;
+}

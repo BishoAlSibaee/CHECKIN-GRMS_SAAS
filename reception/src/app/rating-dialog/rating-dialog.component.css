@@ -1,6 +1,4 @@
-.mat-radio-button ~ .mat-radio-button {
-  margin-left: 16px;
-}
-.datePicker {
-  margin-right: 5mm;
-}
+.datePicker { margin-inline-end: 12px; }
+.actions { margin-top: 8px; }
+.result { margin-top: 16px; display: flex; align-items: baseline; gap: 12px; color: #0b2a4a; }
+.result .avg { font-size: 32px; font-weight: 700; }

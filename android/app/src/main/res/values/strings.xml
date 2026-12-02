@@ -126,6 +126,7 @@
     <string name="in_suite">Suite %1$d</string>
     <string name="room_installed_count">%1$d of %2$d installed</string>
     <string name="menu_controllers">Control devices</string>
+    <string name="menu_maintenance">Maintenance requests</string>
     <string name="menu_add_home">Add home</string>
     <string name="menu_delete_home">Delete home</string>
     <string name="menu_add_admin">Add administrator</string>

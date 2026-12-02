@@ -1,107 +1,107 @@
-.containerr {
+/* the card of a room: the state is shown by the colour of the side line and of the pill */
+:host {
   display: block;
   width: 100%;
-  height: 2.5cm;
-  border: -2px solid DarkGreen;
-  background-color: #454545;
+  height: 100%;
+  font-family: 'Inter', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
 }
 
-.number {
-  font-size: x-large;
-  color: white;
-  width: fit-content;
-  text-align: left;
-  font-weight: bold;
-  display: inline;
-  position:relative;
-  top: 7px;
-  left: 4px;
-}
-.icon {
-  width: 1cm;
-  height: 1cm;
-  margin: auto;
-  display: block;
-  padding: 2px;
-  margin-top: 7px;
-}
-.containerr:hover {
-  opacity: 0.8;
-}
-
-.doorIcon {
-  width: 24px;
-  height: 24px;
-  padding: 3px;
-  float: left;
-  margin-top: 1px;
-  margin-left: 1px;
-  margin-right: 1px;
-}
-
-.batteryIcon {
-  width: 15px; 
-  height: 20px;
-  padding: 3px;
-  float: left;
-  margin-top: 1px;
-  margin-left: 1px;
-  margin-right: 1px;
-}
-
-.powerIcon {
-  width: 24px;
-  height: 24px;
-  padding: 3px;
+.containerr {
+  --c: #0f9d6a;
+  --bg: #e6f6ef;
   position: relative;
-  float: left;
-  margin-top: 2px;
-  margin-left: 1px;
-  margin-right: 1px;
-}
-.screen {
-  width: 16px;
-  height: 16px;
-  padding: 3px;
-  float: left;
-  margin-top: 8px;
-  margin-left: 1px;
-  margin-right: 1px;
-}
-
-.online{
-  font-size: x-small;
-  float: right;
-  margin-top: 7px;
-  margin-right: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  min-height: 2.4cm;
+  padding: 6px 8px 27px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #c4c6cf;
+  border-inline-start: 4px solid var(--c);
+  border-radius: 8px;
+  direction: ltr;
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 
-.clientIn{
-  font-size: x-small;
-  color:white;
-  position: relative;
-  top:0;
-  left: 2px;
+.containerr:hover { box-shadow: 0 2px 8px rgba(11, 42, 74, 0.18); transform: translateY(-1px); }
+
+.containerr.vacant { --c: #0f9d6a; --bg: #e6f6ef; }
+.containerr.occupied { --c: #1d4ed8; --bg: #e4ecff; }
+.containerr.prep { --c: #b45309; --bg: #fdf0dc; }
+.containerr.oos { --c: #64748b; --bg: #e8ecf1; background: #f1f4f8; }
+
+.containerr.selected {
+  outline: 2px solid #0b1c30;
+  outline-offset: 2px;
+  box-shadow: 0 6px 14px rgba(11, 28, 48, 0.3);
+  transform: translateY(-2px);
 }
 
-.iconsDiv{
-  width: 100%; 
-  height: 0.9cm; 
+.containerr.sos {
+  --c: #ba1a1a;
+  --bg: #fde4e2;
+  background: #fff5f4;
+  animation: sosPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes sosPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(186, 26, 26, 0); }
+}
+
+.top { display: flex; align-items: center; gap: 6px; }
+.top .topIcons { margin-inline-start: auto; margin-left: auto; }
+.st { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); color: var(--c); }
+.st mat-icon { font-size: 16px; width: 16px; height: 16px; line-height: 16px; }
+
+.number { font-size: 19px; line-height: 22px; font-weight: 700; color: #0b1c30; }
+
+.topIcons { display: flex; align-items: center; gap: 4px; }
+
+.icon { width: 20px; height: 20px; object-fit: contain; }
+
+.mid { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.pill {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--c);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.guest { font-size: 11px; color: #64748b; }
+.guest.in { color: #1d4ed8; font-weight: 600; }
+
+.iconsDiv { position: absolute; left: 8px; bottom: 5px; display: flex; align-items: center; gap: 3px; height: 18px; }
+
+.doorIcon, .powerIcon, .screen, .batteryIcon { width: 16px; height: 16px; object-fit: contain; }
+
+.online {
   position: absolute;
-  top: 27px;
-  left: 0;
+  right: 8px;
+  bottom: 5px;
+  margin: 0;
+  font-size: 10px;
+  color: #94a3b8;
 }
+
+.online.on { color: #0f9d6a; font-weight: 600; }
 
 .loader {
-  border: 2px solid #c2c1c1dc; /* Light grey */
-  border-top: 2px solid #00a2ec; /* Blue */
-  border-radius: 50%;
   width: 12px;
   height: 12px;
+  border: 2px solid #c2c1c1dc;
+  border-top: 2px solid #00a2ec;
+  border-radius: 50%;
   animation: spin 2s linear infinite;
-  float: left;
-  margin-left: 5px;
-  margin-top: 5px;
 }
 
 @keyframes spin {
@@ -109,22 +109,23 @@
   100% { transform: rotate(360deg); }
 }
 
-.popuptext{
-  height:fit-content;
-  width:fit-content;
+.popuptext {
+  position: absolute;
+  top: 30px;
+  inset-inline-start: 4px;
   z-index: 999;
-  color:rgb(68, 68, 68);
-  background-color: #dadadaf1;
-  font-size: x-small;
+  max-width: 190px;
+  height: fit-content;
+  padding: 5px 8px;
+  background: #fffffff2;
+  border: 1px solid #c4c6cf;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(14, 34, 59, 0.3);
+  font-size: 11px;
   text-align: center;
-  border-radius: 5px;
-  padding: 5px;
-  border-width: 3px;
-  border-color: #000000;
-  justify-content: center;
-  margin-left: 5px;
-  position:absolute;
-  top: 25px;
-  left: 0;
-  box-shadow: 5px 5px 5px rgba(14, 34, 59, 0.8);
 }
+
+.msgIcon { width: 10px; height: 10px; display: inline; margin-inline-start: 5px; }
+
+/* state icons of the devices of the room: in the colour of the state of the room */
+.di { font-size: 16px; width: 16px; height: 16px; line-height: 16px; color: var(--c); }

@@ -51,87 +51,12 @@ public class CheckinServiceSwitch extends CheckinDevice implements SetInitialVal
     public CheckinServiceSwitch(DeviceBean device, Room room) {
         super(device,room);
         Log.d("serviceButtons"+my_room.RoomNumber,"construct service switch");
-        if (MyApp.My_PROJECT.projectName.equals("apiTest")) {
-            my_room.fireRoom.child("ServiceButtons").addListenerForSingleValueEvent(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    Log.d("serviceButtons"+my_room.RoomNumber,"reading values done");
-                    if (snapshot.getValue() != null) {
-                        Log.d("serviceButtons"+my_room.RoomNumber,"not null");
-                        serviceRoom = true;
-                        for (DataSnapshot ss : snapshot.getChildren()) {
-                            if (Objects.requireNonNull(ss.getValue()).toString().equals("cleanup")) {
-                                cleanupRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                            else if (Objects.requireNonNull(ss.getValue()).toString().equals("laundry")) {
-                                laundryRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                            else if (Objects.requireNonNull(ss.getValue()).toString().equals("dnd")) {
-                                dndRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                            else if (Objects.requireNonNull(ss.getValue()).toString().equals("checkout")) {
-                                checkoutRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                        }
-                        Log.d("serviceButtons"+my_room.RoomNumber,"cleanup "+cleanupRoom+" laundry "+laundryRoom+" dnd "+dndRoom+" checkout "+checkoutRoom);
-                    }
-                    else {
-                        Log.d("serviceButtons"+my_room.RoomNumber,"null");
-                        serviceRoom = false;
-                    }
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-
-                }
-            });
-        }
     }
 
     public CheckinServiceSwitch(DeviceBean device, Room room, RequestCallback callback) {
         super(device,room);
         Log.d("serviceButtons"+my_room.RoomNumber,"construct service switch");
-        if (MyApp.My_PROJECT.projectName.equals("apiTest")) {
-            my_room.fireRoom.child("ServiceButtons").addListenerForSingleValueEvent(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    Log.d("serviceButtons"+my_room.RoomNumber,"reading values done");
-                    if (snapshot.getValue() != null) {
-                        Log.d("serviceButtons"+my_room.RoomNumber,"not null");
-                        serviceRoom = true;
-                        for (DataSnapshot ss : snapshot.getChildren()) {
-                            if (Objects.requireNonNull(ss.getValue()).toString().equals("cleanup")) {
-                                cleanupRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                            else if (Objects.requireNonNull(ss.getValue()).toString().equals("laundry")) {
-                                laundryRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                            else if (Objects.requireNonNull(ss.getValue()).toString().equals("dnd")) {
-                                dndRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                            else if (Objects.requireNonNull(ss.getValue()).toString().equals("checkout")) {
-                                checkoutRoom = Integer.parseInt(Objects.requireNonNull(ss.getKey()));
-                            }
-                        }
-                        Log.d("serviceButtons"+my_room.RoomNumber,"cleanup "+cleanupRoom+" laundry "+laundryRoom+" dnd "+dndRoom+" checkout "+checkoutRoom);
-                    }
-                    else {
-                        Log.d("serviceButtons"+my_room.RoomNumber,"null");
-                        serviceRoom = false;
-                    }
-                    callback.onSuccess();
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-                    callback.onFail(error.getMessage());
-                }
-            });
-        }
-        else {
-            callback.onSuccess();
-        }
+        callback.onSuccess();
     }
 
     public CheckinServiceSwitch(DeviceBean device, Suite suite) {

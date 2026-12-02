@@ -6,6 +6,8 @@ use App\Models\Booking;
 use App\Models\PmsCharge;
 use App\Models\PmsDifference;
 use App\Models\PmsRoomMap;
+use App\Models\Room;
+use App\Support\Tenant;
 use Carbon\Carbon;
 
 /**
@@ -14,6 +16,9 @@ use Carbon\Carbon;
  */
 class PmsReconciler
 {
+    // the status of a room of GRMS as the contract names it (section 7): occupied wins over the housekeeping states
+    const ROOM_STATES = [1 => 'clean', 2 => 'occupied', 3 => 'dirty', 4 => 'out_of_order'];
+
     // what GRMS has for the day (this is also the answer of GET /api/pms/v1/reconcile)
     public function ours(string $day): array
     {
@@ -39,7 +44,29 @@ class PmsReconciler
           $body = json_decode($charge->payload, true);
           $charges[] = ['charge_id' => $charge->charge_id, 'reservation_id' => (string) ($bookings[$charge->booking_id] ?? ''), 'total' => $body['total']];
         }
-        return ['date' => $date->toDateString(), 'reservations' => $reservations, 'charges' => $charges];
+        $answer = ['date' => $date->toDateString(), 'reservations' => $reservations, 'charges' => $charges];
+        // the state of the rooms is momentary: it is given (and compared) only for today of the hotel
+        $zone = optional(Tenant::hotel())->timezone ?: config('app.timezone');
+        if ($date->toDateString() === Carbon::now($zone)->toDateString()) {
+          $answer['rooms'] = $this->roomStates();
+        }
+        return $answer;
+    }
+
+    // the rooms the PMS knows (pms_room_map) and how each is now
+    private function roomStates(): array
+    {
+        $map = PmsRoomMap::get(['code', 'room_id']);
+        $status = Room::whereIn('id', $map->pluck('room_id'))->pluck('roomStatus', 'id');
+        $rooms = [];
+        foreach ($map as $row) {
+          $state = self::ROOM_STATES[(int) ($status[$row->room_id] ?? 0)] ?? null;
+          if ($state !== null) {
+            $rooms[] = ['code' => (string) $row->code, 'status' => $state];
+          }
+        }
+        usort($rooms, function ($a, $b) { return strcmp($a['code'], $b['code']); });
+        return $rooms;
     }
 
     /**
@@ -87,6 +114,27 @@ class PmsReconciler
         foreach ($ourCharges as $id => $c) {
           if (!$theirCharges->has($id)) {
             $found[] = ['charge_missing_in_pms', (string) $id, 'GRMS sent the charge, the PMS does not have it.'];
+          }
+        }
+
+        // the state of the rooms, when both sides give it (the PMS that sends no `rooms` is not compared; `inspected` is `clean` for GRMS)
+        if (isset($ours['rooms']) && is_array($theirs['rooms'] ?? null)) {
+          $mineRooms = collect($ours['rooms'])->keyBy('code');
+          $theirRooms = collect($theirs['rooms'])->keyBy(function ($r) { return (string) ($r['code'] ?? ''); });
+          foreach ($theirRooms as $code => $r) {
+            if (!$mineRooms->has($code)) {
+              $found[] = ['room_missing_in_grms', (string) $code, 'The PMS lists the room, GRMS has no room linked to this code.'];
+              continue;
+            }
+            $theirState = ($r['status'] ?? '?') === 'inspected' ? 'clean' : ($r['status'] ?? '?');
+            if ($theirState !== $mineRooms[$code]['status']) {
+              $found[] = ['room_status_differs', (string) $code, 'PMS '.$theirState.', GRMS '.$mineRooms[$code]['status']];
+            }
+          }
+          foreach ($mineRooms as $code => $r) {
+            if (!$theirRooms->has($code)) {
+              $found[] = ['room_missing_in_pms', (string) $code, 'GRMS lists the room, the PMS does not.'];
+            }
           }
         }
 

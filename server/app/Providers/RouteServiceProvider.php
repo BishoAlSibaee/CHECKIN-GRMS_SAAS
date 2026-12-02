@@ -61,6 +61,11 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/installer.php'));
 
+            Route::prefix('api/maintenance')
+                ->middleware('api')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/maintenance.php'));
+
             Route::prefix('api/roomsManagement')
                 ->middleware('api')
                 ->namespace($this->namespace)

@@ -324,21 +324,22 @@ class AdminHotels extends Controller
     }
 
     /**
-     * Two checks the operator runs from the dashboard: "sync" = the report of the first synchronisation (nothing is changed: the rooms and suites the PMS lists
-     * and how they match), "compare" = the comparison of today with the PMS now (the differences are written for the review of the hotel).
+     * What the operator runs from the dashboard: "sync" = the report of the first synchronisation (nothing is changed: the rooms and suites the PMS lists
+     * and how they match), "sync_apply" = the synchronisation itself (it changes what the reservations flow allows: in `shadow` it is still only a report; it also
+     * sends the state of every linked room to the PMS), "compare" = the comparison of today with the PMS now (the differences are written for the review of the hotel).
      */
     public function pmsCheck(Request $request, $id)
     {
         $hotel = Hotel::find($id);
-        $validator = Validator::make($request->all(), ['action' => 'required|in:sync,compare']);
+        $validator = Validator::make($request->all(), ['action' => 'required|in:sync,sync_apply,compare']);
         if ($hotel === null || $validator->fails()) {
           return response(['result' => 'failed', 'error' => $hotel === null ? 'no such hotel' : $validator->errors()], $hotel === null ? 404 : 422);
         }
         try {
           $answer = Tenant::runAs($hotel, function () use ($request, $hotel) {
             $setting = PmsSetting::current();
-            if ($request->action === 'sync') {
-              return ['report' => app(PmsSync::class)->run(true, 60, false)];
+            if ($request->action !== 'compare') {
+              return ['report' => app(PmsSync::class)->run($request->action === 'sync', 60, false)];
             }
             $zone = $hotel->timezone ?: config('app.timezone');
             $day = Carbon::now($zone)->toDateString();

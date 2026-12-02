@@ -120,6 +120,7 @@ import { ATTENTION } from '../labels';
         <p>
           <button (click)="check('compare')">Compare today with the PMS now</button>
           <button (click)="check('sync')">Report of the rooms and suites (changes nothing)</button>
+          <button (click)="check('sync_apply')">Synchronise now (links, reservations, room states to the PMS)</button>
           @if (checked()) { <span class="ok-text">{{ checked() }}</span> }
         </p>
       }
@@ -318,8 +319,11 @@ export class HotelComponent implements OnInit {
     }
   }
 
-  // the two checks of the link: the comparison of today, and the report of the rooms and suites (nothing is changed)
-  async check(action: 'compare' | 'sync') {
+  // what the operator runs on the link: the comparison of today, the report of the rooms and suites (nothing is changed), and the synchronisation itself
+  async check(action: 'compare' | 'sync' | 'sync_apply') {
+    if (action === 'sync_apply' && !confirm('Synchronise this hotel with its PMS now? The rooms are linked, the reservations are brought in and the state of every linked room is sent to the PMS. It is safe to run again.')) {
+      return;
+    }
     this.checked.set('Working...');
     const result = await this.api.post('hotels/' + this.id + '/pms/check', { action });
     if (!result.ok) {
@@ -333,7 +337,10 @@ export class HotelComponent implements OnInit {
     } else {
       const r = result.data.report;
       const problems = [...(r.rooms.unmapped || []).map((c: string) => 'room ' + c + ' is not linked'), ...(r.suites.problems || [])];
-      this.checked.set('Rooms: ' + r.rooms.linked + ' to link, ' + r.rooms.already + ' linked. Suites: ' + r.suites.linked + ' to link, ' + r.suites.already + ' linked.' + (problems.length ? ' ' + problems.join('; ') : ''));
+      const states = r.room_states ? ' Room states to the PMS (' + r.room_states.flow + '): ' + r.room_states.sent + (r.dry ? ' would be sent' : ' sent') + ', ' + r.room_states.occupied_skipped + ' occupied.' : '';
+      const reservations = action === 'sync_apply' ? ' Reservations: ' + r.reservations.accepted + ' accepted of ' + r.reservations.total + '.' : '';
+      const note = action === 'sync_apply' && r.dry ? ' (a report only: the reservations of this hotel are not live)' : '';
+      this.checked.set('Rooms: ' + r.rooms.linked + (r.dry ? ' to link, ' : ' linked, ') + r.rooms.already + ' already linked. Suites: ' + r.suites.linked + (r.dry ? ' to link, ' : ' linked, ') + r.suites.already + ' already linked.' + reservations + states + note + (problems.length ? ' ' + problems.join('; ') : ''));
     }
     await this.loadPms();
   }

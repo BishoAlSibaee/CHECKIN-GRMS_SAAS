@@ -52,6 +52,42 @@ export class RoomComponent implements OnInit {
     return roomColor;
   }
 
+  // the card shows the state of the room by a class (the colours are in the css)
+  statusClass(status: number) {
+    if (status == 2) {
+      return "occupied"
+    }
+    if (status == 3) {
+      return "prep"
+    }
+    if (status == 4) {
+      return "oos"
+    }
+    return "vacant"
+  }
+
+  // an icon for the state of the room (the word is its tooltip)
+  statusIcon(status: number) {
+    if (status == 2) { return "person" }
+    if (status == 3) { return "cleaning_services" }
+    if (status == 4) { return "build" }
+    return "check_circle"
+  }
+
+  statusLabel(status: number) {
+    const ar = localStorage.getItem("Language") == "2"
+    if (status == 2) {
+      return ar ? "مشغولة" : "Occupied"
+    }
+    if (status == 3) {
+      return ar ? "تحتاج تحضير" : "Needs prep"
+    }
+    if (status == 4) {
+      return ar ? "خارج الخدمة" : "Out of service"
+    }
+    return ar ? "شاغرة" : "Vacant"
+  }
+
   setBodyColor(status: number) {
     let roomColor: string = "";
 
@@ -374,10 +410,10 @@ export class RoomComponent implements OnInit {
   setClientIcIcon(room:ROOMCLASS) {
     let icon: string = ""
     if (room.ClientIn == 1) {
-      icon = "Guest in"
+      icon = localStorage.getItem("Language") == "2" ? "النزيل بالداخل" : "Guest in"
     }
     else if (room.ClientIn == 0) {
-      icon = "Guest out"
+      icon = localStorage.getItem("Language") == "2" ? "النزيل بالخارج" : "Guest out"
     }
     else {
       icon = ""

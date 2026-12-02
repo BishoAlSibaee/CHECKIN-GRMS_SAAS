@@ -68,6 +68,11 @@ return [
         'pms_charges' => 'hotel_id',
         'pms_differences' => 'hotel_id',
         'pms_revenue_codes' => 'hotel_id',
+        'maintenance_requests' => 'hotel_id',
+        'maintenance_request_events' => 'hotel_id',
+        'maintenance_request_photos' => 'hotel_id',
+        'assistant_conversations' => 'hotel_id',
+        'assistant_messages' => 'hotel_id',
     ],
 
 ];

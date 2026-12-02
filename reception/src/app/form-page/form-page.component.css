@@ -1,0 +1,8 @@
+/* the form was written for a dialog: its own heading is replaced by the title of the page, and it uses the width of the page */
+:host ::ng-deep [mat-dialog-title], :host ::ng-deep .mat-mdc-dialog-title { display: none; }
+:host ::ng-deep .mat-mdc-dialog-content, :host ::ng-deep mat-dialog-content { max-height: none; overflow: visible; padding: 0; margin: 0; display: block; }
+:host ::ng-deep mat-dialog-actions, :host ::ng-deep .mat-mdc-dialog-actions { padding: 12px 0 0; justify-content: flex-start; }
+:host ::ng-deep .InneerContainer > * { max-width: 760px; }
+:host ::ng-deep .InneerContainer > * { background: transparent !important; }
+:host ::ng-deep .InneerContainer .container2 { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+:host ::ng-deep .InneerContainer > * > div[style*="background-color"] { background: transparent !important; }

@@ -14,7 +14,8 @@ use Illuminate\Support\Str;
  * The first synchronisation of a hotel whose PMS already works (docs/pms-contract.md, section 8b). It can be run again at any time:
  *   1. the rooms: a room of the PMS whose number is the number of a room of GRMS is linked by itself, the others are listed for the manager;
  *   2. the reservations: the guests in the house arrive as a creation and a check in (no code is sent to them unless asked), the next days as upcoming;
- *   3. the revenue codes are kept for the accountant who links the items of the menus.
+ *   3. the revenue codes are kept for the accountant who links the items of the menus;
+ *   4. GRMS tells the PMS how each linked room is now (housekeeping), so a room the PMS knows differently catches up (also after an outage, run again).
  * While the reservations of the hotel are not live, or with $dry, it only makes the report and changes nothing.
  */
 class PmsSync
@@ -23,6 +24,7 @@ class PmsSync
     {
         $client = $client ?: app(PmsClient::class);
         $setting = PmsSetting::current();
+        $asked = $dry;
         $dry = $dry || $setting->mode('reservations') !== 'live';
 
         $report = [
@@ -42,6 +44,8 @@ class PmsSync
           $this->reservations((array) ($page['reservations'] ?? []), $setting, $run, $sendCodes, $report);
           $cursor = $page['next_cursor'] ?? null;
         } while ($cursor);
+        // the rooms are linked by now: the state of each goes to the PMS (the mode of the housekeeping flow decides if it is sent, kept or nothing)
+        $report['room_states'] = app(PmsOutboxService::class)->replayRoomStates($asked);
         return $report;
     }
 

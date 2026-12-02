@@ -1,5 +1,14 @@
-<div class="container" [ngStyle]="{'display': setSuiteVisibility(suite.Status) , 'background-color': DarkColor}" >
-    <div class="number" >Suite{{suite.SuiteNumber}} </div> 
-    <app-small-room *ngFor="let x of rooms ;" [data]="x" style="display: inline-block;">
-    </app-small-room>
+<div class="suite" [ngClass]="suiteClass()" [style.display]="setSuiteVisibility(suite.Status)">
+    <div class="head">
+        <mat-icon>meeting_room</mat-icon>
+        <span class="title">{{suiteTitle()}} {{suite.SuiteNumber}}</span>
+        <span class="pill">{{suiteLabel()}}</span>
+    </div>
+    <div class="rooms">
+        <span class="chip" *ngFor="let x of rooms" [ngClass]="statusClass(x.roomStatus)" [class.sos]="x.SOS > 0"
+            id="{{'rooms'+x.id}}">
+            <b>{{x.RoomNumber}}</b>
+            <small>{{statusLabel(x.roomStatus)}}</small>
+        </span>
+    </div>
 </div>

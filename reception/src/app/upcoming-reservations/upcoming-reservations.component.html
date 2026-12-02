@@ -1,9 +1,9 @@
-<div>
-  <h2 mat-dialog-title>Upcoming reservations</h2>
-  <mat-dialog-content>
+<div class="container">
+  <h5 class="title">{{ title() }}</h5>
+  <div class="InneerContainer">
     <p *ngIf="!loading && reservations.length == 0">There are no reservations waiting for their day.</p>
     <table *ngIf="reservations.length > 0" class="upcoming">
-      <tr><th>Rooms</th><th>Guest</th><th>Mobile</th><th>Arrives</th><th>Leaves</th><th>Note</th><th></th></tr>
+      <tr><th>Rooms</th><th>Guest</th><th>Mobile</th><th>Arrives</th><th>Leaves</th><th>Note</th><th *ngIf="!linked"></th></tr>
       <tr *ngFor="let r of reservations">
         <td>{{ rooms(r) }}</td>
         <td>{{ r.ClientFirstName }} {{ r.ClientLastName }}</td>
@@ -17,9 +17,6 @@
         </td>
       </tr>
     </table>
-  </mat-dialog-content>
-  <mat-dialog-actions>
-    <button (click)="load()">Refresh</button>
-    <button (click)="close()">Close</button>
-  </mat-dialog-actions>
+    <div class="actions"><button (click)="load()">Refresh</button></div>
+  </div>
 </div>

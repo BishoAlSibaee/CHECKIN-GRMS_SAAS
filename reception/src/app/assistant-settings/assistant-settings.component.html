@@ -1,0 +1,40 @@
+<div class="container">
+  <app-intro></app-intro>
+  <h5 class="title" [ngStyle]="{'background-color':DarkColor}">Guest Assistant</h5>
+  <div class="InneerContainer">
+    <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+      <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+        <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+      </button><br>
+      <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+    </div>
+
+    <div class="box" style="margin-top: 16px;" *ngIf="loaded">
+      <p class="bad" *ngIf="!configured">The assistant service is not set up on the server yet. Contact the platform support.</p>
+      <label class="line">
+        <input type="checkbox" [(ngModel)]="active" name="active" />
+        Let the guests use the assistant in the guest app (it answers questions, requests services and controls the devices of their room)
+      </label>
+      <label class="line">Messages each booking may send per day
+        <input type="number" [(ngModel)]="dailyLimit" name="limit" min="1" max="500" style="width: 90px;" />
+      </label>
+      <label class="line wide">Information of the hotel (the assistant answers only from this text: facilities, working hours, restaurants, wi-fi, check-out time, policies...)
+        <textarea [(ngModel)]="info" name="info" rows="14" maxlength="8000"></textarea>
+      </label>
+      <button type="button" [disabled]="busy" (click)="save()">{{busy ? 'Saving...' : 'Save'}}</button>
+      <span *ngIf="message" class="ok" style="margin-left: 12px;">{{message}}</span>
+      <span *ngIf="error" class="bad" style="margin-left: 12px;">{{error}}</span>
+    </div>
+    <p *ngIf="!loaded && error" class="bad">{{error}}</p>
+
+    <div class="box" *ngIf="loaded">
+      <b>Use in the last 30 days</b>
+      <span class="muted"> - {{totalMessages()}} messages, {{totalTokens()}} tokens</span>
+      <table *ngIf="usage.length > 0">
+        <tr><th>Date</th><th>Messages</th><th>Input tokens</th><th>Output tokens</th></tr>
+        <tr *ngFor="let d of usage"><td>{{d.date}}</td><td>{{d.messages}}</td><td>{{d.input_tokens}}</td><td>{{d.output_tokens}}</td></tr>
+      </table>
+      <p *ngIf="usage.length == 0" class="muted">No use yet.</p>
+    </div>
+  </div>
+</div>

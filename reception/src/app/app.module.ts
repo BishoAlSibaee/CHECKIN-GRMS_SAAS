@@ -50,6 +50,7 @@ import { RemoveUserComponent } from './remove-user/remove-user.component';
 import { AllUserComponent } from './all-users/all-user.component';
 import { AddMenuComponent } from './add-Menu/add-menu.component';
 import { AddMealComponent } from './add-Meal/add-meal.component';
+import { ShellComponent } from './shell/shell.component'
 import { IntroComponent } from  './Components/intro/intro.component'
 import { LoadingDialogComponent } from './Dialogs/loading-dialog/loading-dialog.component';
 import { ConfermationDialogComponent } from './Dialogs/confermation-dialog/confermation-dialog.component';
@@ -131,10 +132,13 @@ import { ModifyControlComponent } from './modify-control/modify-control.componen
 import { ProjectSettingsComponent } from './project-settings/project-settings.component';
 import { SetServerDevicesComponent } from './set-server-devices/set-server-devices.component';
 import { DeviceMonitorComponent } from './device-monitor/device-monitor.component';
+import { AssistantSettingsComponent } from './assistant-settings/assistant-settings.component';
+import { MaintenanceRequestsComponent } from './maintenance-requests/maintenance-requests.component';
 import { ModifyServerdeviceControlComponent } from './modify-serverdevice-control/modify-serverdevice-control.component';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { SendMessageDialogComponent } from './send-message-dialog/send-message-dialog.component';
 import { ClientsComponent } from './clients/clients.component';
+import { FormPageComponent } from './form-page/form-page.component';
 import { ModifyClientComponent } from './modify-client/modify-client.component';
 import { ExtendStayComponent } from './extend-stay/extend-stay.component';
 import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
@@ -173,6 +177,7 @@ import {MatPaginatorModule} from '@angular/material/paginator';
     AddMenuComponent,
     AddMealComponent,
     IntroComponent,
+    ShellComponent,
     LoadingDialogComponent,
     ConfermationDialogComponent,
     OrdersSearchComponent,
@@ -251,9 +256,12 @@ import {MatPaginatorModule} from '@angular/material/paginator';
     ProjectSettingsComponent,
     SetServerDevicesComponent,
     DeviceMonitorComponent,
+    MaintenanceRequestsComponent,
+    AssistantSettingsComponent,
     ModifyServerdeviceControlComponent,
     SendMessageDialogComponent,
     ClientsComponent,
+    FormPageComponent,
     ModifyClientComponent,
     ExtendStayComponent,
     GatewayStatusComponent,
@@ -314,37 +322,45 @@ import {MatPaginatorModule} from '@angular/material/paginator';
       { path: '', redirectTo: '/login', pathMatch: 'full' }, 
       { path: 'intro', component: IntroComponent }, 
       { path: 'login', component: LoginPageComponent }, 
-      { path: 'mainPage', component: MainPageComponent }, 
-      { path: 'addUser', component: AddUserComponent }, 
-      { path: 'removeUser', component: RemoveUserComponent }, 
-      { path: 'allUsers', component: AllUserComponent }, 
-      { path: 'addMenu', component: AddMenuComponent }, 
-      { path: 'addMeal', component: AddMealComponent },
-      { path: 'orderssearch', component: OrdersSearchComponent }, 
-      { path: 'changepassword', component: ChangePasswordComponent }, 
-      { path: 'buildings', component: BuildingComponent },
-      { path: 'floors', component: FloorsComponent }, 
-      { path: 'roomTypes', component: RoomTypesComponent }, 
-      { path: 'rooms', component: RoomsComponent }, 
-      { path: 'suites', component: SuitesComponent }, 
-      { path: 'restaurantManager', component: RestaurantManagerComponent },
-      { path: 'coffeeShop', component: CoffeShopManagerComponent }, 
-      { path: 'laundryManager', component: LaundryManagerComponent }, 
-      { path: 'searchByRoom', component: SearchOrderByRoomComponent }, 
-      { path: 'searchBySuite', component: SearchBySuiteComponent }, 
-      { path: 'searchByFloor', component: SearchOrdersByFloorComponent },
-      { path: 'searchByBuilding', component: SearchOrdersByBuildingComponent }, 
-      { path: 'searchByReservation', component: SearchOrdersByReservationComponent }, 
-      { path: 'searchByType', component: SearchOrdersByOrderTypeComponent }, 
-      { path: 'searchByClient', component: SearchByClientComponent }, 
-      { path: 'DoorOpensByRoom', component: DoorOpensByRoomComponent }, 
-      { path: 'DoorOpensByUser', component: DoorOpensByUserComponent }, 
-      { path: 'reservations', component: ReservationsComponent },
-      { path: 'setProjectSettings', component:ProjectSettingsComponent},
-      { path: 'controlDevices', component: SetServerDevicesComponent },
-      { path: 'deviceMonitor', component: DeviceMonitorComponent },
-      { path: 'clients', component:ClientsComponent},
-      { path: 'moodsManager' ,component:MoodsManagerComponent}]),
+      { path: '', component: ShellComponent, children: [
+        { path: 'mainPage', component: MainPageComponent }, 
+        { path: 'addUser', component: AddUserComponent }, 
+        { path: 'removeUser', component: RemoveUserComponent }, 
+        { path: 'allUsers', component: AllUserComponent }, 
+        { path: 'addMenu', component: AddMenuComponent }, 
+        { path: 'addMeal', component: AddMealComponent },
+        { path: 'orderssearch', component: OrdersSearchComponent }, 
+        { path: 'changepassword', component: ChangePasswordComponent }, 
+        { path: 'buildings', component: BuildingComponent },
+        { path: 'floors', component: FloorsComponent }, 
+        { path: 'roomTypes', component: RoomTypesComponent }, 
+        { path: 'rooms', component: RoomsComponent }, 
+        { path: 'suites', component: SuitesComponent }, 
+        { path: 'restaurantManager', component: RestaurantManagerComponent },
+        { path: 'coffeeShop', component: CoffeShopManagerComponent }, 
+        { path: 'laundryManager', component: LaundryManagerComponent }, 
+        { path: 'searchByRoom', component: SearchOrderByRoomComponent }, 
+        { path: 'searchBySuite', component: SearchBySuiteComponent }, 
+        { path: 'searchByFloor', component: SearchOrdersByFloorComponent },
+        { path: 'searchByBuilding', component: SearchOrdersByBuildingComponent }, 
+        { path: 'searchByReservation', component: SearchOrdersByReservationComponent }, 
+        { path: 'searchByType', component: SearchOrdersByOrderTypeComponent }, 
+        { path: 'searchByClient', component: SearchByClientComponent }, 
+        { path: 'DoorOpensByRoom', component: DoorOpensByRoomComponent }, 
+        { path: 'DoorOpensByUser', component: DoorOpensByUserComponent }, 
+        { path: 'reservations', component: ReservationsComponent },
+        { path: 'form', component: FormPageComponent },
+        { path: 'upcomingReservations', component: UpcomingReservationsComponent },
+        { path: 'pmsReview', component: PmsReviewComponent },
+        { path: 'guestsRating', component: RatingDialogComponent },
+        { path: 'setProjectSettings', component:ProjectSettingsComponent},
+        { path: 'controlDevices', component: SetServerDevicesComponent },
+        { path: 'deviceMonitor', component: DeviceMonitorComponent },
+        { path: 'guestAssistant', component: AssistantSettingsComponent },
+        { path: 'maintenanceRequests', component: MaintenanceRequestsComponent },
+        { path: 'clients', component:ClientsComponent},
+        { path: 'moodsManager' ,component:MoodsManagerComponent}
+      ] }]),
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true },

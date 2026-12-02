@@ -1,0 +1,100 @@
+<div class="container">
+  <app-intro></app-intro>
+  <h5 class="title" [ngStyle]="{'background-color':DarkColor}">Maintenance Orders</h5>
+  <div class="InneerContainer">
+    <div style="display: inline-block; justify-content: center; margin-right: 20px;">
+      <button title="Back Home" [ngStyle]="{'background-color':DarkColor}" type="button" class="backButton" (click)="goback()">
+        <img src="./assets/image/home.png" style="width:25px; height:25px; margin: auto;"/>
+      </button><br>
+      <span [ngStyle]="{'color':DarkColor}" style="width: 100%; text-align: center; font-size: smaller; margin-left: 10px;">Home</span>
+    </div>
+
+    <div class="box" style="margin-top: 16px;">
+      <button type="button" (click)="showForm = !showForm">{{showForm ? 'Close' : 'New maintenance request'}}</button>
+      <span *ngIf="message" class="ok" style="margin-left: 12px;">{{message}}</span>
+      <span *ngIf="error" class="bad" style="margin-left: 12px;">{{error}}</span>
+
+      <div *ngIf="showForm" class="form">
+        <label>Type
+          <select [(ngModel)]="form.category" name="category">
+            <option value="hardware">Hardware</option>
+            <option value="software">Software</option>
+          </select>
+        </label>
+        <label>Priority
+          <select [(ngModel)]="form.priority" name="priority">
+            <option value="normal">Normal</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </label>
+        <label>Room (empty when the fault is of the whole hotel)
+          <input type="number" [(ngModel)]="form.room_number" name="room" style="width: 110px;" />
+        </label>
+        <label class="wide">Describe the problem
+          <textarea [(ngModel)]="form.description" name="description" rows="4" maxlength="2000"></textarea>
+        </label>
+        <label class="wide">Photos (up to 3, jpg, png or webp)
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="pickFiles($event)" />
+        </label>
+        <button type="button" [disabled]="!canSend()" (click)="send()">{{busy ? 'Sending...' : 'Send to the maintenance team'}}</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="filters">
+        <button type="button" [class.active]="filter == 'open'" (click)="setFilter('open')">Open</button>
+        <button type="button" [class.active]="filter == 'done'" (click)="setFilter('done')">Done</button>
+        <button type="button" [class.active]="filter == 'cancelled'" (click)="setFilter('cancelled')">Cancelled</button>
+        <button type="button" [class.active]="filter == 'all'" (click)="setFilter('all')">All</button>
+      </div>
+
+      <table *ngIf="requests.length > 0">
+        <thead>
+          <tr><th>#</th><th>Room</th><th>Type</th><th>Priority</th><th>Problem</th><th>Status</th><th>Technician</th><th>Sent</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of requests" (click)="open(r)" [class.chosen]="selected && selected.id == r.id" style="cursor: pointer;">
+            <td>{{r.id}}</td>
+            <td>{{r.room_number || 'Hotel'}}</td>
+            <td>{{r.category}}</td>
+            <td [class.bad]="r.priority == 'urgent'">{{r.priority}}</td>
+            <td>{{r.description | slice:0:60}}</td>
+            <td><span class="state" [ngClass]="r.status">{{statusText(r.status)}}</span></td>
+            <td>{{r.technician}}</td>
+            <td>{{r.created_at | date:'dd/MM HH:mm'}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="requests.length == 0" class="muted">No requests here.</div>
+    </div>
+
+    <div class="box" *ngIf="selected">
+      <div style="margin-bottom: 8px;">
+        <b>Request {{selected.id}}</b> — <span class="state" [ngClass]="selected.status">{{statusText(selected.status)}}</span>
+        <button type="button" style="float: right;" (click)="close()">Close</button>
+      </div>
+      <div>Room: {{selected.room_number || 'the whole hotel'}} · Type: {{selected.category}} · Priority: {{selected.priority}}</div>
+      <div>Sent by {{selected.created_by}} on {{selected.created_at | date:'dd/MM/yyyy HH:mm'}}<span *ngIf="selected.technician"> · Technician: {{selected.technician}}</span></div>
+      <p class="problem">{{selected.description}}</p>
+
+      <div *ngIf="selected.photos && selected.photos.length > 0" class="photos">
+        <ng-container *ngFor="let id of selected.photos">
+          <img *ngIf="photoUrls[id]" [src]="photoUrls[id]" alt="photo" />
+        </ng-container>
+      </div>
+
+      <div style="margin-top: 10px;"><b>History</b></div>
+      <table>
+        <tbody>
+          <tr *ngFor="let h of selected.history">
+            <td style="white-space: nowrap;">{{h.at | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td>{{describe(h)}}<span *ngIf="h.note"> — {{h.note}}</span></td>
+            <td>{{h.by}}<span *ngIf="h.by_type == 'installer'"> (maintenance team)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button *ngIf="isOpen(selected)" type="button" class="danger" style="margin-top: 10px;" (click)="cancel(selected)">Cancel this request</button>
+    </div>
+  </div>
+</div>

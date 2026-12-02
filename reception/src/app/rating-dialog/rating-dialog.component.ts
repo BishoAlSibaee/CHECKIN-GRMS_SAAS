@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
+import { Translates } from '../Translates';
+import { Languages } from '../Languages';
 import { AppComponent } from '../app.component';
 import { LoadingDialogComponent } from '../Dialogs/loading-dialog/loading-dialog.component';
 import { UserDialogComponent } from '../user-dialog/user-dialog.component';
@@ -20,11 +22,12 @@ export class RatingDialogComponent implements OnInit {
   endTime:any
   START:any
   END:any
+  average = ''
+  resultText = ''
   getRating = AppComponent.apiUrlReservation + "getAverageRating"
 
   constructor
     (
-      private dialogRef: MatDialogRef<RatingDialogComponent>,
       private client: HttpClient,
       private dialog: MatDialog
     ) {
@@ -56,11 +59,13 @@ export class RatingDialogComponent implements OnInit {
           ddd.close()
           if (data != undefined) {
             if (!(data.average > 0)) {
-              this.dialog.open(UserDialogComponent, { data: { title: "No Rating", theMessage: "No Rating in This Period" } });
+              this.average = ''
+              this.resultText = "No Rating in This Period";
             }
             else {
               var x = (Math.round(data.average * 100) / 100).toFixed(2)
-              this.dialog.open(UserDialogComponent, { data: { title: x, theMessage: "The Clients Rating In This Period (" + data.count + " stays) :" } });
+              this.average = x
+              this.resultText = "The Clients Rating In This Period (" + data.count + " stays)";
             }
           }
         }, error => {
@@ -77,8 +82,6 @@ export class RatingDialogComponent implements OnInit {
     return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate())
   }
 
-  closeDialog() {
-    this.dialogRef.close()
-  }
+  title() { return new Translates().getTranslation('guestsRating', localStorage.getItem('Language') == '2' ? Languages.ar : Languages.en) }
 
 }

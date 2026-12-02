@@ -168,4 +168,51 @@ class PmsSyncTest extends TestCase
         $this->assertStringContainsString('HTTP 503', $output);
         $this->assertSame(0, DB::table('bookings')->count());
     }
+
+    // GRMS tells the PMS how each linked room is now: 102 dirty and 103 clean are sent; 101 is occupied by the guest the synchronisation checks in (the stays tell about it)
+    private function roomsInTheirStates(): void
+    {
+        Tenant::runAs($this->hotel, function () {
+          foreach ([101 => 1, 102 => 3, 103 => 1] as $number => $status) {
+            $room = \App\Models\Room::where('RoomNumber', $number)->first();
+            $room->roomStatus = $status;
+            $room->save();
+          }
+        });
+    }
+
+    private function housekeepingEvents(): array
+    {
+        return Tenant::runAs($this->hotel, function () {
+          return \App\Models\PmsOutbox::where('type', 'room.housekeeping_status_changed')->orderBy('entity_id')->get()
+            ->map(function ($row) { return json_decode($row->payload, true)['data']['room']['code'].':'.json_decode($row->payload, true)['data']['status']; })->all();
+        });
+    }
+
+    public function test_the_synchronisation_sends_the_state_of_every_linked_room_to_the_pms()
+    {
+        $this->roomsInTheirStates();
+        $this->assertSame([], $this->housekeepingEvents());      // the rooms were not linked yet: nothing was sent when they changed
+
+        $output = $this->sync();
+
+        $this->assertSame(['0102:dirty', '0103:clean'], $this->housekeepingEvents());
+        $this->assertStringContainsString('Room states for the PMS (housekeeping flow live): 2 sent, 1 occupied', $output);
+
+        // run again (after an outage): the same rooms are told again with their state of now
+        $this->sync();
+        $this->assertSame(['0102:dirty', '0102:dirty', '0103:clean', '0103:clean'], $this->housekeepingEvents());
+    }
+
+    public function test_a_report_only_run_sends_no_room_state()
+    {
+        $this->roomsInTheirStates();
+        $this->sync();                                          // the rooms are linked now
+        Tenant::runAs($this->hotel, function () { \App\Models\PmsOutbox::where('type', 'room.housekeeping_status_changed')->delete(); });
+
+        $output = $this->sync(['--dry-run' => true]);
+
+        $this->assertSame([], $this->housekeepingEvents());
+        $this->assertStringContainsString('2 would be sent', $output);
+    }
 }
