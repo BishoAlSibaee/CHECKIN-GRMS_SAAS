@@ -33,7 +33,26 @@ SMS_TOKEN=...  TUYA_CLIENT_ID=...  TUYA_CLIENT_SECRET=...  AUTHENTICA_API_KEY=..
 
 Redis must keep its queue when it restarts: in `redis.conf` set `appendonly yes`.
 
-## Every deployment
+## Every deployment: one command from the developer machine (added 2026-12-03)
+
+The server has no git: the code is packed on the developer machine, sent and unpacked there by `tools/deploy/deploy.sh`.
+
+```
+cp tools/deploy/deploy.env.example tools/deploy/deploy.env     # once: the host, the ssh key and the folders of the front ends
+tools/deploy/deploy.sh backend      # files, composer (only when composer.lock changed), migrate, caches, php-fpm reload, queue:restart
+tools/deploy/deploy.sh reception    # builds GRMS Front and replaces the static site, its assets/config.json stays
+tools/deploy/deploy.sh guest        # the same for GRMS Guest Front
+tools/deploy/deploy.sh admin        # the same for GRMS Admin
+tools/deploy/deploy.sh all
+```
+
+Never touched on the server: `.env`, `storage/` (logs, the Firebase key, uploads), `vendor/` (only composer changes it), the `config.json` of the sites.
+`queue:restart` matters: a worker keeps the code and the `.env` it started with, so after a change of the code or of the `.env` it must restart (a worker that kept
+`GRMS_ENABLED=false` in memory sent nothing to the PMS until it was restarted).
+
+The manual steps below are what the script does for the backend.
+
+## Every deployment (by hand)
 
 ```
 git pull

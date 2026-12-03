@@ -281,6 +281,24 @@ class AdminManagementTest extends TestCase
         $this->admin('POST', $path, ['room_id' => 9999, 'code' => 'X'], false)->assertStatus(422);
     }
 
+    // ---------------------------------------------------------------- the installers
+
+    public function test_the_password_of_an_installer_can_be_typed_or_made()
+    {
+        $made = $this->admin('POST', 'installers', ['name' => 'Made', 'username' => 'made-one'], false)->assertOk()->json();
+        $this->assertSame(14, strlen($made['password']));
+
+        $typed = $this->admin('POST', 'installers', ['name' => 'Typed', 'username' => 'typed-one', 'password' => 'A-typed-password-1'], false)->assertOk()->json();
+        $this->assertNull($typed['password']);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('A-typed-password-1', \App\Models\Installer::where('username', 'typed-one')->value('password')));
+
+        $this->admin('POST', 'installers', ['name' => 'Short', 'username' => 'short-one', 'password' => 'short'], false)->assertStatus(422);
+        $id = \App\Models\Installer::where('username', 'typed-one')->value('id');
+        $this->admin('POST', 'installers/'.$id.'/password', ['password' => 'Another-typed-pass-2'], false)->assertOk()->assertJsonPath('password', null);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('Another-typed-pass-2', \App\Models\Installer::find($id)->password));
+        $this->assertSame(14, strlen($this->admin('POST', 'installers/'.$id.'/password', [], false)->assertOk()->json('password')));
+    }
+
     // ---------------------------------------------------------------- nothing is open
 
     public function test_none_of_it_is_open_without_a_login()

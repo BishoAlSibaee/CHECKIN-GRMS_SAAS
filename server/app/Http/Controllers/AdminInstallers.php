@@ -28,16 +28,18 @@ class AdminInstallers extends Controller
     // the password is generated here and shown once: the installer changes it
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), ['name' => 'required|string|max:100', 'username' => 'required|string|max:120|alpha_dash|unique:installers,username']);
+        $validator = Validator::make($request->all(), ['name' => 'required|string|max:100', 'username' => 'required|string|max:120|alpha_dash|unique:installers,username', 'password' => 'nullable|string|min:12|max:200']);
         if ($validator->fails()) {
           return response(['result' => 'failed', 'error' => $validator->errors()], 422);
         }
-        $password = Str::random(14);
+        // typed by the operator (12 characters at least) or made here and shown once
+        $typed = (string) $request->input('password', '');
+        $password = $typed !== '' ? $typed : Str::random(14);
         $installer = Installer::create([
           'name' => $request->name, 'username' => strtolower($request->username), 'password' => Hash::make($password), 'active' => true,
           'created_by' => $request->attributes->get('operator')->id,
         ]);
-        return ['result' => 'success', 'installer' => $this->row($installer, Hotel::pluck('name', 'id')), 'password' => $password, 'error' => ''];
+        return ['result' => 'success', 'installer' => $this->row($installer, Hotel::pluck('name', 'id')), 'password' => $typed !== '' ? null : $password, 'error' => ''];
     }
 
     public function update(Request $request, $id)
@@ -67,13 +69,18 @@ class AdminInstallers extends Controller
         return ['result' => 'success', 'error' => ''];
     }
 
-    public function resetPassword($id)
+    public function resetPassword(Request $request, $id)
     {
         $installer = Installer::findOrFail($id);
-        $password = Str::random(14);
+        $validator = Validator::make($request->all(), ['password' => 'nullable|string|min:12|max:200']);
+        if ($validator->fails()) {
+          return response(['result' => 'failed', 'error' => $validator->errors()], 422);
+        }
+        $typed = (string) $request->input('password', '');
+        $password = $typed !== '' ? $typed : Str::random(14);
         $installer->forceFill(['password' => Hash::make($password)])->save();
         $installer->sessions()->delete();
-        return ['result' => 'success', 'password' => $password, 'error' => ''];
+        return ['result' => 'success', 'password' => $typed !== '' ? null : $password, 'error' => ''];
     }
 
     // a lost phone: the next login sets up the authenticator app again

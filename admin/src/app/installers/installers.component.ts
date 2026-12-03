@@ -31,6 +31,7 @@ import { ApiService } from '../api.service';
     <form class="form" (ngSubmit)="add()">
       <label>Name <input name="name" [(ngModel)]="name" required maxlength="100" /></label>
       <label>User name (letters, digits, - and _) <input name="username" [(ngModel)]="username" required maxlength="120" autocomplete="off" /></label>
+      <label>Password (12 characters or more) <input name="password" type="text" autocomplete="off" placeholder="left empty: one is made for you" [(ngModel)]="typedPassword" /></label>
       <button class="primary" type="submit">Add</button>
     </form>
 
@@ -79,6 +80,7 @@ export class InstallersComponent implements OnInit {
   chosen = signal<Set<number>>(new Set());
   name = '';
   username = '';
+  typedPassword = '';
 
   ngOnInit() {
     this.load();
@@ -96,23 +98,27 @@ export class InstallersComponent implements OnInit {
   }
 
   async add() {
-    const r = await this.api.post('installers', { name: this.name, username: this.username });
+    const body: any = { name: this.name, username: this.username };
+    if (this.typedPassword) { body.password = this.typedPassword; }
+    const r = await this.api.post('installers', body);
     this.error.set(r.ok ? '' : r.error);
     if (r.ok) {
-      this.shown.set({ title: 'Installer added.', username: r.data.installer.username, password: r.data.password });
-      this.name = this.username = '';
+      this.shown.set({ title: 'Installer added.', username: r.data.installer.username, password: r.data.password || '(the password you typed)' });
+      this.name = this.username = this.typedPassword = '';
       this.load();
     }
   }
 
   async resetPassword(i: any) {
-    if (!confirm('Make a new password for ' + i.name + '? His sessions end.')) {
+    // a password typed here (12 characters or more), or nothing: one is made for him and shown once
+    const typed = window.prompt('New password for ' + i.name + ' (12 characters or more). Leave it empty and one is made for you. His sessions end.');
+    if (typed === null) {
       return;
     }
-    const r = await this.api.post('installers/' + i.id + '/password');
+    const r = await this.api.post('installers/' + i.id + '/password', typed.trim() ? { password: typed.trim() } : {});
     this.error.set(r.ok ? '' : r.error);
     if (r.ok) {
-      this.shown.set({ title: 'New password.', username: i.username, password: r.data.password });
+      this.shown.set({ title: 'New password.', username: i.username, password: r.data.password || '(the password you typed)' });
     }
   }
 

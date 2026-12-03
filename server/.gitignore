@@ -13,3 +13,6 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+
+# the machine settings of the deployment (the key path)
+/tools/deploy/deploy.env
