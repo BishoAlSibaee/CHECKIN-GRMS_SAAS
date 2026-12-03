@@ -1,40 +1,54 @@
-<div>
-    <nav class="toolbar">
-        <img class="logo" alt="Logo" src="{{LOGO}}" />
-        <span class="hotelName">{{HotelName}}</span>
-        <div style="flex: 1;"></div>
-        <button class="language" *ngIf="stage == 'active'" (click)="rateStay()">&#9733;</button>
-        <button class="language" (click)="shareLink()">Share</button>
-        <button class="language" (click)="setLanguageArabic()">عربي</button>
-        <button class="language" (click)="setLanguageEnglish()">English</button>
-    </nav>
+<div class="pg" [attr.dir]="lang() === 'ar' ? 'rtl' : 'ltr'">
 
-    <div>
-        <div class="guestData">
-            <h5 class="guestDataText">{{welcome}} {{GuestName}}</h5>
-            <p  class="guestDataText">{{reservationNumber}} {{ReservationNumber}}</p>
-            <p  class="guestDataText">{{checkin}} : {{Checkin}}</p> 
-            <p  class="guestDataText">{{checkout}} : {{Checkout}}</p>
-            <div class="loadingBox">
-                 <div class="loading-spinner"[ngStyle]="{'opacity':loading}">
-                    <div class="loader"></div>
-                </div>
-            </div>
-        </div>
-        <div class="guestData" *ngIf="stage == 'upcoming'" style="text-align: center; padding: 20px;">
-            <h5 class="guestDataText">{{ texts.getText('upcomingTitle', lang()) }}</h5>
-            <p class="guestDataText">{{ texts.getText('room', lang()) }} {{ upcomingRooms }}</p>
-            <p class="guestDataText">{{ texts.getText('upcomingText', lang()) }} {{ activatesText }}</p>
-        </div>
-        <br>
-        <div class="roomsBody" *ngIf="stage == 'active'">
-            <mat-tab-group (selectedTabChange)="roomTabClick($event)" [color]="tabColor" [backgroundColor]="xxx" style="width: 100%; height: 100%; display: block; ">
-                <mat-tab style="width: 100%; height: 100%; display: block;" *ngFor="let room of ROOMs">
-                <ng-template mat-tab-label style="color: #001e3d;">{{_room}} {{room.RoomNumber}}</ng-template>
-                <app-room #x [data]="room"></app-room>
-                </mat-tab>
-            </mat-tab-group>
-        </div>
-        <br>
+  <!-- the top bar: the hotel, the language and the small actions -->
+  <header class="pg-top">
+    <img class="pg-logo" alt="" [src]="LOGO" (error)="logoFailed = true" [hidden]="logoFailed" />
+    <span class="ms fill pg-star" [hidden]="!logoFailed">hotel_class</span>
+    <span class="pg-hotel">{{HotelName || 'Checkin'}}</span>
+    <span class="pg-spacer"></span>
+    <button class="pg-icon" *ngIf="stage == 'active'" (click)="rateStay()" aria-label="Rate"><span class="ms">star</span></button>
+    <button class="pg-icon" (click)="shareLink()" aria-label="Share"><span class="ms">ios_share</span></button>
+    <button class="pg-lang" (click)="lang() === 'ar' ? setLanguageEnglish() : setLanguageArabic()">{{ lang() === 'ar' ? 'EN' : 'العربية' }}</button>
+  </header>
+
+  <!-- the guest and the stay -->
+  <section class="pg-card">
+    <div class="pg-card-row">
+      <span class="pg-dot" [class.up]="stage != 'active'"></span>
+      <span class="pg-status">{{ t(stage == 'active' ? 'pageInResidence' : 'pageUpcoming') }}</span>
+      <span class="pg-spacer"></span>
+      <div class="pg-spin" [ngStyle]="{'opacity': loading}"><div class="loader"></div></div>
     </div>
+    <h1 class="pg-welcome">{{ t('pageWelcome') }}, {{GuestName}}</h1>
+    <div class="pg-chips">
+      <span class="pg-chip gold" *ngFor="let r of ROOMs"><span class="ms">meeting_room</span>{{ t('pageRoom') }} {{r.RoomNumber}}</span>
+      <span class="pg-chip" *ngIf="stage == 'upcoming' && !ROOMs.length"><span class="ms">meeting_room</span>{{ t('pageRoom') }} {{ upcomingRooms }}</span>
+      <span class="pg-chip"><span class="ms">login</span>{{ t('pageIn') }} {{Checkin}}</span>
+      <span class="pg-chip"><span class="ms">logout</span>{{ t('pageOut') }} {{Checkout}}</span>
+    </div>
+    <p class="pg-res">{{reservationNumber}} {{ReservationNumber}}</p>
+  </section>
+
+  <section class="pg-card pg-up" *ngIf="stage == 'upcoming'">
+    <h2>{{ texts.getText('upcomingTitle', lang()) }}</h2>
+    <p>{{ texts.getText('upcomingText', lang()) }} {{ activatesText }}</p>
+  </section>
+
+  <!-- the rooms: one tab for each room of the reservation (the header shows only when there are several) -->
+  <div class="pg-rooms" [class.single]="ROOMs.length < 2" *ngIf="stage == 'active'">
+    <mat-tab-group (selectedTabChange)="roomTabClick($event)" [color]="tabColor" class="pg-room-tabs">
+      <mat-tab *ngFor="let room of ROOMs">
+        <ng-template mat-tab-label>{{_room}} {{room.RoomNumber}}</ng-template>
+        <app-room #x [data]="room"></app-room>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <!-- the bottom navigation -->
+  <nav class="pg-nav" *ngIf="stage == 'active'">
+    <button [class.on]="section() === 'room'" (click)="go('room')"><span class="ms" [class.fill]="section() === 'room'">tune</span><span>{{ t('navRoom') }}</span></button>
+    <button [class.on]="section() === 'services'" (click)="go('services')"><span class="ms" [class.fill]="section() === 'services'">room_service</span><span>{{ t('navServices') }}</span></button>
+    <button *ngIf="hasDining()" [class.on]="section() === 'dining'" (click)="go('dining')"><span class="ms" [class.fill]="section() === 'dining'">restaurant</span><span>{{ t('navDining') }}</span></button>
+    <button *ngIf="hasConcierge()" (click)="concierge()"><span class="ms">support_agent</span><span>{{ t('navConcierge') }}</span></button>
+  </nav>
 </div>

@@ -306,7 +306,7 @@ class AdminHotelsTest extends TestCase
         $this->admin('POST', 'hotels/'.$this->alpha->id.'/pms', ['reservations' => 'live'])->assertOk();
         $this->assertTrue($this->admin('GET', 'hotels/'.$this->alpha->id.'/pms')->json('pms.linked'));
 
-        $credentials = $this->admin('POST', 'hotels/'.$this->alpha->id.'/pms/credentials', ['action' => 'rotate'])->assertOk()->json('credentials');
+        $credentials = $this->admin('POST', 'hotels/'.$this->alpha->id.'/pms/credentials', ['action' => 'rotate', 'confirm_password' => 'a-long-password-1'])->assertOk()->json('credentials');
         $this->assertSame(['in', 'out'], array_keys($credentials));
         $this->assertSame(48, strlen($credentials['in']['secret']));
         $this->assertTrue(PmsCredential::where('key_id', $credentials['out']['key_id'])->where('active', true)->exists());
@@ -315,7 +315,7 @@ class AdminHotelsTest extends TestCase
         $this->assertStringNotContainsString($credentials['in']['secret'], $shown);
         $this->assertStringContainsString($credentials['in']['key_id'], $shown);
 
-        $this->admin('POST', 'hotels/'.$this->alpha->id.'/pms/credentials', ['action' => 'revoke'])->assertOk();
+        $this->admin('POST', 'hotels/'.$this->alpha->id.'/pms/credentials', ['action' => 'revoke', 'confirm_password' => 'a-long-password-1'])->assertOk();
         $this->assertSame(0, PmsCredential::where('hotel_id', $this->alpha->id)->where('active', true)->count());
         $this->assertSame(['pms.settings', 'pms.settings', 'pms.credentials_rotated', 'pms.credentials_revoked'], DB::table('admin_audit')->orderBy('id')->pluck('action')->all());
     }
@@ -324,7 +324,7 @@ class AdminHotelsTest extends TestCase
     {
         $id = $this->alpha->id;
         $this->admin('POST', 'hotels/'.$id.'/pms', ['protocol' => 'v1', 'pms_hotel_id' => '17', 'base_url' => 'https://pms.example.test/api/grms/v1', 'reservations' => 'live'])->assertOk();
-        $this->admin('POST', 'hotels/'.$id.'/pms/credentials', ['action' => 'rotate'])->assertOk();
+        $this->admin('POST', 'hotels/'.$id.'/pms/credentials', ['action' => 'rotate', 'confirm_password' => 'a-long-password-1'])->assertOk();
         DB::table('pms_outbox')->insert([
           ['hotel_id' => $id, 'event_id' => 'w1', 'type' => 'room.housekeeping_status_changed', 'entity_type' => 'room', 'entity_id' => '1', 'version' => 1, 'payload' => '{}', 'status' => 'pending', 'created_at' => now(), 'updated_at' => now()],
           ['hotel_id' => $id, 'event_id' => 'w2', 'type' => 'room.housekeeping_status_changed', 'entity_type' => 'room', 'entity_id' => '2', 'version' => 1, 'payload' => '{}', 'status' => 'review', 'created_at' => now(), 'updated_at' => now()],

@@ -440,3 +440,185 @@
   cursor: pointer;
   z-index: 50;
 }
+
+/* ======================================================================================================================================
+   The Navy & Gold design: the controls of the room (chips), the services (cards) and the restaurants (cards). Tokens: styles.css.
+   ====================================================================================================================================== */
+.container { color: #f1f5f9; font-family: var(--font-body); }
+.actionsBody { margin-top: 4px; }
+
+/* the tabs of the controls are chips; the services and the restaurants have the bottom navigation (their label is hidden) */
+.actionsBody ::ng-deep .mat-mdc-tab-header { margin-bottom: 14px; --mdc-tab-indicator-active-indicator-height: 0; }
+.actionsBody ::ng-deep .mat-mdc-tab-header .mat-mdc-tab-label-container { border: 0; }
+.actionsBody ::ng-deep .mdc-tab {
+  height: 42px; min-width: 0; padding: 0 16px; margin-inline-end: 8px; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background .15s, border-color .15s;
+}
+.actionsBody ::ng-deep .mdc-tab--active { background: rgba(212, 167, 44, 0.18); border-color: rgba(251, 191, 36, 0.6); }
+.actionsBody ::ng-deep .mdc-tab-indicator { display: none; }
+.actionsBody ::ng-deep .mdc-tab .mdc-tab__ripple::before, .actionsBody ::ng-deep .mdc-tab .mat-ripple { border-radius: 9999px; }
+.actionsBody ::ng-deep .mdc-tab .tabIcon { color: #cbd5e1; margin-inline-end: 8px; margin-right: 0; font-size: 20px; height: 20px; width: 20px; }
+.actionsBody ::ng-deep .mdc-tab .tabText { color: #e2e8f0; font: 600 13px/1 var(--font-label); }
+.actionsBody ::ng-deep .mdc-tab--active .tabIcon, .actionsBody ::ng-deep .mdc-tab--active .tabText { color: #fbbf24; }
+.actionsBody ::ng-deep .mat-mdc-tab-header-pagination { display: none; }
+.actionsBody.hdr-off ::ng-deep .mat-mdc-tab-header { display: none; }
+
+/* ---- the services ---- */
+.svc { padding: 4px 0 8px; }
+.svc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.svc-title { margin: 0; font: 700 13px/1.2 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: #fbbf24; }
+.svc-sub { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
+.svc-count {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px;
+  background: rgba(212, 167, 44, 0.16); border: 1px solid rgba(251, 191, 36, 0.45);
+  font: 700 11px/1 var(--font-label); color: #fde68a;
+}
+.svc-count i { width: 6px; height: 6px; border-radius: 50%; background: #fbbf24; }
+.svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.svc-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  min-height: 150px; padding: 16px; box-sizing: border-box; text-align: start; cursor: pointer;
+  border-radius: var(--radius-xl); color: #e2e8f0; font-family: var(--font-body);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: background .2s, border-color .2s, transform .1s, box-shadow .2s;
+}
+.svc-card:active { transform: scale(.98); }
+.svc-ico {
+  width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(212, 167, 44, 0.14); color: #fbbf24; margin-bottom: 4px;
+}
+.svc-ico ::ng-deep mat-icon { width: 24px; height: 24px; font-size: 24px; line-height: 24px; }
+.svc-name { font: 700 15px/1.3 var(--font-label); color: #fff; }
+.svc-state { margin-top: auto; font-size: 12px; color: #94a3b8; }
+.svc-card.on {
+  background: linear-gradient(145deg, rgba(30, 58, 138, 0.55), rgba(16, 36, 84, 0.75));
+  border-color: rgba(251, 191, 36, 0.75); box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.25), 0 10px 24px -10px rgba(212, 167, 44, 0.5);
+}
+.svc-card.on .svc-ico { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0b132b; }
+.svc-card.on .svc-state { color: #fde68a; font-weight: 600; }
+.svc-card.svc-sos { background: rgba(127, 29, 29, 0.25); border-color: rgba(248, 113, 113, 0.5); }
+.svc-card.svc-sos .svc-ico { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
+.svc-card.svc-sos .svc-state { color: #fca5a5; }
+.svc-card.svc-sos.on { background: rgba(185, 28, 28, 0.5); border-color: #f87171; box-shadow: 0 0 18px rgba(248, 113, 113, 0.45); }
+.svc-card.svc-sos.on .svc-ico { background: #ef4444; color: #fff; }
+
+/* ---- the restaurants ---- */
+.rest-list { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 8px; }
+.rest-card {
+  position: relative; display: block; width: 100%; height: 180px; padding: 0; overflow: hidden; cursor: pointer;
+  border-radius: var(--radius-xl); border: 1px solid rgba(251, 191, 36, 0.3); background: #0F2356;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+}
+.rest-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rest-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 19, 43, 0.95) 0%, rgba(11, 19, 43, 0.35) 55%, rgba(11, 19, 43, 0.1) 100%); }
+.rest-name { position: absolute; inset-inline-start: 16px; bottom: 14px; font: 700 20px/1.2 var(--font-serif); color: #fff; text-align: start; }
+.rest-go { position: absolute; inset-inline-end: 14px; bottom: 14px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(251, 191, 36, 0.95); color: #0b132b; font-size: 20px; }
+:host-context([dir='rtl']) .rest-go { transform: scaleX(-1); }
+
+/* ======================================================================================================================================
+   The controls of the room (Navy & Gold): lock and parking, lights, shutter and curtains, the air conditioner.
+   ====================================================================================================================================== */
+.ctl { padding: 4px 0 12px; }
+.ctl-title { margin: 0 0 14px; font: 700 13px/1.2 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: #fbbf24; }
+
+/* ---- the lock (and the barriers of the parking) ---- */
+.ctl-lock { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; }
+.ctl-lock .ctl-title { align-self: flex-start; }
+.lock-btn { padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.lock-ring {
+  position: relative; width: 168px; height: 168px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #1e3a8a, #0f2356 70%);
+  border: 3px solid rgba(251, 191, 36, 0.8);
+  box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.08), 0 14px 34px -10px rgba(212, 167, 44, 0.55);
+  color: #fbbf24; transition: transform .15s, box-shadow .3s, border-color .3s;
+}
+.lock-ring .ms { font-size: 64px; }
+.lock-btn:active .lock-ring { transform: scale(.96); }
+.lock-btn.busy .lock-ring { animation: lockpulse 1.1s ease-in-out infinite; }
+.lock-btn.open .lock-ring { border-color: #34d399; color: #34d399; box-shadow: 0 0 0 10px rgba(52, 211, 153, 0.10), 0 14px 34px -10px rgba(52, 211, 153, 0.55); }
+@keyframes lockpulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.10), 0 14px 34px -10px rgba(212, 167, 44, 0.5); } 50% { box-shadow: 0 0 0 18px rgba(251, 191, 36, 0.18), 0 14px 34px -10px rgba(212, 167, 44, 0.8); } }
+.lock-text { margin: 18px 0 0; font: 600 14px/1.4 var(--font-label); color: #cbd5e1; text-align: center; }
+.lock-text.ok { color: #34d399; }
+
+/* ---- the lights ---- */
+.lt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.lt-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  min-height: 136px; padding: 16px; box-sizing: border-box; text-align: start; cursor: pointer;
+  border-radius: var(--radius-xl); color: #e2e8f0; font-family: var(--font-body);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: background .2s, border-color .2s, box-shadow .2s, transform .1s;
+}
+.lt-card:active { transform: scale(.98); }
+.lt-ico { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.08); color: #94a3b8; margin-bottom: 4px; transition: background .2s, color .2s; }
+.lt-ico .ms { font-size: 24px; }
+.lt-name { font: 700 14px/1.3 var(--font-label); color: #fff; }
+.lt-state { font-size: 12px; color: #94a3b8; }
+.lt-switch { position: absolute; top: 16px; inset-inline-end: 16px; width: 44px; height: 24px; border-radius: 9999px; background: rgba(148, 163, 184, 0.35); transition: background .2s; }
+.lt-switch i { position: absolute; top: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: inset-inline-start .2s; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+.lt-card.on { background: linear-gradient(145deg, rgba(30, 58, 138, 0.55), rgba(16, 36, 84, 0.75)); border-color: rgba(251, 191, 36, 0.75); box-shadow: 0 10px 24px -10px rgba(212, 167, 44, 0.5); }
+.lt-card.on .lt-ico { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0b132b; }
+.lt-card.on .lt-state { color: #fde68a; font-weight: 600; }
+.lt-card.on .lt-switch { background: #f59e0b; }
+.lt-card.on .lt-switch i { inset-inline-start: 23px; }
+
+/* ---- the curtains and the shutter ---- */
+.cr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.cr-grid.two { grid-template-columns: repeat(2, 1fr); }
+.cr-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 104px; padding: 14px; box-sizing: border-box; cursor: pointer;
+  border-radius: var(--radius-xl); color: #e2e8f0; font: 700 14px/1.2 var(--font-label);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: background .2s, border-color .2s, transform .1s;
+}
+.cr-btn .ms { font-size: 30px; color: #fbbf24; }
+.cr-btn:active { transform: scale(.98); }
+.cr-btn.on { background: linear-gradient(145deg, rgba(30, 58, 138, 0.55), rgba(16, 36, 84, 0.75)); border-color: rgba(251, 191, 36, 0.75); color: #fde68a; }
+
+/* ---- the air conditioner ---- */
+.ac {
+  padding: 18px 18px 16px; box-sizing: border-box; border-radius: var(--radius-3xl);
+  background: linear-gradient(160deg, #102454, #0b132b); border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.7);
+}
+.ac-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ac-badge { display: inline-flex; align-items: center; gap: 6px; font: 700 11px/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: #94a3b8; }
+.ac-badge i { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+.ac-badge.on { color: #34d399; }
+.ac-badge.on i { background: #34d399; box-shadow: 0 0 8px #34d399; }
+.ac-title { margin: 8px 0 0; font: 700 22px/1.2 var(--font-serif); color: #fff; }
+.ac-power {
+  width: 48px; height: 48px; border-radius: 50%; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); color: #94a3b8; transition: all .2s;
+}
+.ac-power.on { background: linear-gradient(135deg, #f59e0b, #fbbf24); border-color: #fbbf24; color: #0b132b; box-shadow: 0 0 18px rgba(245, 158, 11, 0.45); }
+.ac-dial { position: relative; width: min(100%, 280px); aspect-ratio: 1; margin: 6px auto 0; }
+.ac-dial svg { width: 100%; height: 100%; }
+.ac-track, .ac-active { fill: none; stroke-width: 12; stroke-linecap: round; }
+.ac-track { stroke: rgba(255, 255, 255, 0.10); }
+.ac-active { stroke: #d4a72c; filter: drop-shadow(0 0 6px rgba(212, 167, 44, 0.6)); transition: d .3s; }
+.ac-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 6px; pointer-events: none; }
+.ac-cap { font: 600 10px/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: #94a3b8; margin-bottom: 6px; text-align: center; max-width: 60%; }
+.ac-temp { font: 700 52px/1 var(--font-serif); color: #fff; }
+.ac-temp sup { font-size: 20px; color: #fbbf24; margin-inline-start: 2px; }
+.ac-dial.off .ac-temp { color: #64748b; }
+.ac-pm {
+  position: absolute; bottom: 4%; width: 48px; height: 48px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: #0b132b; border: 1px solid rgba(251, 191, 36, 0.6); color: #fbbf24; transition: transform .1s, background .2s;
+}
+.ac-pm:active { transform: scale(.92); background: rgba(212, 167, 44, 0.2); }
+.ac-pm.minus { left: 6%; }
+.ac-pm.plus { right: 6%; }
+.ac-stats { display: flex; justify-content: space-around; gap: 12px; margin-top: 14px; padding: 12px; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.05); }
+.ac-stats div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ac-stats small { font: 600 11px/1 var(--font-label); color: #94a3b8; }
+.ac-stats b { font: 700 16px/1 var(--font-label); color: #fde68a; }
+.ac-fan {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 12px; cursor: pointer;
+  border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0; font: 700 14px/1 var(--font-label);
+}
+.ac-fan .ms { color: #fbbf24; }

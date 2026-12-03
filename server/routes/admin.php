@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AdminAuth;
 use App\Http\Controllers\AdminHotels;
+use App\Http\Controllers\AdminHotelStaff;
+use App\Http\Controllers\AdminOperators;
 use App\Http\Controllers\AdminInstallers;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +37,23 @@ Route::middleware('operator')->group(function () {
     Route::post('/hotels/{id}/checkin-runner', [AdminHotels::class, 'setCheckinRunner'])->where('id', '[0-9]+');
     Route::post('/hotels/{id}/pms/credentials', [AdminHotels::class, 'pmsCredentials'])->where('id', '[0-9]+');
     Route::post('/hotels/{id}/pms/check', [AdminHotels::class, 'pmsCheck'])->where('id', '[0-9]+');
+    Route::get('/hotels/{id}/pms/rooms', [AdminHotels::class, 'pmsRooms'])->where('id', '[0-9]+');
+    Route::post('/hotels/{id}/pms/rooms/link', [AdminHotels::class, 'pmsLinkRooms'])->where('id', '[0-9]+');
+    Route::post('/hotels/{id}/pms/rooms/set', [AdminHotels::class, 'pmsSetRoomLink'])->where('id', '[0-9]+');
+    Route::post('/hotels/{id}/guest-app', [AdminHotels::class, 'setGuestApp'])->where('id', '[0-9]+');
+
+    // the administrators of a hotel (they log in to the reception)
+    Route::get('/hotels/{id}/admins', [AdminHotelStaff::class, 'index'])->where('id', '[0-9]+');
+    Route::post('/hotels/{id}/admins', [AdminHotelStaff::class, 'store'])->where('id', '[0-9]+');
+    Route::post('/hotels/{id}/admins/{employeeId}/password', [AdminHotelStaff::class, 'resetPassword'])->where(['id' => '[0-9]+', 'employeeId' => '[0-9]+']);
+    Route::post('/hotels/{id}/admins/{employeeId}/delete', [AdminHotelStaff::class, 'destroy'])->where(['id' => '[0-9]+', 'employeeId' => '[0-9]+']);
+
+    // the operators of the dashboard
+    Route::get('/operators', [AdminOperators::class, 'index']);
+    Route::post('/operators', [AdminOperators::class, 'store']);
+    Route::post('/operators/{id}/password', [AdminOperators::class, 'resetPassword'])->where('id', '[0-9]+');
+    Route::post('/operators/{id}/active', [AdminOperators::class, 'setActive'])->where('id', '[0-9]+');
+    Route::post('/operators/{id}/2fa/reset', [AdminOperators::class, 'resetTwoFactor'])->where('id', '[0-9]+');
 
     // the installers of the platform, the hotels each may enter, and what they did
     Route::get('/installers', [AdminInstallers::class, 'index']);

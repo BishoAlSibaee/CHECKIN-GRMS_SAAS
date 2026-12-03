@@ -18,7 +18,8 @@ class HotelSettings extends Controller
     public function getLogo() {
         $project = Projectsvariable::all()->first();
         if ($project != null) {
-            return ['result' => 'success','logo'=>$project->Logo,'error'=>''] ;
+            // the name and the logo only (nothing private): the login screen of the guest shows them before there is a token
+            return ['result' => 'success','logo'=>$project->Logo,'name'=>$project->projectName,'error'=>''] ;
         }
         return ['result' => 'failed','logo'=>'','error'=>'no project variables detected'] ;
     }

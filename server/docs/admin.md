@@ -21,3 +21,18 @@ For the people who run the platform and see all the hotels. Not part of any hote
 
 ## Not done yet
 * Seeing the log of `admin_audit` in the app; more numbers (SMS sent, errors of the apps); the list of the operators from the app (they are made by the command).
+
+## Nothing is left to a command on the server (added 2026-12-03)
+
+Everything an operator needs is done from the dashboard. The commands (`admin:create`, `hotel:admin`, `pms:credentials`...) stay for emergencies and for the tests, no routine step needs them.
+
+Every action below is written in `admin_audit`. The ones marked * ask for the **password of the operator** again (`confirm_password`): somebody at a screen that was left open can not do them. Five wrong passwords stop the confirmation for ten minutes.
+
+| Where | What |
+|---|---|
+| Hotel > Keys of the link * | make the keys here (shown once), **type the keys that the PMS made** (key id + secret of each direction, kept encrypted, never shown again), stop the keys. `POST /hotels/{id}/pms/credentials` with `action` = `rotate`, `set` or `revoke` |
+| Hotel > Administrators of the hotel * | add an administrator of the reception (name, job number, mobile, a typed password or one made here and shown once), new password, remove. `GET/POST /hotels/{id}/admins`, `/admins/{employee}/password`, `/admins/{employee}/delete` |
+| Hotel > Rooms linked to the PMS | link every code of the PMS that matches a room number (works in any mode, nothing else is brought in or sent), or link / unlink one room by hand. `GET /hotels/{id}/pms/rooms`, `POST .../rooms/link`, `POST .../rooms/set` |
+| Hotel > Guest app | on / off (the codes of the reservations go to the guests only when it is on). A hotel made in the dashboard starts with it **on**. `POST /hotels/{id}/guest-app` |
+| Operators * | add an operator, new password (his sessions end), stop / allow again (nobody stops himself), reset the second step. `GET/POST /operators`, `/operators/{id}/password`, `/active`, `/2fa/reset` |
+| Installers | already there: add, new password, second step, hotels |

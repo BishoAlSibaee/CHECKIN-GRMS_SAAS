@@ -11,6 +11,7 @@ import { NewHotelComponent } from './new-hotel/new-hotel.component';
 import { AccountComponent } from './account/account.component';
 import { InstallersComponent } from './installers/installers.component';
 import { InstallerAuditComponent } from './installer-audit/installer-audit.component';
+import { OperatorsComponent } from './operators/operators.component';
 
 // a screen that needs a session: the operator is asked once for who he is (a page that is reloaded keeps its session while the tab is open)
 const needsSession = async () => {
@@ -42,6 +43,7 @@ export const routes: Routes = [
       { path: 'hotels/:id', component: HotelComponent },
       { path: 'installers', component: InstallersComponent },
       { path: 'installer-audit', component: InstallerAuditComponent },
+      { path: 'operators', component: OperatorsComponent },
       { path: 'account', component: AccountComponent },
     ],
   },

@@ -21,7 +21,7 @@
         <div>
           <label class="label" [ngStyle]="{'color': DarkColor }" for="exampleSelect1" id="department00"><!--Department--></label>
           <select class="input" [ngStyle]="{'color': DarkColor }" id="exampleSelect1" [(ngModel)]="department" [ngModelOptions]="{standalone: true}">
-            <option *ngFor="let department of Departments ;index as i">{{department}}</option>
+            <option *ngFor="let department of Departments ;index as i" [value]="department">{{department}}</option>
           </select>
         </div>
     </mat-dialog-content>

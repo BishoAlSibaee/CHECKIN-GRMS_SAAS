@@ -16,7 +16,7 @@ android {
         versionCode 1
         versionName "1.0"
         // the server of all the hotels (the hotel is named by its code on the login screen)
-        buildConfigField "String", "GRMS_SERVER", "\"https://checkin-grms.com/api/\""
+        buildConfigField "String", "GRMS_SERVER", "\"${project.findProperty('grmsServer') ?: 'https://checkin-grms.com/api/'}\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -47,7 +47,7 @@ android {
                 signingConfig signingConfigs.release
             }
             // a debug build talks to the server of the developer machine (adb reverse tcp:8000 tcp:8000)
-            buildConfigField "String", "GRMS_SERVER", "\"http://localhost:8000/api/\""
+            buildConfigField "String", "GRMS_SERVER", "\"${project.findProperty('grmsServer') ?: 'http://localhost:8000/api/'}\""
         }
         release {
             minifyEnabled false

@@ -641,6 +641,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     static void getAllHomesDevices(RequestCallback callback) {
+        if (MyApp.ProjectHomes.isEmpty()) {
+            // the smart home account of the hotel has no home with the name of the hotel yet: the rooms work, there are no devices to read
+            Log.d("getDevices","no home for the project");
+            callback.onSuccess();
+            return;
+        }
         final int[] index = {0};
         getHomeDevices(index[0], new HomeBeanCallBack() {
             @Override

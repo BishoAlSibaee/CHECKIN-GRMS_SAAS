@@ -14,7 +14,7 @@ import { ApiService } from '../api.service';
         <p><b>{{ c.hotel.name }}</b> was added. These are shown only now: write them down and give them to the hotel.</p>
         <p>Project password: <code>{{ c.project_password }}</code></p>
         <p>Secret for tablets and control devices: <code>{{ c.enrollment_secret }}</code></p>
-        <p><a [routerLink]="['/hotels', c.hotel.id]">Open the hotel</a></p>
+        <p><a [routerLink]="['/hotels', c.hotel.id]">Open the hotel</a> to add its administrator (who logs in to the reception), link it with a PMS and set its accounts.</p>
       </div>
     } @else {
       <form class="form" (ngSubmit)="create()">

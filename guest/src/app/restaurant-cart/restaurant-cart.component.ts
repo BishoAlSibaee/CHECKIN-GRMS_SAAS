@@ -9,6 +9,7 @@ import { MessageDialogComponent } from '../message-dialog/message-dialog.compone
 import { RoomComponent } from '../room/room.component';
 import { LoadingDialogComponent } from '../loading-dialog/loading-dialog.component';
 import { ShareLinkComponent } from '../share-link/share-link.component';
+import { Texts } from '../Texts';
 
 @Component({
   selector: 'app-restaurant-cart',
@@ -28,6 +29,7 @@ export class RestaurantCartComponent {
   OrderItems:ORDER_ITEM[] = []
   HotelName = ""
   LOGO = AppComponent.LOGO
+  texts = new Texts()
 
   constructor
   (
@@ -51,6 +53,17 @@ export class RestaurantCartComponent {
   goBack() {
     this.location.back()
   }
+
+  lang(): string { return AppComponent.language }
+
+  t(key: string): string { return this.texts.getText(key, AppComponent.language) }
+
+  discountOf(item: ORDER_ITEM): number {
+    const i: any = item.Item
+    return Math.min(100, Math.max(0, Number(i.Discount != null && i.Discount != undefined ? i.Discount : i.descount) || 0))
+  }
+
+  unit(item: ORDER_ITEM): number { return AppComponent.unitPrice(item.Item) }
 
   getItemTotal(item:ORDER_ITEM) {
     return Math.round(item.Quantity * AppComponent.unitPrice(item.Item) * 100) / 100

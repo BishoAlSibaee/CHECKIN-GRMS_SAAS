@@ -1,17 +1,7 @@
 <div class="container">
 
-  <div class="serviceIconsBody">
-    <img src="./cleanup_on.png" class="serviceIconCleanup" *ngIf="cleanupVisible">
-    <img src="./laundry_on.png" class="serviceIconLaundry" *ngIf="laundryVisible">
-    <img src="/dnd_on.png" class="serviceIconDND" *ngIf="dndVisible">
-    <img src="/checkout_on.png" class="serviceIconCheckout" *ngIf="checkoutVisible">
-    <img src="/roomservice_on.png" class="serviceIconRoomService" *ngIf="roomServiceVisible">
-    <img src="/sos_on.png" class="serviceIconSOS" *ngIf="sosVisible">
-    <img src="/restaurant_on.png" class="serviceIconRestaurant" *ngIf="restaurantVisibleIcon">
-    <div class="serviceIconCleanup"></div>
-  </div>
 
-  <mat-tab-group class="actionsBody" [color]="tabColor" (selectedTabChange)="tabSelectChanged($event)">
+  <mat-tab-group class="actionsBody" [class.hdr-off]="section !== 'room'" [color]="tabColor" (selectedTabChange)="tabSelectChanged($event)">
     <!-- lock tab  -->
     <mat-tab *ngIf="LockVisible">
       <ng-template mat-tab-label>
@@ -19,16 +9,13 @@
         <span class="tabText">{{getDoor()}}</span>
       </ng-template>
 
-      <div class="sectionsBody" *ngIf="LockVisible">
-        <div id="lock_bg" class="lockbg" *ngIf="lockBgHidden">
-          <div class="lockImageBack">
-            <img class="lockImage" id="lock_image" src='{{ "./" + LockImage + ".png" }}' (click)="openDoor()">
-          </div>
-        </div>
+      <div class="ctl ctl-lock" *ngIf="lockBgHidden">
+        <h2 class="ctl-title">{{getDoor()}}</h2>
+        <button class="lock-btn" [class.busy]="lockState === 'unlocking'" [class.open]="lockState === 'unlocked'" (click)="openDoor()">
+          <span class="lock-ring"><span class="ms fill">{{ lockState === 'unlocked' ? 'lock_open' : 'lock' }}</span></span>
+        </button>
+        <p class="lock-text" [class.ok]="lockState === 'unlocked'">{{ lockState === 'unlocking' ? t('lkUnlocking') : (lockState === 'unlocked' ? t('lkOpen') : t('lkTap')) }}</p>
       </div>
-      <P class="lockText" id="lock_text" *ngIf="LockVisible">
-        Lock
-      </P>
     </mat-tab>
 
     <!-- garage tab  -->
@@ -37,67 +24,60 @@
         <mat-icon class="tabIcon">garage</mat-icon>
         <span class="tabText">{{getTranslate("parking")}}</span>
       </ng-template>
-      <ul style="list-style-type: none;" *ngIf="ParkingVisible">
-        <li *ngFor="let p of parkings, let i = index;">
-          <div class="sectionsBody" *ngIf="ParkingVisible">
-            <div id="parking_bg_{{i}}" class="lockbg">
-              <div class="lockImageBack">
-                <img class="lockImage" id="parking_image_{{i}}" src='{{ "assets/images/" + ParkingImage + ".png" }}' (click)="openBarrier(i)">
-              </div>
-            </div>
-          </div>
-          <P class="lockText" id="lock_text_{{i}}" *ngIf="ParkingVisible">
-            Parking {{p.number}}
-          </P>
-        </li>
-      </ul>
+      <div class="ctl ctl-lock" *ngFor="let p of parkings; let i = index">
+        <h2 class="ctl-title">{{getTranslate("parking")}} {{p.number}}</h2>
+        <button class="lock-btn" [class.busy]="parkingState[i] === 'opening'" [class.open]="parkingState[i] === 'open'" (click)="openBarrier(i)">
+          <span class="lock-ring"><span class="ms fill">{{ parkingState[i] === 'open' ? 'garage_door' : 'garage' }}</span></span>
+        </button>
+        <p class="lock-text" [class.ok]="parkingState[i] === 'open'">{{ parkingState[i] === 'opening' ? t('pkOpening') : (parkingState[i] === 'open' ? t('pkOpen') : t('pkTap')) }}</p>
+      </div>
     </mat-tab>
 
-    <!-- services tab -->
-    <mat-tab label="{{getServices()}}">
+    <!-- services tab: it is reached by the bottom navigation, so its label is hidden in the header -->
+    <mat-tab label="{{getServices()}}" labelClass="nav-hidden">
       <ng-template mat-tab-label>
         <mat-icon class="tabIcon">support_agent</mat-icon>
         <span class="tabText">{{getServices()}}</span>
       </ng-template>
-      <div class="sectionsBody">
-        <div class="serviceSwitch">
-          <div class="serviceSwitchRow">
-            <button [id]="'ServiceB1'+ROOM.RoomNumber" class="ServiceCleanup"
-              [ngStyle]="{'background-image':ButtonStatus}" (click)="cleanupClick(CleanupRef,CleanupValue)">
-              <mat-icon style="width: 100%;">cleaning_services</mat-icon>
-              <span>{{getCleanup()}}</span>
-            </button>
-            <div style="width: 20px; height: 70px;"></div>
-            <button [id]="'ServiceB2'+ROOM.RoomNumber" class="ServiceLaundry"
-              [ngStyle]="{'background-image':ButtonStatus}" (click)="laundryClick(LaundryRef,LaundryValue)">
-              <mat-icon style="width: 100%;">local_laundry_service</mat-icon>
-              <span>{{getLaundry()}}</span>
-            </button>
-            <div style="width: 20px; height: 70px;"></div>
-            <button [id]="'ServiceB3'+ROOM.RoomNumber" class="ServiceDND" [ngStyle]="{'background-image':ButtonStatus}"
-              (click)="dndClick(DNDRef,DNDValue)">
-              <mat-icon style="width: 100%;">block</mat-icon>
-              <span>{{getDnd()}}</span>
-            </button>
+      <div class="svc">
+        <div class="svc-head">
+          <div>
+            <h2 class="svc-title">{{t('svcTitle')}}</h2>
+            <p class="svc-sub">{{t('svcSub')}}</p>
           </div>
-          <div class="serviceSwitchRow">
-            <button [id]="'ServiceB4'+ROOM.RoomNumber" class="ServiceCheckout"
-              [ngStyle]="{'background-image':ButtonStatus}" (click)="checkoutClick(CheckoutRef,CheckoutValue)">
-              <mat-icon style="width: 100%;">directions_walk</mat-icon>
-              <span>{{getCheckout()}}</span>
-            </button>
-            <div style="width: 20px; height: 70px;"></div>
-            <button [id]="'ServiceB5'+ROOM.RoomNumber" class="ServiceRoomService"
-              [ngStyle]="{'background-image':ButtonStatus}" (click)="roomServiceClick(RoomServiceRef,RoomServiceValue)">
-              <mat-icon style="width: 100%;">room_preferences</mat-icon>
-              <span>{{getRoomService()}}</span></button>
-            <div style="width: 20px; height: 70px;"></div>
-            <button [id]="'ServiceB6'+ROOM.RoomNumber" class="ServiceSOS" [ngStyle]="{'background-image':ButtonStatus}"
-              (click)="sosClick(SOSRef,SOSValue)">
-              <mat-icon style="width: 100%;">sos</mat-icon>
-              <span>{{getSOS()}}</span>
-            </button>
-          </div>
+          <span class="svc-count" *ngIf="activeServices() > 0"><i></i>{{activeServices()}} {{t('svcActiveCount')}}</span>
+        </div>
+        <div class="svc-grid">
+          <button [id]="'ServiceB1'+ROOM.RoomNumber" class="svc-card" [class.on]="cleanupVisible" (click)="cleanupClick(CleanupRef,CleanupValue)">
+            <span class="svc-ico"><mat-icon>cleaning_services</mat-icon></span>
+            <span class="svc-name">{{getCleanup()}}</span>
+            <span class="svc-state">{{ cleanupVisible ? t('svcRequested') : t('svcTap') }}</span>
+          </button>
+          <button [id]="'ServiceB2'+ROOM.RoomNumber" class="svc-card" [class.on]="laundryVisible" (click)="laundryClick(LaundryRef,LaundryValue)">
+            <span class="svc-ico"><mat-icon>local_laundry_service</mat-icon></span>
+            <span class="svc-name">{{getLaundry()}}</span>
+            <span class="svc-state">{{ laundryVisible ? t('svcRequested') : t('svcTap') }}</span>
+          </button>
+          <button [id]="'ServiceB3'+ROOM.RoomNumber" class="svc-card" [class.on]="dndVisible" (click)="dndClick(DNDRef,DNDValue)">
+            <span class="svc-ico"><mat-icon>do_not_disturb_on</mat-icon></span>
+            <span class="svc-name">{{getDnd()}}</span>
+            <span class="svc-state">{{ dndVisible ? t('svcActive') : t('svcTap') }}</span>
+          </button>
+          <button [id]="'ServiceB4'+ROOM.RoomNumber" class="svc-card" [class.on]="checkoutVisible" (click)="checkoutClick(CheckoutRef,CheckoutValue)">
+            <span class="svc-ico"><mat-icon>directions_walk</mat-icon></span>
+            <span class="svc-name">{{getCheckout()}}</span>
+            <span class="svc-state">{{ checkoutVisible ? t('svcRequested') : t('svcTap') }}</span>
+          </button>
+          <button [id]="'ServiceB5'+ROOM.RoomNumber" class="svc-card" [class.on]="roomServiceVisible" (click)="roomServiceClick(RoomServiceRef,RoomServiceValue)">
+            <span class="svc-ico"><mat-icon>room_service</mat-icon></span>
+            <span class="svc-name">{{getRoomService()}}</span>
+            <span class="svc-state">{{ roomServiceVisible ? t('svcRequested') : t('svcTap') }}</span>
+          </button>
+          <button [id]="'ServiceB6'+ROOM.RoomNumber" class="svc-card svc-sos" [class.on]="sosVisible" (click)="sosClick(SOSRef,SOSValue)">
+            <span class="svc-ico"><mat-icon>sos</mat-icon></span>
+            <span class="svc-name">{{getSOS()}}</span>
+            <span class="svc-state">{{ sosVisible ? t('svcRequested') : t('svcTap') }}</span>
+          </button>
         </div>
       </div>
     </mat-tab>
@@ -108,108 +88,15 @@
         <mat-icon class="tabIcon">wb_incandescent</mat-icon>
         <span class="tabText">{{getLights()}}</span>
       </ng-template>
-      <div class="lightsBody">
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch1.visible">
-            <input id="s1b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch1.Button1.name}}" *ngIf="Switch1.Button1.visible" (click)="Switch1.Button1.clicked(S1B1)">
-            <input id="s1b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch1.Button2.name}}" *ngIf="Switch1.Button2.visible" (click)="Switch1.Button2.clicked(S1B2)">
-            <input id="s1b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch1.Button3.name}}" *ngIf="Switch1.Button3.visible" (click)="Switch1.Button3.clicked(S1B3)">
-            <input id="s1b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch1.Button4.name}}" *ngIf="Switch1.Button4.visible" (click)="Switch1.Button4.clicked(S1B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch2.visible">
-            <input id="s2b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch2.Button1.name}}" *ngIf="Switch2.Button1.visible" (click)="Switch2.Button1.clicked(S2B1)">
-            <input id="s2b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch2.Button2.name}}" *ngIf="Switch2.Button2.visible" (click)="Switch2.Button2.clicked(S2B2)">
-            <input id="s2b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch2.Button3.name}}" *ngIf="Switch2.Button3.visible" (click)="Switch2.Button3.clicked(S2B3)">
-            <input id="s2b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch2.Button4.name}}" *ngIf="Switch2.Button4.visible" (click)="Switch2.Button4.clicked(S2B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch3.visible">
-            <input id="s3b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch3.Button1.name}}" *ngIf="Switch3.Button1.visible" (click)="Switch3.Button1.clicked(S3B1)">
-            <input id="s3b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch3.Button2.name}}" *ngIf="Switch3.Button2.visible" (click)="Switch3.Button2.clicked(S3B2)">
-            <input id="s3b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch3.Button3.name}}" *ngIf="Switch3.Button3.visible" (click)="Switch3.Button3.clicked(S3B3)">
-            <input id="s3b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch3.Button4.name}}" *ngIf="Switch3.Button4.visible" (click)="Switch3.Button4.clicked(S3B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch4.visible">
-            <input id="s4b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch4.Button1.name}}" *ngIf="Switch4.Button1.visible" (click)="Switch4.Button1.clicked(S4B1)">
-            <input id="s4b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch4.Button2.name}}" *ngIf="Switch4.Button2.visible" (click)="Switch4.Button2.clicked(S4B2)">
-            <input id="s4b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch4.Button3.name}}" *ngIf="Switch4.Button3.visible" (click)="Switch4.Button3.clicked(S4B3)">
-            <input id="s4b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch4.Button4.name}}" *ngIf="Switch4.Button4.visible" (click)="Switch4.Button4.clicked(S4B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch5.visible">
-            <input id="s5b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch5.Button1.name}}" *ngIf="Switch5.Button1.visible" (click)="Switch5.Button1.clicked(S5B1)">
-            <input id="s5b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch5.Button2.name}}" *ngIf="Switch5.Button2.visible" (click)="Switch5.Button2.clicked(S5B2)">
-            <input id="s5b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch5.Button3.name}}" *ngIf="Switch5.Button3.visible" (click)="Switch5.Button3.clicked(S5B3)">
-            <input id="s5b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch5.Button4.name}}" *ngIf="Switch5.Button4.visible" (click)="Switch5.Button4.clicked(S5B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch6.visible">
-            <input id="s6b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch6.Button1.name}}" *ngIf="Switch6.Button1.visible" (click)="Switch6.Button1.clicked(S6B1)">
-            <input id="s6b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch6.Button2.name}}" *ngIf="Switch6.Button2.visible" (click)="Switch6.Button2.clicked(S6B2)">
-            <input id="s6b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch6.Button3.name}}" *ngIf="Switch6.Button3.visible" (click)="Switch6.Button3.clicked(S6B3)">
-            <input id="s6b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch6.Button4.name}}" *ngIf="Switch6.Button4.visible" (click)="Switch6.Button4.clicked(S6B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch7.visible">
-            <input id="s7b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch7.Button1.name}}" *ngIf="Switch7.Button1.visible" (click)="Switch7.Button1.clicked(S7B1)">
-            <input id="s7b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch7.Button2.name}}" *ngIf="Switch7.Button2.visible" (click)="Switch7.Button2.clicked(S7B2)">
-            <input id="s7b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch7.Button3.name}}" *ngIf="Switch7.Button3.visible" (click)="Switch7.Button3.clicked(S7B3)">
-            <input id="s7b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch7.Button4.name}}" *ngIf="Switch7.Button4.visible" (click)="Switch7.Button4.clicked(S7B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="Switch8.visible">
-            <input id="s8b1" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch8.Button1.name}}" *ngIf="Switch8.Button1.visible" (click)="Switch8.Button1.clicked(S8B1)">
-            <input id="s8b2" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch8.Button2.name}}" *ngIf="Switch8.Button2.visible" (click)="Switch8.Button2.clicked(S8B2)">
-            <input id="s8b3" class="Button3" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch8.Button3.name}}" *ngIf="Switch8.Button3.visible" (click)="Switch8.Button3.clicked(S8B3)">
-            <input id="s8b4" class="Button4" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{Switch8.Button4.name}}" *ngIf="Switch8.Button4.visible" (click)="Switch8.Button4.clicked(S8B4)">
-          </div>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="serviceLight.visible">
-            <input id="serviceLight3" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="{{serviceLight.Button3.name}}" *ngIf="serviceLight.Button3.visible" (click)="serviceLight.Button3.clicked(ServiceLightRe)">
-          </div>
+      <div class="ctl">
+        <h2 class="ctl-title">{{getLights()}}</h2>
+        <div class="lt-grid">
+          <button class="lt-card" *ngFor="let l of lights(); trackBy: trackId" [class.on]="l.on" (click)="l.click()">
+            <span class="lt-ico"><span class="ms" [class.fill]="l.on">lightbulb</span></span>
+            <span class="lt-name">{{l.name}}</span>
+            <span class="lt-state">{{ l.on ? t('stOn') : t('stOff') }}</span>
+            <span class="lt-switch"><i></i></span>
+          </button>
         </div>
       </div>
     </mat-tab>
@@ -220,17 +107,13 @@
         <mat-icon class="tabIcon">format_align_justify</mat-icon>
         <span class="tabText">{{getShutter()}}</span>
       </ng-template>
-      <div class="lightsBody">
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch" *ngIf="SwitchShutter.visible">
-            <input id="shOn" class="Button1" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="Open" *ngIf="SwitchShutter.Button1.visible"
-              (click)="SwitchShutter.Button1.clicked(ShOn)">
-            <input id="shOff" class="Button2" [ngStyle]="{'background-image':ButtonStatus}" type="button"
-              value="Close" *ngIf="SwitchShutter.Button2.visible"
-              (click)="SwitchShutter.Button2.clicked(ShOff)"
-              >
-          </div>
+      <div class="ctl">
+        <h2 class="ctl-title">{{getShutter()}}</h2>
+        <div class="cr-grid two">
+          <button class="cr-btn" *ngFor="let s of shutters(); trackBy: trackId" (click)="s.click()">
+            <span class="ms">{{ s.id === 'shOn' ? 'keyboard_double_arrow_up' : 'keyboard_double_arrow_down' }}</span>
+            <span>{{s.name}}</span>
+          </button>
         </div>
       </div>
     </mat-tab>
@@ -241,27 +124,13 @@
         <mat-icon class="tabIcon">curtains</mat-icon>
         <span class="tabText">{{getCurtain()}}</span>
       </ng-template>
-
-      <div
-        style="width: 100%; justify-content: center; align-items: center; display: block; margin-top: 20px; text-align: center;">
-        <div style="width: 100%; display: flex; justify-content: center;">
-          <div class="Switch">
-            <!-- <input id="curtainOpen" class="Button2" [ngStyle]="{'background-image':ButtonStatus}"  type="button" value="Open" (click)="openCurtain()"> -->
-            <button id="curtainOpen" class="Button2" [ngStyle]="{'background-image':ButtonStatus}"
-              (click)="openCurtain()"><mat-icon
-                style="width: 100%;">settings_ethernet</mat-icon><span>Open</span></button>
-            <!-- <input id="curtainClose" class="Button3" [ngStyle]="{'background-image':ButtonStatus}"  type="button" value="Close" (click)="closeCurtain()"> -->
-            <button id="curtainClose" class="Button3" [ngStyle]="{'background-image':ButtonStatus}"
-              (click)="closeCurtain()"><mat-icon
-                style="width: 100%;">compare_arrows</mat-icon><span>Close</span></button>
-            <!-- <input id="curtainStop" class="Button1" [ngStyle]="{'background-image':ButtonStatus}"  type="button" value="Stop" (click)="stopCurtain()"> -->
-            <button id="curtainStop" class="Button1" [ngStyle]="{'background-image':ButtonStatus}"
-              (click)="stopCurtain()"><mat-icon style="width: 100%;">pause</mat-icon><span>Stop</span></button>
-            <!-- <input id="curtainContinue" class="Button4" [ngStyle]="{'background-image':ButtonStatus}"  type="button" value="Continue" (click)="continueCurtain()"> -->
-            <button id="curtainContinue" class="Button4" [ngStyle]="{'background-image':ButtonStatus}"
-              (click)="continueCurtain()"><mat-icon
-                style="width: 100%;">play_arrow</mat-icon><span>Continue</span></button>
-          </div>
+      <div class="ctl">
+        <h2 class="ctl-title">{{getCurtain()}}</h2>
+        <div class="cr-grid">
+          <button class="cr-btn" [class.on]="curtainState === 'open'" (click)="openCurtain()"><span class="ms">keyboard_double_arrow_up</span><span>{{t('crOpen')}}</span></button>
+          <button class="cr-btn" [class.on]="curtainState === 'close'" (click)="closeCurtain()"><span class="ms">keyboard_double_arrow_down</span><span>{{t('crClose')}}</span></button>
+          <button class="cr-btn" [class.on]="curtainState === 'stop'" (click)="stopCurtain()"><span class="ms">pause</span><span>{{t('crStop')}}</span></button>
+          <button class="cr-btn" [class.on]="curtainState === 'continue'" (click)="continueCurtain()"><span class="ms">play_arrow</span><span>{{t('crContinue')}}</span></button>
         </div>
       </div>
     </mat-tab>
@@ -273,42 +142,50 @@
         <span class="tabText">{{getAc()}}</span>
       </ng-template>
 
-      <div class="sectionsBody" *ngIf="acVisible">
-        <div class="AC">
-          <img id="acPower" class="acPowerBtn" src={{PowerACStatus}} type="button" value="Power" *ngIf="ACPowerVisible"
-            (click)="acPowerClick()">
-          <p style="position: absolute; top:70px; left:10px; color: white; font-size:xx-small;" *ngIf="ACOffOrOn">
-            Current Temp</p>
-          <p style="position: absolute; top:90px; left:30px; color: white; font-size:large; font-weight: bolder;"
-            *ngIf="ACOffOrOn">{{ACCurrentTempValue}}</p>
-          <div class="tempDiv" *ngIf="ACOffOrOn">
-            <input class="acDown" [ngStyle]="{'background-image':ButtonStatus}" type="button" value="-"
-              *ngIf="ACPowerVisible" (click)="acDown()">
-            <p style="position: absolute; top:20px; left:55px; color: white; font-size:xx-small;">Set Temp</p>
-            <h1 class="tempText">{{SetTemp}}</h1>
-            <input class="acUp" [ngStyle]="{'background-image':ButtonStatus}" type="button" value="+"
-              *ngIf="ACPowerVisible" (click)="acUp()">
+      <div class="ac" *ngIf="acVisible">
+        <div class="ac-top">
+          <div>
+            <span class="ac-badge" [class.on]="ACOffOrOn"><i></i>{{ ACOffOrOn ? t('acIsOn') : t('acIsOff') }}</span>
+            <h2 class="ac-title">{{t('acTitle')}}</h2>
           </div>
-          <img *ngIf="ACOffOrOn" id="fanImage" class="acFanBtn" src={{FanACStatus}} (click)="acFanClick()">
-          <p *ngIf="ACOffOrOn" class="acFanBtnText" (click)="acFanClick()">{{ACFanValue}}</p>
+          <button class="ac-power" *ngIf="ACPowerVisible" [class.on]="ACOffOrOn" (click)="acPowerClick()" [attr.aria-label]="t('acPower')"><span class="ms">power_settings_new</span></button>
         </div>
+
+        <div class="ac-dial" [class.off]="!ACOffOrOn">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <path class="ac-track" [attr.d]="acArc(225, 495)"></path>
+            <path class="ac-active" *ngIf="ACOffOrOn" [attr.d]="acArc(225, 225 + 270 * acPercent() + 0.01)"></path>
+          </svg>
+          <div class="ac-center">
+            <span class="ac-cap">{{t('acTarget')}}</span>
+            <b class="ac-temp">{{SetTemp}}<sup>°C</sup></b>
+          </div>
+          <button class="ac-pm minus" *ngIf="ACOffOrOn && ACPowerVisible" (click)="acDown()" aria-label="-"><span class="ms">remove</span></button>
+          <button class="ac-pm plus" *ngIf="ACOffOrOn && ACPowerVisible" (click)="acUp()" aria-label="+"><span class="ms">add</span></button>
+        </div>
+
+        <div class="ac-stats">
+          <div><small>{{t('acAmbient')}}</small><b>{{ACCurrentTempValue}}°C</b></div>
+          <div *ngIf="ACOffOrOn"><small>{{t('acFan')}}</small><b>{{ACFanValue}}</b></div>
+        </div>
+        <button class="ac-fan" *ngIf="ACOffOrOn" (click)="acFanClick()"><span class="ms">mode_fan</span><span>{{t('acFan')}}: {{ACFanValue}}</span></button>
       </div>
     </mat-tab>
 
-    <!-- restaurant tab  -->
-    <mat-tab label="{{getRestaurants()}}" *ngIf="restaurantVisible">
+    <!-- restaurant tab: reached by the bottom navigation -->
+    <mat-tab label="{{getRestaurants()}}" *ngIf="restaurantVisible" labelClass="nav-hidden">
       <ng-template mat-tab-label>
         <mat-icon class="tabIcon">restaurant</mat-icon>
         <span class="tabText">{{getRestaurants()}}</span>
       </ng-template>
 
-      <div class="sectionsBody" *ngFor="let rest of Restaurants">
-        <div style="width: 300px; height: 200px; text-align: center; position: relative; background-color: #001e3d; align-items: center; border-radius: 10px; padding: 5px; box-sizing: border-box;"
-          (click)="goToRestaurant(rest)">
-          <img src="{{rest.photo}}" style="width: 100%; display: block; height: 150px;">
-          <p style="width: 100%; display: block; font-size: larger; font-weight: bolder; color:white; padding-top: 10px;">
-            {{rest.Name}}</p>
-        </div>
+      <div class="rest-list">
+        <button class="rest-card" *ngFor="let rest of Restaurants" (click)="goToRestaurant(rest)">
+          <img class="rest-photo" [src]="rest.photo" alt="" (error)="$any($event.target).style.display = 'none'" />
+          <span class="rest-shade"></span>
+          <span class="rest-name">{{rest.Name}}</span>
+          <span class="ms rest-go">arrow_forward</span>
+        </button>
       </div>
     </mat-tab>
   </mat-tab-group>
@@ -319,7 +196,4 @@
       (click)="setLanguage()"></button>
   </div>
 
-  <button class="assistantFab" *ngIf="assistantActive()" (click)="openAssistant()" aria-label="Assistant">
-    <mat-icon>smart_toy</mat-icon>
-  </button>
 </div>

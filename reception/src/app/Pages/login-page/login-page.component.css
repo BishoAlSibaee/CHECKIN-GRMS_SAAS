@@ -1,77 +1,166 @@
-/* Full-width inputs */
-input[type="text"],
-input[type="password"] {
+/* The sign in page: the photo of the hotel on one side, the form on the other. The colours are the ones of the reception (navy #0b2a4a, teal #006972). */
+:host { display: block; }
+
+.lg-root {
+  display: flex;
+  min-height: 100vh;
   width: 100%;
-  padding: 12px 20px;
-  margin: 8px 0;
-  display: inline-block;
-  border: 2px solid #ccc;
-  box-sizing: border-box;
-  border-radius: 20px;
-  outline: none;
+  background: #ffffff;
+  color: #0b1c30;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
 }
 
-.mainLogo {
-  display: block;
-  width: 25%;
-  margin: 10px auto;
-  border-radius: 20px;
-  box-shadow: 4px 4px rgba(255, 255, 255, 0.973);
+/* ---- photo side ---- */
+.lg-hero {
+  position: relative;
+  flex: 0 0 55%;
+  overflow: hidden;
+  background: #0b2a4a;
 }
-
-/* Set a style for all buttons */
-button {
-  padding: 10px 15px;
-  margin: 30px 0;
-  width: 100%;
-  background-color: inherit;
-  border: solid white 2px;
-  border-radius: 20px;
-  font-weight: bold;
-  color: white;
-  transition: all 0.5s ease-in-out;
+.lg-hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
 }
-
-
-/* Add a hover effect for buttons */
-button:hover {
-  color: #0e223b;
-  background-color: white;
+.lg-hero-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(11, 42, 74, 0.95) 0%, rgba(11, 42, 74, 0.55) 45%, rgba(11, 42, 74, 0.3) 100%);
 }
-
-/* Center the avatar image inside this container */
-.imgcontainer {
-  text-align: center;
-  margin: 24px 0 12px 0;
-}
-
-/* Avatar image */
-img.avatar {
-  width: 40%;
-  border-radius: 50%;
-}
-
-/* Add padding to containers */
-.containerr {
-  padding: 30px;
-  width: 60%;
-  border-radius: 20xp;
-  border: 3px solid white;
-  transition: all 0.5s ease-in-out;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 10%;
-  background-color: #0e223b;
-}
-
-.BackImage {
-  opacity: 0.2;
+.lg-hero-text {
   position: absolute;
-  top: 0px;
-  left: 0px;
-  width: 100%;
-  height: 100%;
+  inset-inline: 0; bottom: 0;
+  padding: 48px;
+  max-width: 560px;
+  text-align: start;
 }
-.loginLayout {
-  text-align: center;
+.lg-tagline { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+.lg-tagline-sub { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.8); }
+
+/* ---- form side ---- */
+.lg-panel {
+  position: relative;
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  background: #ffffff;
+}
+
+.lg-lang {
+  align-self: flex-end;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 8px;
+  background: #eff4ff;
+}
+.lg-lang-btn {
+  min-height: 44px; min-width: 56px;
+  padding: 0 16px;
+  border: 0; border-radius: 6px;
+  background: transparent;
+  color: #43474e;
+  font: 500 12px/14px 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.lg-lang-btn:hover { color: #0b2a4a; }
+.lg-lang-btn.on { background: #ffffff; color: #0b2a4a; box-shadow: 0 1px 2px rgba(11, 28, 48, 0.12); }
+
+.lg-form-wrap {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: 32px 0;
+  text-align: start;
+}
+
+.lg-logo { display: block; width: 180px; height: auto; border-radius: 10px; margin-bottom: 32px; }
+
+.lg-title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; color: #0b2a4a; }
+.lg-sub { margin: 4px 0 24px; font-size: 13px; line-height: 18px; color: #43474e; }
+
+.lg-form { display: flex; flex-direction: column; gap: 16px; }
+.lg-field { display: flex; flex-direction: column; gap: 6px; }
+.lg-field label { font-size: 14px; line-height: 20px; font-weight: 600; color: #0b1c30; }
+
+.lg-input { position: relative; display: flex; align-items: center; }
+.lg-input input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding-block: 0;
+  padding-inline: 40px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #eff4ff;
+  color: #0b1c30;
+  font: 400 14px/20px 'Inter', system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow .15s, background .15s, border-color .15s;
+}
+.lg-input input.lg-pass { padding-inline: 12px 48px; }
+.lg-input input::placeholder { color: rgba(67, 71, 78, 0.6); }
+.lg-input input:focus { background: #ffffff; border-color: #006972; box-shadow: 0 0 0 2px rgba(0, 105, 114, 0.35); }
+
+.lg-ico { position: absolute; inset-inline-start: 12px; width: 20px; height: 20px; fill: #43474e; pointer-events: none; }
+
+.lg-eye {
+  position: absolute; inset-inline-end: 0;
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 6px; background: transparent; cursor: pointer;
+}
+.lg-eye svg { width: 20px; height: 20px; fill: #43474e; }
+.lg-eye:hover svg { fill: #0b2a4a; }
+.lg-eye:focus-visible { outline: 2px solid #006972; }
+
+.lg-submit {
+  margin-top: 8px;
+  width: 100%; height: 48px;
+  border: 0; border-radius: 6px;
+  background: #0b2a4a; color: #ffffff;
+  font: 600 14px/20px 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .15s;
+}
+.lg-submit:hover:not(:disabled) { background: #00152d; }
+.lg-submit:focus-visible { outline: 2px solid #006972; outline-offset: 2px; }
+.lg-submit:disabled { background: rgba(11, 42, 74, 0.9); cursor: progress; }
+
+.lg-loading { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.lg-spin {
+  width: 16px; height: 16px; box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: #ffffff; border-radius: 50%;
+  animation: lg-rot .8s linear infinite;
+}
+@keyframes lg-rot { to { transform: rotate(360deg); } }
+
+.lg-error {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 16px; padding: 10px 12px;
+  border-radius: 6px; background: #ffdad6; color: #93000a;
+  font-size: 12px; line-height: 16px; font-weight: 500;
+}
+.lg-error svg { flex: 0 0 18px; width: 18px; height: 18px; fill: currentColor; }
+
+.lg-footer {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 11px; line-height: 14px; letter-spacing: 0.02em; font-weight: 500; color: #43474e;
+}
+.lg-footer img { width: 14px; height: 14px; }
+.lg-reg { font-size: 13px; }
+
+/* ---- smaller screens: the photo becomes a band above the form ---- */
+@media (max-width: 1023px) {
+  .lg-root { flex-direction: column; }
+  .lg-hero { flex: 0 0 auto; min-height: 220px; }
+  .lg-hero-text { padding: 24px; }
+  .lg-tagline { font-size: 20px; line-height: 28px; }
+  .lg-panel { padding: 24px; flex: 1 1 auto; }
+}
+@media (max-width: 480px) {
+  .lg-hero { min-height: 160px; }
+  .lg-hero-text .lg-tagline-sub { display: none; }
 }

@@ -74,14 +74,7 @@ export class RestaurantComponent {
   }
 
   goBack() {
-    console.log("go back: "+this.menuesVisible+" "+this.itemsVisible)
-    if (this.menuesVisible) {
-      this.location.back()
-    }
-    else {
-      this.itemsVisible = false
-      this.menuesVisible = true
-    }
+    this.location.back()
   }
 
   getRestaurantMenues() {
@@ -100,6 +93,7 @@ export class RestaurantComponent {
             let xx = JSON.stringify(y.menues)
             let yy = JSON.parse(xx)
             this.Menues = yy
+            if (this.Menues.length > 0) { this.goToMenuItems(this.Menues[0]) }
           }
           console.log(this.Menues)
         }
@@ -127,6 +121,7 @@ export class RestaurantComponent {
             let xx = JSON.stringify(y.menues)
             let yy = JSON.parse(xx)
             this.Menues = yy
+            if (this.Menues.length > 0) { this.goToMenuItems(this.Menues[0]) }
           }
           console.log(this.Menues)
         }
@@ -247,6 +242,25 @@ export class RestaurantComponent {
 
       }
     })
+  }
+
+  lang(): string { return AppComponent.language }
+
+  t(key: string): string { return this.texts.getText(key, AppComponent.language) }
+
+  unitPrice(item: any): number { return AppComponent.unitPrice(item) }
+
+  // the discount of an item in percent (0 when there is none)
+  discount(item: any): number {
+    return Math.min(100, Math.max(0, Number(item.Discount != null && item.Discount != undefined ? item.Discount : item.descount) || 0))
+  }
+
+  listPrice(item: any): number { return Number(item.Price != null && item.Price != undefined ? item.Price : item.price) }
+
+  cartTotal(): number {
+    let total = 0
+    AppComponent.ORDER_ITEMS.forEach(i => { total += i.Quantity * AppComponent.unitPrice(i.Item) })
+    return Math.round(total * 100) / 100
   }
 
   goToCart() {

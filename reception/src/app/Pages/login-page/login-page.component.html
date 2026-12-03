@@ -1,26 +1,65 @@
-<img src="./assets/image/room.jpg" class="BackImage" />
-<div style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0.8; background-color: #001e3da6;">
+<div class="lg-root" [attr.dir]="isRtl() ? 'rtl' : 'ltr'">
 
-      <div id="mainContainer" class="containerr" [hidden]="hidden" [ngStyle]="{'background-color':LightColor}">
-        <img src="./assets/image/web_intro_logo.png" class="mainLogo">
+  <!-- the photo of the hotel and a short line -->
+  <section class="lg-hero" aria-hidden="true">
+    <img [src]="background" class="lg-hero-img" alt="" />
+    <div class="lg-hero-shade"></div>
+    <div class="lg-hero-text">
+      <p class="lg-tagline">{{ t('tagline') }}</p>
+      <p class="lg-tagline-sub">{{ t('taglineSub') }}</p>
+    </div>
+  </section>
 
-        <div id="loginLayout">
-          <label for="uname" style="color: white; font-family: serif; text-align: center;"><b>Job Number</b></label>
-          <input style="font-size:medium; font-weight: bold;" [ngStyle]="{'color': DarkColor }" type="text" placeholder="Enter JobNumber" name="uname"(keyup)="onKey($event)" required="" class="form-control-plaintext" id="staticEmail"><br><br>
+  <!-- the sign in form -->
+  <section class="lg-panel">
+    <div class="lg-lang" role="group" aria-label="Language">
+      <button type="button" class="lg-lang-btn" [class.on]="!isRtl()" (click)="setLang(1)">EN</button>
+      <button type="button" class="lg-lang-btn" [class.on]="isRtl()" (click)="setLang(2)">العربية</button>
+    </div>
 
-          <label style="color: white; font-family: serif; text-align: center; margin-top: 20px;" for="psw"><b>Password</b></label>
-          <input style="font-size:medium; font-weight: bold;" [ngStyle]="{'color': DarkColor }" type="password" placeholder="Enter Password" (keyup)="onKey0($event)"name="psw" required="" class="form-control-plaintext" [(ngModel)]="pass" >
-          <br>
-          <button (click)="logIn()" type="button" style="font-family: serif;">LOGIN</button><br>
+    <div class="lg-form-wrap">
+      <img src="./assets/image/web_intro_logo.png" class="lg-logo" alt="Checkin GRMS" />
+
+      <h1 class="lg-title">{{ t('welcome') }}</h1>
+      <p class="lg-sub">{{ t('sub') }}</p>
+
+      <form class="lg-form" (ngSubmit)="logIn()" novalidate>
+        <div class="lg-field">
+          <label for="lg-user">{{ t('jobNumber') }}</label>
+          <div class="lg-input">
+            <svg class="lg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-5V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-9-3h2v5h-2V4zm-1 8.5a2 2 0 1 1 4 0 2 2 0 0 1-4 0zM16 19H8v-.7c0-1.3 2.7-2 4-2s4 .7 4 2V19z"/></svg>
+            <input id="lg-user" name="user" type="text" inputmode="numeric" autocomplete="username"
+                   [placeholder]="t('jobPlaceholder')" [(ngModel)]="user" (ngModelChange)="errorMsg = ''" />
+          </div>
         </div>
 
-      </div>
+        <div class="lg-field">
+          <label for="lg-pass">{{ t('password') }}</label>
+          <div class="lg-input">
+            <input id="lg-pass" name="pass" [type]="showPass ? 'text' : 'password'" autocomplete="current-password"
+                   class="lg-pass" placeholder="••••••••" [(ngModel)]="pass" (ngModelChange)="errorMsg = ''" />
+            <button type="button" class="lg-eye" (click)="showPass = !showPass" [attr.aria-label]="showPass ? t('hide') : t('show')">
+              <svg *ngIf="!showPass" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C7 5 2.7 8.1 1 12.5 2.7 16.9 7 20 12 20s9.3-3.1 11-7.5C21.3 8.1 17 5 12 5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              <svg *ngIf="showPass" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 0 1 5 5c0 .6-.1 1.1-.3 1.6l2.9 2.9A11.8 11.8 0 0 0 23 12.5C21.3 8.1 17 5 12 5c-1.4 0-2.7.2-3.9.7l2.2 2.2c.5-.1 1.1-.2 1.7-.2zM2 4.3l2.3 2.3A11.8 11.8 0 0 0 1 12.5C2.7 16.9 7 20 12 20c1.5 0 3-.3 4.3-.8l2.6 2.6 1.4-1.4L3.4 2.9 2 4.3zM7.5 9.8 9 11.3a3 3 0 0 0 3.7 3.7l1.5 1.5a5 5 0 0 1-6.7-6.7z"/></svg>
+            </button>
+          </div>
+        </div>
 
-    <footer>
-      <span style="margin-left: 10%; font-size: x-small; color: white; position: absolute; top: 94%; " [ngStyle]="{'background-color': DarkColor }">
-        <img src="./assets/image/web_page_icon.png" style="width: 15px; height: 15px; margin-right: 2px;">
-        CHECKIN V2
-        <span style="font-size: large; padding: 0px; "> ®  </span>
-        Produced By RATCO</span>
+        <button type="submit" class="lg-submit" [disabled]="loading">
+          <span *ngIf="!loading">{{ t('login') }}</span>
+          <span *ngIf="loading" class="lg-loading"><i class="lg-spin"></i>{{ t('signing') }}</span>
+        </button>
+      </form>
+
+      <div class="lg-error" role="alert" *ngIf="errorMsg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        <span>{{ errorMsg }}</span>
+      </div>
+    </div>
+
+    <footer class="lg-footer">
+      <img src="./assets/image/web_page_icon.png" alt="" />
+      CHECKIN V2 <span class="lg-reg">®</span> Produced By RATCO
     </footer>
+  </section>
 </div>

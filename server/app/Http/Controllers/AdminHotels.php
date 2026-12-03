@@ -11,12 +11,14 @@ use App\Models\PmsDifference;
 use App\Models\PmsEvent;
 use App\Models\PmsOutbox;
 use App\Models\PmsRoomMap;
+use App\Models\Projectsvariable;
 use App\Models\PmsSetting;
 use App\Models\PmsSuiteMap;
 use App\Models\Room;
 use App\Models\Suite;
 use App\Facades\Firebase;
 use App\Services\FirebaseDatabase;
+use App\Http\Controllers\Concerns\ConfirmsOperator;
 use App\Services\HotelProvisioner;
 use App\Services\MetricsCollector;
 use App\Services\Pms\PmsClient;
@@ -34,6 +36,8 @@ use Illuminate\Support\Facades\Validator;
  */
 class AdminHotels extends Controller
 {
+    use ConfirmsOperator;
+
     public function summary()
     {
         $hotels = $this->rows();
@@ -74,6 +78,7 @@ class AdminHotels extends Controller
           'lock_account' => (bool) ($integration && $integration->lock_user && $integration->lock_password),
         ];
         $row['enrolled'] = $hotel->enrollment_hash !== null;
+        $row['guest_app'] = (bool) Tenant::runAs($hotel, function () { return optional(Projectsvariable::first())->GuestApp == 1; });
         return ['result' => 'success', 'hotel' => $row, 'error' => ''];
     }
 
@@ -85,6 +90,8 @@ class AdminHotels extends Controller
         }
         $hotel = $result['hotel'];
         app(MetricsCollector::class)->collect($hotel);
+        // a new hotel sends the codes of the guest app from the start (the operator can stop it on the page of the hotel)
+        $this->writeGuestApp($hotel, true);
         $this->audit($request, 'hotel.created', $hotel->id, $hotel->name);
         // the secrets are shown now and never again
         return ['result' => 'success', 'hotel' => ['id' => $hotel->id, 'name' => $hotel->name, 'slug' => $hotel->slug], 'project_password' => $result['project_password'], 'enrollment_secret' => $result['enrollment_secret'], 'error' => ''];
@@ -207,18 +214,27 @@ class AdminHotels extends Controller
         return ['result' => 'success', 'pms' => $this->pmsOf($hotel), 'error' => ''];
     }
 
-    // new credentials for the link (both directions, shown once; the old ones stop at once) or stop them
+    // The keys of the link, every way asks for the password of the operator:
+    //   rotate  = new keys made here (both directions, shown once, the old ones stop at once)
+    //   set     = keys that the other side (the PMS) made: key id and secret of each direction are typed here
+    //   revoke  = stop the keys
     public function pmsCredentials(Request $request, $id)
     {
         $hotel = Hotel::find($id);
-        $validator = Validator::make($request->all(), ['action' => 'required|in:rotate,revoke']);
+        $validator = Validator::make($request->all(), ['action' => 'required|in:rotate,revoke,set']);
         if ($hotel === null || $validator->fails()) {
           return response(['result' => 'failed', 'error' => $hotel === null ? 'no such hotel' : $validator->errors()], $hotel === null ? 404 : 422);
+        }
+        if (($refused = $this->confirmOperator($request)) !== null) {
+          return $refused;
         }
         if ($request->action === 'revoke') {
           PmsCredential::where('hotel_id', $hotel->id)->update(['active' => false]);
           $this->audit($request, 'pms.credentials_revoked', $hotel->id);
           return ['result' => 'success', 'credentials' => [], 'error' => ''];
+        }
+        if ($request->action === 'set') {
+          return $this->setPmsCredentials($request, $hotel);
         }
         $shown = [];
         foreach (['in', 'out'] as $direction) {
@@ -227,6 +243,142 @@ class AdminHotels extends Controller
         }
         $this->audit($request, 'pms.credentials_rotated', $hotel->id);
         return ['result' => 'success', 'credentials' => $shown, 'error' => ''];
+    }
+
+    // keys made by the PMS: "in" = what the PMS signs with (GRMS checks it), "out" = what GRMS signs with when it calls the PMS.
+    // The secret is kept encrypted and is never shown again.
+    private function setPmsCredentials(Request $request, Hotel $hotel)
+    {
+        $rule = ['required', 'array'];
+        $validator = Validator::make($request->all(), [
+          'in' => $rule, 'out' => $rule,
+          'in.key_id' => 'required|string|max:40', 'in.secret' => 'required|string|min:16|max:200',
+          'out.key_id' => 'required|string|max:40', 'out.secret' => 'required|string|min:16|max:200',
+        ]);
+        if ($validator->fails()) {
+          return response(['result' => 'failed', 'error' => $validator->errors()], 422);
+        }
+        $given = ['in' => $request->input('in'), 'out' => $request->input('out')];
+        $given['in']['key_id'] = trim($given['in']['key_id']);
+        $given['out']['key_id'] = trim($given['out']['key_id']);
+        if ($given['in']['key_id'] === $given['out']['key_id']) {
+          return response(['result' => 'failed', 'error' => 'the two directions need two different key ids'], 422);
+        }
+        // a key id belongs to one hotel only: the hotel of an incoming message is found from it
+        foreach ($given as $pair) {
+          if (PmsCredential::where('key_id', $pair['key_id'])->where('hotel_id', '!=', $hotel->id)->exists()) {
+            return response(['result' => 'failed', 'error' => 'the key id '.$pair['key_id'].' is already used by another hotel'], 422);
+          }
+        }
+        DB::transaction(function () use ($hotel, $given) {
+          PmsCredential::where('hotel_id', $hotel->id)->delete();
+          foreach ($given as $direction => $pair) {
+            PmsCredential::create(['hotel_id' => $hotel->id, 'direction' => $direction, 'key_id' => $pair['key_id'], 'secret' => trim($pair['secret']), 'active' => true, 'rotated_at' => now()]);
+          }
+        });
+        $this->audit($request, 'pms.credentials_entered', $hotel->id, $given['in']['key_id'].' / '.$given['out']['key_id']);
+        return ['result' => 'success', 'credentials' => [], 'pms' => $this->pmsOf($hotel), 'error' => ''];
+    }
+
+    // ------------------------------------------------------------------ the rooms of the PMS
+
+    // the rooms of the hotel and the code each has at the PMS
+    public function pmsRooms($id)
+    {
+        $hotel = Hotel::find($id);
+        if ($hotel === null) {
+          return response(['result' => 'failed', 'error' => 'no such hotel'], 404);
+        }
+        $rooms = Tenant::runAs($hotel, function () {
+          $codes = PmsRoomMap::pluck('code', 'room_id');
+          return Room::orderBy('RoomNumber')->get(['id', 'RoomNumber'])->map(function ($room) use ($codes) {
+            return ['id' => $room->id, 'number' => (int) $room->RoomNumber, 'code' => $codes[$room->id] ?? null];
+          })->values();
+        });
+        return ['result' => 'success', 'rooms' => $rooms, 'linked' => $rooms->whereNotNull('code')->count(), 'total' => $rooms->count(), 'error' => ''];
+    }
+
+    // every code of the PMS that matches the number of a room is linked to it (works in any mode: nothing else is brought in or sent)
+    public function pmsLinkRooms(Request $request, $id)
+    {
+        $hotel = Hotel::find($id);
+        if ($hotel === null) {
+          return response(['result' => 'failed', 'error' => 'no such hotel'], 404);
+        }
+        try {
+          $report = Tenant::runAs($hotel, function () {
+            return app(PmsSync::class)->linkRooms();
+          });
+        } catch (\Throwable $e) {
+          return response(['result' => 'failed', 'error' => $e->getMessage()], 502);
+        }
+        $this->audit($request, 'pms.rooms_linked', $hotel->id, $report['linked'].' linked, '.count($report['unmapped']).' left');
+        return ['result' => 'success', 'report' => $report, 'error' => ''];
+    }
+
+    // one room by hand: a code of the PMS (an empty code removes the link)
+    public function pmsSetRoomLink(Request $request, $id)
+    {
+        $hotel = Hotel::find($id);
+        $validator = Validator::make($request->all(), ['room_id' => 'required|integer', 'code' => 'nullable|string|max:40']);
+        if ($hotel === null || $validator->fails()) {
+          return response(['result' => 'failed', 'error' => $hotel === null ? 'no such hotel' : $validator->errors()], $hotel === null ? 404 : 422);
+        }
+        $code = trim((string) $request->input('code', ''));
+        $error = Tenant::runAs($hotel, function () use ($request, $code) {
+          $room = Room::find($request->room_id);
+          if ($room === null) {
+            return 'no such room';
+          }
+          if ($code === '') {
+            PmsRoomMap::where('room_id', $room->id)->delete();
+            return null;
+          }
+          if (PmsRoomMap::where('code', $code)->where('room_id', '!=', $room->id)->exists()) {
+            return 'the code '.$code.' is already linked to another room';
+          }
+          PmsRoomMap::where('room_id', $room->id)->delete();
+          PmsRoomMap::create(['code' => $code, 'room_id' => $room->id]);
+          return null;
+        });
+        if ($error !== null) {
+          return response(['result' => 'failed', 'error' => $error], 422);
+        }
+        $this->audit($request, 'pms.room_link', $hotel->id, $request->room_id.' = '.($code === '' ? '(none)' : $code));
+        return ['result' => 'success', 'error' => ''];
+    }
+
+    // ------------------------------------------------------------------ the guest app
+
+    // the guest app of the hotel on or off: what sends the codes of the reservations to the guests (the switch of the reception does the same)
+    public function setGuestApp(Request $request, $id)
+    {
+        $hotel = Hotel::find($id);
+        $validator = Validator::make($request->all(), ['active' => 'required|boolean']);
+        if ($hotel === null || $validator->fails()) {
+          return response(['result' => 'failed', 'error' => $hotel === null ? 'no such hotel' : $validator->errors()], $hotel === null ? 404 : 422);
+        }
+        $active = $request->boolean('active');
+        $written = $this->writeGuestApp($hotel, $active);
+        $this->audit($request, $active ? 'hotel.guest_app_on' : 'hotel.guest_app_off', $hotel->id);
+        return ['result' => 'success', 'active' => $active, 'database_updated' => $written, 'error' => ''];
+    }
+
+    // the setting of the hotel, and its copy in the database of the tablets (a hotel without that database yet keeps the setting)
+    private function writeGuestApp(Hotel $hotel, bool $active): bool
+    {
+        Tenant::runAs($hotel, function () use ($active) {
+          $settings = Projectsvariable::first();
+          if ($settings !== null) {
+            $settings->GuestApp = $active ? 1 : 0;
+            $settings->save();
+          }
+        });
+        try {
+          return Firebase::retry(2, 100)->patch($this->hotelRoot($hotel).'/ProjectVariables.json', ['GuestApp' => $active ? 1 : 0])->successful();
+        } catch (\Throwable $e) {
+          return false;
+        }
     }
 
     // ------------------------------------------------------------------ helpers

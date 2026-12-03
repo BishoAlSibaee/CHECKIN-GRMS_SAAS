@@ -2,3 +2,83 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* ---------------------------------------------------------------------------------------------------------------------------------------
+   The Navy & Gold design of the guest app (Stitch: "Hotel Guest App - Elegant Navy & Gold").
+   The tokens are here so that every screen uses the same colours, fonts and shapes.
+   --------------------------------------------------------------------------------------------------------------------------------------- */
+:root {
+  --navy-darkest: #0B132B;
+  --navy-dark: #102454;
+  --navy-primary: #1E3A8A;
+  --gold-primary: #B8860B;
+  --gold-light: #D4A72C;
+  --gold-glow: #F59E0B;
+  --surface: #F7F8FC;
+  --card: #FBFBFE;
+  --on-surface: #0F172A;
+  --on-surface-variant: #64748B;
+  --line: #E2E8F0;
+
+  --font-serif: 'Cinzel', 'Noto Naskh Arabic', serif;
+  --font-body: 'Manrope', 'Noto Sans Arabic', Roboto, sans-serif;
+  --font-label: 'Public Sans', 'Noto Sans Arabic', Roboto, sans-serif;
+
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-3xl: 1.75rem;
+}
+
+/* the icons of the new screens (Material Symbols Outlined) */
+.ms {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal; font-style: normal;
+  font-size: 22px; line-height: 1;
+  letter-spacing: normal; text-transform: none; white-space: nowrap; word-wrap: normal;
+  display: inline-block; vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+  -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
+}
+.ms.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+/* a tab whose label is not shown in the header (the services and the restaurants have the bottom navigation) */
+.nav-hidden { display: none !important; }
+
+/* the attribute hidden wins over the display of the components */
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------------------------------------------------------------------------------
+   The dialogs (messages, confirmations, the quantity of an item, the assistant): Navy & Gold
+   --------------------------------------------------------------------------------------------------------------------------------------- */
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background: linear-gradient(160deg, #102454, #0b132b) !important;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 24px !important;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8) !important;
+  color: #e2e8f0;
+}
+.dlg { font-family: var(--font-body); text-align: start; }
+.dlg .dlg-title.mat-mdc-dialog-title, .dlg .dlg-title { margin: 0; padding: 22px 22px 6px; font: 700 20px/1.3 var(--font-serif); color: #fff; letter-spacing: 0; }
+.dlg .dlg-title::before { display: none; }
+.dlg .dlg-body.mat-mdc-dialog-content, .dlg .dlg-body { padding: 6px 22px 10px; color: #cbd5e1; font-size: 14px; line-height: 1.6; }
+.dlg .dlg-actions.mat-mdc-dialog-actions, .dlg .dlg-actions { display: flex; gap: 10px; padding: 12px 22px 22px; }
+.dlg .dlg-actions.two > button { flex: 1; }
+.dlg-primary, .dlg-ghost { min-height: 48px; padding: 0 20px; border-radius: 14px; cursor: pointer; font: 800 14px/1 var(--font-label); letter-spacing: 0.03em; }
+.dlg-primary { border: 0; background: linear-gradient(to right, #f59e0b, #fbbf24 50%, #d97706); color: #020617; box-shadow: 0 8px 18px -6px rgba(245, 158, 11, 0.5); }
+.dlg-ghost { background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); color: #e2e8f0; }
+.dlg-actions .dlg-primary:only-child { width: 100%; }
+
+/* the quantity of an item */
+.it-photo { height: 160px; overflow: hidden; border-radius: 24px 24px 0 0; background: #0b132b; }
+.it-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.it-desc { margin: 0 0 14px; color: #94a3b8; font-size: 13px; line-height: 1.6; }
+.it-line { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.10); font-size: 14px; }
+.it-line b { font: 800 17px/1 var(--font-label); color: #fbbf24; }
+.it-line.total b { font-size: 22px; font-family: var(--font-serif); color: #fff; }
+.it-qty { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.10); font-size: 14px; }
+.it-qty.warn > span { color: #f87171; }
+.it-step { display: inline-flex; align-items: center; gap: 8px; }
+.it-step button { width: 40px; height: 40px; border-radius: 50%; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.5); color: #fbbf24; }
+.it-step input { width: 56px; height: 40px; box-sizing: border-box; text-align: center; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #fff; font: 800 18px/1 var(--font-label); outline: none; -moz-appearance: textfield; }
+.it-step input::-webkit-outer-spin-button, .it-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

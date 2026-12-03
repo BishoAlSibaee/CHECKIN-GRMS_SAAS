@@ -1,50 +1,51 @@
-<nav class="toolbar">
-    <img class="logo" alt="Logo" src="{{LOGO}}" />
-    <span class="hotelName">{{HotelName}}</span>
-    <div class="rightHeader">
-        <button class="language" (click)="shareLink()">Share</button>
-        <button class="language" (click)="setLanguageArabic()">عربي</button>
-        <button class="language" (click)="setLanguageEnglish()">English</button>
+<div class="dn" [attr.dir]="lang() === 'ar' ? 'rtl' : 'ltr'">
+
+  <header class="dn-top">
+    <button class="dn-round" (click)="goBack()" aria-label="Back"><span class="ms dn-back">arrow_back</span></button>
+    <div class="dn-titlebox">
+      <span class="dn-eyebrow">{{ t('dnEyebrow') }}</span>
+      <h1 class="dn-title">{{ Restaurant?.Name }}</h1>
     </div>
-</nav>
-<div style="height: 100%; width: 100%; justify-content: center; align-items: center; display: block; margin-top: 15%;">
-    <div style="width: 100%; text-align: center; display: block;">
-        <h1 style="width: 100%; margin: auto;" >Welcome {{GuestName}}</h1>
-        <h5 style="width: 100%; margin: auto;">Reservation Number {{ReservationNumber}}</h5>
-        <h1 style="width: 100%; margin: auto;">{{Restaurant.Name}}</h1>
-        <div style="width: 50%; margin: auto; display: flex;">
-            <div style="flex: 1;">
-                <img src="back_button.png" style="width:60px;height: 60px; " (click)="goBack()">
-            </div>
-            <div style="flex: 1;">
-                <div class="loading-spinner"[ngStyle]="{'opacity':loading}">
-                    <div class="loader"></div>
-                </div>
-            </div>
-            <div style="flex: 1;">
-                <div style="display: inline-block; margin-top: -25px; position: relative; " (click)="goToCart()">
-                    <div style="width: 40px; height: 40px; background-color: red; border-radius: 50%; position: absolute; top: -25px; left: 10px;">
-                        <p style="color: white; font-size: larger; font-weight: bolder; margin-top: 10px; ">{{ItemsCount}}</p>
-                    </div>
-                    <img src="cart.png" style="width:60px; height: 50px; display: inline-block; position: absolute; top: 0; left: 0;">
-                </div>
-            </div>
-        </div>
-    </div><br>
-    <div style="width: 100%; display: block; text-align: center;" *ngIf="menuesVisible">
-        <div style="width: 100%; height: fit-content; display: flex; justify-content: center;" *ngFor="let men of Menues" >
-            <div style="width:100px;" (click)="goToMenuItems(men)">
-                <img src="{{men.photo}}" style="width: 50px; height: 50px; border-radius: 50%;">
-                <p>{{men.name}}{{men.Name}}</p>
-            </div>
-        </div>
+    <button class="dn-lang" (click)="lang() === 'ar' ? setLanguageEnglish() : setLanguageArabic()">{{ lang() === 'ar' ? 'EN' : 'العربية' }}</button>
+  </header>
+
+  <section class="dn-hero">
+    <img class="dn-logo" [src]="LOGO" alt="" (error)="$any($event.target).style.display = 'none'" />
+    <div class="dn-hero-text">
+      <span class="dn-hotel">{{ HotelName }}</span>
+      <span class="dn-res">{{ t('dnReservation') }} {{ ReservationNumber }}</span>
     </div>
-    <div style="width: 100%; display: block; text-align: center;" *ngIf="itemsVisible">
-        <div style="width: 100%; height: fit-content; display: flex; justify-content: center;" *ngFor="let item of Items" >
-            <div style="width:100px;" (click)="itemClicked(item)">
-                <img src="{{item.photo}}" style="width: 70px; height: 70px; border-radius: 50%;">
-                <p>{{item.name}}{{item.Name}}</p>
-            </div>
+    <div class="dn-spin" [ngStyle]="{'opacity': loading}"><div class="loader"></div></div>
+  </section>
+
+  <div class="dn-label">{{ t('dnMenu') }}</div>
+  <div class="dn-chips" *ngIf="Menues.length">
+    <button class="dn-chip" *ngFor="let m of Menues" [class.on]="SELECTED_MENU.id === m.id" (click)="goToMenuItems(m)">{{ m.name }}{{ m.Name }}</button>
+  </div>
+
+  <div class="dn-list">
+    <article class="dn-item" *ngFor="let item of Items" (click)="itemClicked(item)">
+      <div class="dn-photo">
+        <img *ngIf="item.photo" [src]="item.photo" alt="" (error)="$any($event.target).style.display = 'none'" />
+        <span class="ms dn-ph">restaurant</span>
+        <span class="dn-off" *ngIf="discount(item) > 0">-{{ discount(item) }}%</span>
+      </div>
+      <div class="dn-info">
+        <h2 class="dn-name">{{ item.name }}{{ item.Name }}</h2>
+        <p class="dn-desc">{{ item.desc }}{{ item.Desc }}</p>
+        <div class="dn-row">
+          <span class="dn-price">{{ unitPrice(item) }}<s *ngIf="discount(item) > 0">{{ listPrice(item) }}</s></span>
+          <span class="dn-add"><span class="ms">add</span></span>
         </div>
-    </div>
+      </div>
+    </article>
+    <p class="dn-empty" *ngIf="!Items.length && !loading && Menues.length">{{ t('dnEmpty') }}</p>
+  </div>
+
+  <!-- the tray: what the guest has chosen, and the way to the cart -->
+  <button class="dn-tray" *ngIf="ItemsCount > 0" (click)="goToCart()">
+    <span class="dn-tray-ico"><span class="ms fill">shopping_bag</span><i>{{ ItemsCount }}</i></span>
+    <span class="dn-tray-text"><b>{{ t('dnViewOrder') }}</b><small>{{ ItemsCount }} {{ t('dnItems') }} &middot; {{ cartTotal() }}</small></span>
+    <span class="dn-tray-go">{{ t('dnReview') }}<span class="ms">arrow_forward</span></span>
+  </button>
 </div>

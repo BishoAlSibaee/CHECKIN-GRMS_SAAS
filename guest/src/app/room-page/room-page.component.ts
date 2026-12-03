@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, signal } from '@angular/core';
 import { AppComponent } from '../app.component';
 import { NavigationEnd, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -24,6 +24,7 @@ import { Reservation } from '../Reservation';
 import { SUITECLASS } from '../Classes/SUITECLASS';
 import { SessionService } from '../session.service';
 import { RateStayDialogComponent } from '../rate-stay-dialog/rate-stay-dialog.component';
+import { NavService, Section } from '../nav.service';
 
 @Component({
   selector: 'app-room-page',
@@ -61,8 +62,11 @@ export class RoomPageComponent implements OnDestroy {
   stage = AppComponent.stage
   activatesAt = AppComponent.activatesAt
   private upcomingTimer: any = null
+  logoFailed = false
+  // the bottom navigation: what the guest looks at (the room that is on the screen shows it)
+  section = signal<Section>('room')
 
-  constructor(private router: Router, public dialog: MatDialog, public client: HttpClient, public child: RoomComponent, private db: AngularFireDatabase, private session: SessionService) {
+  constructor(private router: Router, public dialog: MatDialog, public client: HttpClient, public child: RoomComponent, private db: AngularFireDatabase, private session: SessionService, private nav: NavService) {
     if (!AppComponent.MyToken) {
       this.session.restore()
     }
@@ -109,6 +113,26 @@ export class RoomPageComponent implements OnDestroy {
     if (this.upcomingTimer) {
       clearInterval(this.upcomingTimer)
     }
+  }
+
+  // a text of the page in the language of the guest
+  t(key: string): string { return this.texts.getText(key, this.lang()) }
+
+  go(section: Section) {
+    this.section.set(section)
+    this.nav.go(section)
+  }
+
+  concierge() {
+    this.nav.openConcierge()
+  }
+
+  hasDining(): boolean {
+    return !!AppComponent.restaurantVisible && !!AppComponent.Restaurants && AppComponent.Restaurants.length > 0
+  }
+
+  hasConcierge(): boolean {
+    return (AppComponent.ProjectVariables as any)?.AssistantActive == 1
   }
 
   revalidateSessionOnFocus() {

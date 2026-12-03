@@ -1,3 +1,5 @@
+import { Texts } from '../Texts';
+import { AppComponent as GuestApp } from '../app.component';
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import {MatDialogModule} from '@angular/material/dialog';
@@ -11,6 +13,10 @@ import { ItemDialogComponent } from '../item-dialog/item-dialog.component';
   imports: [MatDialogModule]
 })
 export class ConfermationDialogComponent {
+  private dialogTexts = new Texts()
+  lang(): string { return GuestApp.language }
+  t(key: string): string { return this.dialogTexts.getText(key, GuestApp.language) }
+
 
   Title:string = ""
   Message:string = ""

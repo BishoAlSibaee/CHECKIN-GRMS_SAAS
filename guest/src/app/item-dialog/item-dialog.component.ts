@@ -1,3 +1,5 @@
+import { Texts } from '../Texts';
+import { AppComponent as GuestApp } from '../app.component';
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogConfig, MatDialogRef ,MatDialogModule} from '@angular/material/dialog';
 import { RESTAURANT_MENU_ITEM } from '../RESTAURANT_MENU_ITEM';
@@ -16,6 +18,10 @@ import { FormsModule } from '@angular/forms';
   imports: [MatDialogModule,CommonModule,FormsModule]
 })
 export class ItemDialogComponent {
+  private dialogTexts = new Texts()
+  lang(): string { return GuestApp.language }
+  t(key: string): string { return this.dialogTexts.getText(key, GuestApp.language) }
+
 
   Quantity:number
   Item:RESTAURANT_MENU_ITEM

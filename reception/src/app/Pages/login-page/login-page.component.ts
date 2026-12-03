@@ -1,14 +1,38 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient, HttpHandler, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageDialogComponent } from '../../Dialogs/message-dialog/message-dialog.component';
 import { Router } from '@angular/router';
-import { Subscription } from 'rxjs';
 import { MessagingService } from '../../service/messaging.service';
-import { LoadingDialogComponent } from '../../Dialogs/loading-dialog/loading-dialog.component';
 import { AppComponent } from '../../app.component';
-import { UserDialogComponent } from '../../user-dialog/user-dialog.component';
 import { SessionService } from '../../session.service';
+
+// the text of the page in both languages (the language of the application is localStorage "Language": "1" English, "2" Arabic)
+const TEXT: { [key: string]: { en: string, ar: string } } = {
+  tagline: { en: 'Every room. Every guest. One screen.', ar: 'كل غرفة. كل نزيل. شاشة واحدة.' },
+  taglineSub: { en: 'Reception, housekeeping and room control in one place.', ar: 'الاستقبال والخدمات والتحكم بالغرف في مكان واحد.' },
+  welcome: { en: 'Welcome back', ar: 'مرحبًا بعودتك' },
+  sub: { en: 'Sign in with your job number', ar: 'سجّل الدخول برقمك الوظيفي' },
+  jobNumber: { en: 'Job Number', ar: 'الرقم الوظيفي' },
+  jobPlaceholder: { en: 'e.g. 1001', ar: 'مثال: 1001' },
+  password: { en: 'Password', ar: 'كلمة المرور' },
+  login: { en: 'Login', ar: 'تسجيل الدخول' },
+  signing: { en: 'Signing in...', ar: 'جارٍ تسجيل الدخول...' },
+  show: { en: 'Show password', ar: 'إظهار كلمة المرور' },
+  hide: { en: 'Hide password', ar: 'إخفاء كلمة المرور' },
+  enterUser: { en: 'Please enter the job number', ar: 'أدخل الرقم الوظيفي' },
+  enterPass: { en: 'Please enter the password', ar: 'أدخل كلمة المرور' },
+  badChars: { en: 'The job number and the password must not contain < > / " \' or spaces', ar: 'يجب ألا يحتوي الرقم الوظيفي وكلمة المرور على < > / " \' أو مسافات' },
+  noServer: { en: 'Cannot reach the server, try again', ar: 'تعذّر الوصول إلى الخادم، حاول مرة أخرى' },
+  noDb: { en: 'Cannot connect to the database', ar: 'تعذّر الاتصال بقاعدة البيانات' }
+};
+
+// what the server answers, shown in the language of the page (anything else is shown as the server wrote it)
+const SERVER: { [message: string]: { en: string, ar: string } } = {
+  'no such user': { en: 'No such user', ar: 'المستخدم غير موجود' },
+  'invailed password': { en: 'Invalid password', ar: 'كلمة المرور غير صحيحة' },
+  'not allowed to login to Reception': { en: 'This user is not allowed to sign in to the reception', ar: 'هذا المستخدم غير مسموح له بالدخول إلى الاستقبال' }
+};
 
 @Component({
   selector: 'app-login-page',
@@ -35,6 +59,9 @@ export class LoginPageComponent implements OnInit {
   LightColor = AppComponent.LightColor
   private ProjectName = "Test";
   background="./assets/image/room.jpg"
+  showPass = false
+  loading = false
+  errorMsg = ''
 
   constructor(
     private http: HttpClient,
@@ -51,17 +78,6 @@ export class LoginPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    let body = document.querySelector('body')
-    body != null ? body.style.backgroundColor = this.DarkColor : null
-    let layout = document.getElementById('loginLayout')
-    layout != null ? layout.style.opacity = "0" : null
-    let mainContainer = document.getElementById('mainContainer')
-    mainContainer != null ? mainContainer.style.borderRadius = "20px" : null
-
-    setTimeout(() => {
-      layout != null ?layout.style.transition = "all 1s ease-in-out" : null
-      layout != null ? layout.style.opacity = "1":null
-    }, 2000)
     localStorage.setItem("Hotel", AppComponent.Hotel)
     localStorage.setItem("HotelId", AppComponent.HotelId);
     this.hotelHidden = true
@@ -69,82 +85,70 @@ export class LoginPageComponent implements OnInit {
     AppComponent.FirstUse = true
   }
 
-  onKey(event: any) {
-    // without type info
-    this.user = '';
-    this.user = event.target.value;
-  }
+  isRtl(): boolean { return localStorage.getItem("Language") == "2" }
 
-  onKey0(event: any) {
-    this.pass = '';
-    this.pass = event.target.value;
+  t(key: string): string { const x = TEXT[key]; return x ? (this.isRtl() ? x.ar : x.en) : key }
+
+  setLang(n: number) { localStorage.setItem("Language", String(n)); this.errorMsg = '' }
+
+  private serverMessage(message: string): string {
+    const x = SERVER[message]
+    return x ? (this.isRtl() ? x.ar : x.en) : message
   }
 
   logIn() {
-    if (this.user == null || this.user == undefined) {
-      this.dialog.open(UserDialogComponent, { data: { title: "Please Enter User", theMessage: "" } });
-    }
-    else if (this.pass == null || this.pass == undefined) {
-      this.dialog.open(UserDialogComponent, { data: { title: "Please Enter Password", theMessage: "" } });
-    }
-    else {
-      if (this.user.includes("<") || this.user.includes(">") || this.user.includes("/") || this.user.includes(" ") || this.user.includes("\"") || this.user.includes("\'")) {
-        this.dialog.open(UserDialogComponent, { data: { title: "Please User Should Not Contain these chars (<,>,/,\",\')", theMessage: "" } });
-      }
-      else if (this.pass.includes("<") || this.pass.includes(">") || this.pass.includes("/") || this.pass.includes(" ") || this.pass.includes("\"") || this.pass.includes("\'")) {
-        this.dialog.open(UserDialogComponent, { data: { title: "Please password Should Not Contain these chars (<,>,/,\",\')", theMessage: "" } });
-      }
-      else {
-        let loading = this.dialog.open(LoadingDialogComponent)
-        const formData = new FormData();
-        formData.append("job_number",this.user)
-        formData.append("password",this.pass)
-        this.http.post(this.url,formData).subscribe({next:
-          (data) => {
-            loading.close()
-            let arr = JSON.stringify(data)
-            let result = JSON.parse(arr)
-            if (result.result == "success") {
-                var myUser = result.user;
-                LoginPageComponent.loginSt = true
-                LoginPageComponent.theUser = myUser
-                AppComponent.theUser = myUser
-                AppComponent.MyToken = result.my_token
-                localStorage.setItem("refresh", "0")
-                // the database is closed: sign in to Firebase with the token the server makes for this user before the screens read it
-                this.session.startFirebase().then(() => {
-                  this.router.navigate(['mainPage'])
-                  this.doHideLogin()
-                }).catch((e) => {
-                  AppComponent.MyToken = undefined as any
-                  this.dialog.open(UserDialogComponent, { data: { title: "Cannot connect to the database", theMessage: e && e.message ? e.message : "" } })
-                })
-            }
-            else if (result.result == "failed") {
-              if ( typeof result.error == "object") {
-                let er = ""
-                if (result.error['job_number'] != null && result.error['job_number'] != "") {
-                    er = result.error['job_number']
-                }
-                if (result.error['password'] != null && result.error['password'] != "") {
-                  er = result.error['password']
-                }
-                if (result.error['department'] != null && result.error['department'] != "") {
-                  er = result.error['department']
-                }
-                this.dialog.open(UserDialogComponent, { data: { title: "error", theMessage: er } })
-              }
-              else {
-                this.dialog.open(UserDialogComponent, { data: { title: "error", theMessage: result.error } })
-              }
-            }
-          }
-        ,error:(e)=>{
-          loading.close()
-        }})
-      }
-    }
+    this.errorMsg = ''
+    const user = (this.user == null ? '' : String(this.user)).trim()
+    const pass = this.pass == null ? '' : String(this.pass)
+    if (user == '') { this.errorMsg = this.t('enterUser'); return }
+    if (pass == '') { this.errorMsg = this.t('enterPass'); return }
+    const bad = ["<", ">", "/", " ", "\"", "\'"]
+    if (bad.some(c => user.includes(c)) || bad.some(c => pass.includes(c))) { this.errorMsg = this.t('badChars'); return }
 
+    this.loading = true
+    const formData = new FormData();
+    formData.append("job_number", user)
+    formData.append("password", pass)
+    this.http.post(this.url, formData).subscribe({
+      next: (data) => {
+        let arr = JSON.stringify(data)
+        let result = JSON.parse(arr)
+        if (result.result == "success") {
+          var myUser = result.user;
+          LoginPageComponent.loginSt = true
+          LoginPageComponent.theUser = myUser
+          AppComponent.theUser = myUser
+          AppComponent.MyToken = result.my_token
+          localStorage.setItem("refresh", "0")
+          // the database is closed: sign in to Firebase with the token the server makes for this user before the screens read it
+          this.session.startFirebase().then(() => {
+            this.loading = false
+            this.router.navigate(['mainPage'])
+            this.doHideLogin()
+          }).catch((e) => {
+            this.loading = false
+            AppComponent.MyToken = undefined as any
+            this.errorMsg = this.t('noDb') + (e && e.message ? ': ' + e.message : '')
+          })
+        }
+        else {
+          this.loading = false
+          let er = ""
+          if (typeof result.error == "object" && result.error != null) {
+            // the validation of the server: one message for each field
+            er = result.error['department'] || result.error['password'] || result.error['job_number'] || ""
+            if (Array.isArray(er)) { er = er[0] }
+          } else {
+            er = result.error
+          }
+          this.errorMsg = this.serverMessage(String(er || 'error'))
+        }
+      },
+      error: () => {
+        this.loading = false
+        this.errorMsg = this.t('noServer')
+      }
+    })
   }
 
   doHideLogin() {
@@ -152,6 +156,3 @@ export class LoginPageComponent implements OnInit {
   }
 
 }
-
-
-

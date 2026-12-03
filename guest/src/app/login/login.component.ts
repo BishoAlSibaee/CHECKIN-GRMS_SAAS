@@ -34,12 +34,36 @@ export class LoginComponent {
   mobile: string = '';
   password: string = '';
   lang: string = AppComponent.language;
+  showCode = false
+  logoFailed = false
 
   constructor(public client: HttpClient, public dialog: MatDialog, public router: Router, private route: ActivatedRoute, private session: SessionService) {
     this.HotelName = AppComponent.HotelName
     this.texts = new Texts()
     this.welcomeText = this.texts.getText("welcomeTo", "ar")
+    this.loadBrand()
     this.checkReservation()
+  }
+
+  // the name and the logo of the hotel, before there is a token (getLogo is open and gives only these two)
+  private loadBrand() {
+    if (AppComponent.HotelName && AppComponent.LOGO !== "./logo.png") { return }
+    this.client.get<any>(AppComponent.apiUrlReservation + "getLogo").subscribe({
+      next: (r) => {
+        if (r && r.result == "success") {
+          if (r.name) { this.HotelName = AppComponent.HotelName = r.name }
+          if (r.logo) { this.LOGO = AppComponent.LOGO = r.logo; this.logoFailed = false }
+        }
+      },
+      error: () => { /* the default name and logo stay */ }
+    })
+  }
+
+  // the language of the guest (the same keys as the room page: localStorage "language" and AppComponent.language)
+  setLang(l: string) {
+    this.lang = l
+    AppComponent.language = l
+    try { window.localStorage.setItem("language", l) } catch (e) {}
   }
 
   login() {

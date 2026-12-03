@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnDestroy, ViewChild } from '@angular/core';
 import { AppComponent } from '../app.component';
 import { HttpClient } from '@angular/common/http';
 import { ROOMCLASS } from '../ROOMCLASS';
@@ -17,7 +17,8 @@ import { FACILITY } from '../FACILITY';
 import { Route, Router } from '@angular/router';
 import { ConfermationDialogComponent } from '../confermation-dialog/confermation-dialog.component';
 import { RoomServiceDialogComponent } from '../room-service-dialog/room-service-dialog.component';
-import { fromEvent } from 'rxjs';
+import { fromEvent, Subscription } from 'rxjs';
+import { NavService, Section } from '../nav.service';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { MatIcon } from '@angular/material/icon'
 import { Texts } from '../Texts';
@@ -40,7 +41,7 @@ import { AssistantDialogComponent, AssistantDevice } from '../assistant-dialog/a
   imports: [MatTabGroup, MatTab, MatIcon, CommonModule, MatTabsModule],
 })
 
-export class RoomComponent {
+export class RoomComponent implements OnDestroy {
 
   @Input() data: any
   ROOM: ROOMCLASS | any
@@ -184,12 +185,25 @@ export class RoomComponent {
 
   lockID: string = ""
 
+  // ---- the Navy & Gold controls: the state of each control is a property, the template shows it by a class ----
+  lockState: 'locked' | 'unlocking' | 'unlocked' = 'locked'
+  parkingState: string[] = []
+  curtainState = ''
+  readonly acMin = 16
+  readonly acMax = 34
+
+  // the bottom navigation of the page (nav.service) decides which tab of the room is shown: the controls, the services or the restaurants
+  @ViewChild(MatTabGroup) tabGroup?: MatTabGroup
+  section: Section = 'room'
+  private navSubs: Subscription[] = []
+
   constructor
     (
       private client: HttpClient,
       private dialog: MatDialog,
       private db: AngularFireDatabase,
       private router: Router,
+      private nav: NavService,
     ) {
     this.ServiceSwitch = AppComponent.ServiceSwitch
     this.restaurantVisible = AppComponent.restaurantVisible
@@ -276,6 +290,97 @@ export class RoomComponent {
 
   async ngAfterViewInit() {
     await this.setActions()
+    this.navSubs.push(this.nav.section$.subscribe(s => setTimeout(() => this.showSection(s))))
+    this.navSubs.push(this.nav.concierge$.subscribe(() => {
+      if (this.assistantActive() && this.nav.claimConcierge()) {
+        this.openAssistant()
+      }
+    }))
+  }
+
+  ngOnDestroy() {
+    this.navSubs.forEach(x => x.unsubscribe())
+  }
+
+  // the tab that holds a section: the services and the restaurants have their own tab, the rest are the controls of the room
+  showSection(section: Section) {
+    this.section = section
+    const group = this.tabGroup
+    if (!group) { return }
+    const tabs = (group as any)._tabs ? (group as any)._tabs.toArray() : []
+    const services = this.getServices()
+    const dining = this.getRestaurants()
+    let index = -1
+    if (section === 'services') {
+      index = tabs.findIndex((t: any) => t.textLabel === services)
+    } else if (section === 'dining') {
+      index = tabs.findIndex((t: any) => t.textLabel === dining)
+    } else {
+      const current = tabs[group.selectedIndex || 0]
+      if (current && current.textLabel !== services && current.textLabel !== dining) { return }
+      index = tabs.findIndex((t: any) => t.textLabel !== services && t.textLabel !== dining)
+    }
+    if (index >= 0 && group.selectedIndex !== index) {
+      group.selectedIndex = index
+    }
+  }
+
+  // every light button of the room, in one list (the template draws a card for each); the old ids and DOM styles are not needed
+  lights(): { id: string, name: string, on: boolean, click: () => void }[] {
+    const list: { id: string, name: string, on: boolean, click: () => void }[] = []
+    const switches = [this.Switch1, this.Switch2, this.Switch3, this.Switch4, this.Switch5, this.Switch6, this.Switch7, this.Switch8]
+    switches.forEach((sw, i) => {
+      if (!sw.visible) { return }
+      ;[sw.Button1, sw.Button2, sw.Button3, sw.Button4].forEach((b, j) => {
+        if (b.visible) {
+          list.push({ id: 's' + (i + 1) + 'b' + (j + 1), name: this.lightName(b.name), on: b.value == 1 || b.value == 3, click: () => b.clicked((this as any)['S' + (i + 1) + 'B' + (j + 1)]) })
+        }
+      })
+    })
+    if (this.serviceLight.visible && this.serviceLight.Button3.visible) {
+      const b = this.serviceLight.Button3
+      list.push({ id: 'serviceLight3', name: this.lightName(b.name), on: b.value == 1 || b.value == 3, click: () => b.clicked(this.ServiceLightRe) })
+    }
+    return list
+  }
+
+  // a button that is only a number ("2") is called "Light 2"
+  private lightName(name: string): string {
+    return /^\d+$/.test(String(name).trim()) ? this.t('lightN') + ' ' + String(name).trim() : name
+  }
+
+  shutters(): { id: string, name: string, click: () => void }[] {
+    const list: { id: string, name: string, click: () => void }[] = []
+    if (this.SwitchShutter.visible) {
+      if (this.SwitchShutter.Button1.visible) { list.push({ id: 'shOn', name: this.t('crOpen'), click: () => this.SwitchShutter.Button1.clicked(this.ShOn) }) }
+      if (this.SwitchShutter.Button2.visible) { list.push({ id: 'shOff', name: this.t('crClose'), click: () => this.SwitchShutter.Button2.clicked(this.ShOff) }) }
+    }
+    return list
+  }
+
+  // the dial of the air conditioner: 270 degrees, from the lowest to the highest temperature
+  acPercent(): number {
+    const v = Number(this.ACSetTempValue)
+    if (!isFinite(v)) { return 0 }
+    return Math.max(0, Math.min(1, (v - this.acMin) / (this.acMax - this.acMin)))
+  }
+
+  acArc(from: number, to: number): string {
+    const point = (deg: number) => {
+      const a = (deg - 90) * Math.PI / 180
+      return (100 + 80 * Math.cos(a)).toFixed(2) + ' ' + (100 + 80 * Math.sin(a)).toFixed(2)
+    }
+    return 'M ' + point(from) + ' A 80 80 0 ' + ((to - from) > 180 ? 1 : 0) + ' 1 ' + point(to)
+  }
+
+  trackId(_i: number, x: { id: string }) { return x.id }
+
+  // a text of the page in the language of the guest
+  t(key: string): string { return this.texts.getText(key, AppComponent.language) }
+
+  // how many of the six services are on (the chip of the page)
+  activeServices(): number {
+    return [this.cleanupVisible, this.laundryVisible, this.dndVisible, this.checkoutVisible, this.roomServiceVisible, this.sosVisible].filter(x => x).length
   }
 
   tabSelectChanged(event: MatTabChangeEvent) {
@@ -1278,29 +1383,8 @@ export class RoomComponent {
         }
         else {
           this.curtainVisible = true
-          if (result == "open") {
-            this.setButtonOn("curtainOpen")
-            this.setButtonOff("curtainClose")
-            this.setButtonOff("curtainStop")
-            this.setButtonOff("curtainContinue")
-          }
-          else if (result == "close") {
-            this.setButtonOn("curtainClose")
-            this.setButtonOff("curtainOpen")
-            this.setButtonOff("curtainStop")
-            this.setButtonOff("curtainContinue")
-          }
-          else if (result == "stop") {
-            this.setButtonOn("curtainStop")
-            this.setButtonOff("curtainClose")
-            this.setButtonOff("curtainOpen")
-            this.setButtonOff("curtainContinue")
-          }
-          else if (result == "continue") {
-            this.setButtonOn("curtainContinue")
-            this.setButtonOff("curtainStop")
-            this.setButtonOff("curtainClose")
-            this.setButtonOff("curtainOpen")
+          if (result == "open" || result == "close" || result == "stop" || result == "continue") {
+            this.curtainState = result
           }
         }
       })
@@ -1775,6 +1859,7 @@ export class RoomComponent {
   }
 
   setButtonOff(id: string) {
+    if (id.startsWith("ServiceB")) { return }
     let B = document.getElementById(id)
     if (B != null) {
       B.style.backgroundImage = this.ButtonOff
@@ -1783,6 +1868,7 @@ export class RoomComponent {
   }
 
   setButtonOn(id: string) {
+    if (id.startsWith("ServiceB")) { return }   // the cards of the services show their state by the class (room.component.html)
     let B = document.getElementById(id)
     if (B != null) {
       B.style.backgroundImage = this.ButtonOn
@@ -2243,75 +2329,33 @@ export class RoomComponent {
   }
 
   animateLockButton() {
-    let bg = document.getElementById("lock_bg")
-    bg != null ? bg.classList.add("lockImage_animated") : null
-    let image = document.getElementById("lock_image")
-    image != null ? image.classList.add("lock_animated") : null
-    let lockText = document.getElementById("lock_text")
-    lockText != null ? lockText.innerHTML = "Unlocking .. please wait" : null
+    this.lockState = 'unlocking'
   }
   freezeLockButton() {
-    let lockText = document.getElementById("lock_text")
-    let bg = document.getElementById("lock_bg")
-    let image = document.getElementById("lock_image")
-    image != null ? image.classList.remove("lock_animated") : null
-    bg != null ? bg.classList.remove("lockImage_animated") : null
-    lockText != null ? lockText.innerHTML = "Lock" : null
+    this.lockState = 'locked'
   }
   lockUnlocked() {
-    let lockText = document.getElementById("lock_text")
-    let bg = document.getElementById("lock_bg")
-    let image = document.getElementById("lock_image")
-    lockText != null ? lockText.style.color = "green" : null
-    lockText != null ? lockText.innerHTML = "Lock Unlocked" : null
-    image != null ? image.classList.remove("lock_animated") : null
-    bg != null ? bg.classList.remove("lockImage_animated") : null
-    bg != null ? bg.style.backgroundImage = "none" : null
+    this.lockState = 'unlocked'
     this.LockImage = "lock_open"
   }
   lockRelocked() {
-    let lockText = document.getElementById("lock_text")
-    let bg = document.getElementById("lock_bg")
-    lockText != null ? lockText.style.color = "#001e3d" : null
-    lockText != null ? lockText.innerHTML = "Lock" : null
-    bg != null ? bg.style.backgroundImage = "linear-gradient(0deg, #001e3d,#8397ac)" : null
+    this.lockState = 'locked'
     this.LockImage = "lock"
   }
 
 
   animateParkigButton(index: number) {
-    let bg = document.getElementById("parking_bg_" + index)
-    bg != null ? bg.classList.add("lockImage_animated") : null
-    let image = document.getElementById("parking_image_" + index)
-    image != null ? image.classList.add("lock_animated") : null
-    let lockText = document.getElementById("lock_text_" + index)
-    lockText != null ? lockText.innerHTML = "Opening .. please wait" : null
+    this.parkingState[index] = 'opening'
   }
   freezeParkingButton(index: number) {
-    let lockText = document.getElementById("lock_text_" + index)
-    let bg = document.getElementById("parking_bg_" + index)
-    let image = document.getElementById("parking_image_" + index)
-    image != null ? image.classList.remove("lock_animated") : null
-    bg != null ? bg.classList.remove("lockImage_animated") : null
-    lockText != null ? lockText.innerHTML = "Parking" : null
+    this.parkingState[index] = 'closed'
   }
   parkingUnlocked(index: number) {
-    let lockText = document.getElementById("lock_text_" + index)
-    let bg = document.getElementById("parking_bg_" + index)
-    let image = document.getElementById("parking_image_" + index)
-    lockText != null ? lockText.style.color = "green" : null
-    lockText != null ? lockText.innerHTML = "Lock Unlocked" : null
-    image != null ? image.classList.remove("lock_animated") : null
-    bg != null ? bg.classList.remove("lockImage_animated") : null
-    bg != null ? bg.style.backgroundImage = "none" : null
+    this.parkingState[index] = 'open'
     this.LockImage = "parking_open"
   }
   parkingRelocked(index: number) {  
-    let lockText = document.getElementById("lock_text_" + index)
-    let bg = document.getElementById("parking_bg_" + index)
-    lockText != null ? lockText.style.color = "#001e3d" : null
-    lockText != null ? lockText.innerHTML = "Parking" : null
-    bg != null ? bg.style.backgroundImage = "linear-gradient(0deg, #001e3d,#8397ac)" : null
+    this.parkingState[index] = 'closed'
     this.LockImage = "parking"
   }
     

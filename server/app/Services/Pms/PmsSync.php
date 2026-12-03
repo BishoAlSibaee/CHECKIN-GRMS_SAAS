@@ -49,6 +49,25 @@ class PmsSync
         return $report;
     }
 
+    /**
+     * Only the links of the rooms, in any mode of the flows (run() changes nothing before the reservations are live): every room of the PMS whose
+     * code matches the number of a GRMS room is linked to it. Nothing else is brought in or sent.
+     *
+     * @return array ['linked' => int, 'already' => int, 'unmapped' => string[] (the codes that match no free room)]
+     */
+    public function linkRooms(?PmsClient $client = null): array
+    {
+        $client = $client ?: app(PmsClient::class);
+        $report = ['rooms' => ['linked' => 0, 'already' => 0, 'unmapped' => []]];
+        $cursor = null;
+        do {
+          $page = $client->get('snapshot', array_filter(['cursor' => $cursor, 'days' => 0], function ($v) { return $v !== null; }));
+          $this->rooms((array) ($page['rooms'] ?? []), false, $report);
+          $cursor = $page['next_cursor'] ?? null;
+        } while ($cursor);
+        return $report['rooms'];
+    }
+
     private function rooms(array $rooms, bool $dry, array &$report): void
     {
         foreach ($rooms as $r) {

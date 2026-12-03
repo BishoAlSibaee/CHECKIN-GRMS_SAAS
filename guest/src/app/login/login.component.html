@@ -1,58 +1,55 @@
-<div class="body">
-  <div class="top-bar">{{title}}</div>
-  <div class="container">
-    <div class="login-box">
-      <div class="welcome">
-        <!-- <span>{{texts.getText('Welcome1', lang)}} {{HotelName}}</span> -->
-        <span>Welcome</span>
-      </div>
-      <div class="logo">
-        <img src={{LOGO}}>
-      </div>
-      <div class="login-info">
-        {{this.texts.getText("intro1", lang)}}<br>
-        {{this.texts.getText("intro2", lang)}}
-      </div>
-      <div class="input-group">
-        <span class="input-icon"><i class="fas fa-phone"></i></span>
-        <input [(ngModel)]="mobile" type="text" [placeholder]="texts.getText('YorPhone', lang)" />
-      </div>
-      <div class="input-group">
-        <span class="input-icon"><i class="fa-solid fa-key"></i></span>
-        <input [(ngModel)]="password" type="text" [placeholder]="texts.getText('Password', lang)" />
-      </div>
-      <button (click)="login()" type="submit">
-        <i class="fas fa-sign-in-alt"></i>
-        {{ texts.getText("Login", lang) }}
-      </button>
-    </div>
-  </div>
-</div>
+<div class="lg" [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'">
+  <div class="lg-orb"></div>
 
-<!-- ============================THIS FUNCTION FRO ROOM 106 && 1506 ======================================== -->
-<!-- <div class="body">
-  <div class="top-bar">{{HotelName}}</div>
-  <div class="container">
-    <div class="login-box">
-      <div class="welcome">
-        <span>{{texts.getText('Welcome1', lang)}} {{HotelName}}</span>
+  <header class="lg-top">
+    <span class="lg-brand">{{ HotelName || title }}</span>
+    <button type="button" class="lg-lang" (click)="setLang(lang === 'ar' ? 'en' : 'ar')">{{ lang === 'ar' ? 'EN' : 'العربية' }}</button>
+  </header>
+
+  <main class="lg-main">
+    <section class="lg-card">
+      <div class="lg-glow"></div>
+
+      <div class="lg-crest-wrap">
+        <div class="lg-crest"><div class="lg-crest-in">
+          <img [src]="LOGO" alt="" (error)="logoFailed = true" [hidden]="logoFailed" />
+          <span class="ms fill lg-star" [hidden]="!logoFailed">hotel_class</span>
+        </div></div>
       </div>
-      <div class="logo">
-        <img src={{LOGO}}>
+
+      <div class="lg-head">
+        <p class="lg-welcome">{{ texts.getText('lgWelcome', lang) }}</p>
+        <h1 class="lg-title">{{ HotelName || title }}</h1>
+        <p class="lg-sub">{{ texts.getText('lgSub', lang) }}</p>
       </div>
-      <div class="login-info">
-        {{this.texts.getText("intro1", lang)}}<br>
-        {{this.texts.getText("intro2", lang)}}
-      </div>
-      <div class="input-group">
-        <span class="input-icon"><i class="fas fa-phone"></i></span>
-        <input [(ngModel)]="mobile" type="text" [placeholder]="texts.getText('YorPhone', lang)" />
-      </div>
-      <button (click)="loginFor106()" type="submit">
-        <i class="fas fa-sign-in-alt"></i>
-        {{ texts.getText("Login", lang) }}
-      </button>
-    </div>
-  </div>
-</div> -->
-<!--============================== THIS FRO ROOM 106============================================= -->
+
+      <form class="lg-form" (ngSubmit)="login()">
+        <label class="lg-label" for="lg-mobile">{{ texts.getText('lgMobile', lang) }}</label>
+        <div class="lg-field">
+          <span class="ms lg-ico">call</span>
+          <input id="lg-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel"
+                 [(ngModel)]="mobile" [placeholder]="texts.getText('lgMobilePh', lang)" />
+        </div>
+
+        <label class="lg-label" for="lg-code">{{ texts.getText('lgCode', lang) }}</label>
+        <div class="lg-field">
+          <span class="ms lg-ico">key</span>
+          <input id="lg-code" name="password" [type]="showCode ? 'text' : 'password'" inputmode="numeric" autocomplete="one-time-code"
+                 class="lg-code" [(ngModel)]="password" placeholder="••••••" />
+          <button type="button" class="lg-eye" (click)="showCode = !showCode"
+                  [attr.aria-label]="showCode ? texts.getText('lgHide', lang) : texts.getText('lgShow', lang)">
+            <span class="ms">{{ showCode ? 'visibility_off' : 'visibility' }}</span>
+          </button>
+        </div>
+        <p class="lg-hint">{{ texts.getText('lgCodeHint', lang) }}</p>
+
+        <button type="submit" class="lg-submit">
+          <span>{{ texts.getText('lgSignIn', lang) }}</span>
+          <span class="ms lg-arrow">arrow_forward</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="lg-foot">{{ HotelName || title }} &middot; {{ texts.getText('lgRights', lang) }}</footer>
+</div>

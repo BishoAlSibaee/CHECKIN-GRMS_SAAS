@@ -3,11 +3,13 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../api.service';
 import { ATTENTION } from '../labels';
+import { HotelAdminsComponent } from './hotel-admins.component';
+import { PmsRoomsComponent } from './pms-rooms.component';
 
 @Component({
   selector: 'app-hotel',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, HotelAdminsComponent, PmsRoomsComponent],
   template: `
     <p><a routerLink="/">&larr; All hotels</a></p>
     @if (error()) {
@@ -101,6 +103,16 @@ import { ATTENTION } from '../labels';
         }
       </p>
 
+      <h3>Guest app</h3>
+      <p class="muted small">When it is on, a guest receives the code of his reservation (SMS and WhatsApp) and can log in to the guest app. When it is off no code is sent.</p>
+      <p>
+        <span class="chip" [class.ok]="h.guest_app" [class.warn]="!h.guest_app">{{ h.guest_app ? 'on' : 'off' }}</span>
+        <button [class.danger]="h.guest_app" (click)="toggleGuestApp()">{{ h.guest_app ? 'Turn it off' : 'Turn it on' }}</button>
+        @if (guestAppNote()) { <span class="muted small">{{ guestAppNote() }}</span> }
+      </p>
+
+      <app-hotel-admins [hotelId]="h.id" />
+
       <h3>Link with the PMS</h3>
       @if (pms.health && pms.protocol === 'v1') {
         <table class="grid small-grid">
@@ -163,12 +175,30 @@ import { ATTENTION } from '../labels';
           }
         </tbody>
       </table>
+      <p class="muted small">Making, typing or stopping keys asks for your own password.</p>
       <p>
-        <button (click)="rotate()">{{ pms.credentials.length ? 'Make new keys' : 'Make the keys' }}</button>
+        <label>Your password (to confirm) <input name="confirmKeys" type="password" autocomplete="current-password" [(ngModel)]="confirmKeys" /></label>
+      </p>
+      <p>
+        <button (click)="rotate()">{{ pms.credentials.length ? 'Make new keys here' : 'Make the keys here' }}</button>
         @if (pms.credentials.length) {
           <button class="danger" (click)="revoke()">Stop the keys</button>
         }
       </p>
+      <details>
+        <summary>The PMS made the keys: type them here</summary>
+        <p class="muted small">Type the key id and the secret of each direction exactly as the PMS shows them. The secret is kept encrypted and is not shown again.</p>
+        <form class="form" (ngSubmit)="enterKeys()">
+          <b>PMS -> GRMS (the PMS signs, GRMS checks)</b>
+          <label>Key id <input name="inKey" autocomplete="off" [(ngModel)]="typed.in.key_id" /></label>
+          <label>Secret <input name="inSecret" type="password" autocomplete="off" [(ngModel)]="typed.in.secret" /></label>
+          <b>GRMS -> PMS (GRMS signs, the PMS checks)</b>
+          <label>Key id <input name="outKey" autocomplete="off" [(ngModel)]="typed.out.key_id" /></label>
+          <label>Secret <input name="outSecret" type="password" autocomplete="off" [(ngModel)]="typed.out.secret" /></label>
+          <button class="primary" type="submit">Save the keys</button>
+          @if (keysSaved()) { <span class="ok-text">{{ keysSaved() }}</span> }
+        </form>
+      </details>
       @if (shownKeys()) {
         <div class="secret">
           <p>Shown only now. Give each side the key id and the secret of its direction.</p>
@@ -177,6 +207,8 @@ import { ATTENTION } from '../labels';
           }
         </div>
       }
+
+      <app-pms-rooms [hotelId]="h.id" />
     }
   `,
 })
@@ -192,6 +224,10 @@ export class HotelComponent implements OnInit {
   accounts: any = { smart_user: '', smart_password: '', lock_user: '', lock_password: '' };
   enrollment = signal('');
   shownKeys = signal<any>(null);
+  confirmKeys = '';
+  keysSaved = signal('');
+  guestAppNote = signal('');
+  typed: any = { in: { key_id: '', secret: '' }, out: { key_id: '', secret: '' } };
   checked = signal('');
   // the form of the link: a copy of what the server says
   pms: any = { protocol: 'legacy', pms_hotel_id: '', base_url: '', currency: 'SAR', prices_include_tax: true, modes: {}, credentials: [] };
@@ -346,12 +382,17 @@ export class HotelComponent implements OnInit {
   }
 
   async rotate() {
+    if (!this.confirmKeys) {
+      this.error.set('Type your password in the field "Your password (to confirm)" first.');
+      return;
+    }
     if (this.pms.credentials.length && !confirm('Make new keys? The old keys stop working at once: the PMS must be given the new ones.')) {
       return;
     }
-    const result = await this.api.post('hotels/' + this.id + '/pms/credentials', { action: 'rotate' });
+    const result = await this.api.post('hotels/' + this.id + '/pms/credentials', { action: 'rotate', confirm_password: this.confirmKeys });
     if (result.ok) {
       this.shownKeys.set(result.data.credentials);
+      this.confirmKeys = '';
       await this.load();
     } else {
       this.error.set(result.error);
@@ -359,12 +400,49 @@ export class HotelComponent implements OnInit {
   }
 
   async revoke() {
+    if (!this.confirmKeys) {
+      this.error.set('Type your password in the field "Your password (to confirm)" first.');
+      return;
+    }
     if (!confirm('Stop the keys of this hotel? The link stops until new keys are made.')) {
       return;
     }
-    const result = await this.api.post('hotels/' + this.id + '/pms/credentials', { action: 'revoke' });
+    const result = await this.api.post('hotels/' + this.id + '/pms/credentials', { action: 'revoke', confirm_password: this.confirmKeys });
     this.shownKeys.set(null);
     this.error.set(result.ok ? '' : result.error);
+    this.confirmKeys = '';
+    await this.load();
+  }
+
+  // the keys that the PMS made: the operator types them (the two directions) and the hotel keeps them
+  async enterKeys() {
+    this.keysSaved.set('');
+    if (!this.confirmKeys) {
+      this.error.set('Type your password in the field "Your password (to confirm)" first.');
+      return;
+    }
+    const result = await this.api.post('hotels/' + this.id + '/pms/credentials', { action: 'set', in: this.typed.in, out: this.typed.out, confirm_password: this.confirmKeys });
+    if (!result.ok) {
+      this.error.set(result.error);
+      return;
+    }
+    this.error.set('');
+    this.shownKeys.set(null);
+    this.typed = { in: { key_id: '', secret: '' }, out: { key_id: '', secret: '' } };
+    this.confirmKeys = '';
+    this.keysSaved.set('Saved. Press "Compare today with the PMS now" to test the link.');
+    await this.load();
+  }
+
+  async toggleGuestApp() {
+    const on = !this.hotel().guest_app;
+    const result = await this.api.post('hotels/' + this.id + '/guest-app', { active: on });
+    if (!result.ok) {
+      this.error.set(result.error);
+      return;
+    }
+    this.error.set('');
+    this.guestAppNote.set(result.data.database_updated ? '' : 'Saved, but the database of the tablets did not answer: it follows when it is reached again.');
     await this.load();
   }
 

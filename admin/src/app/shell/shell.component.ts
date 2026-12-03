@@ -15,6 +15,7 @@ import { AuthService } from '../auth.service';
         <a routerLink="/hotels/new" routerLinkActive="active">Add a hotel</a>
         <a routerLink="/installers" routerLinkActive="active">Installers</a>
         <a routerLink="/installer-audit" routerLinkActive="active">Installer audit</a>
+        <a routerLink="/operators" routerLinkActive="active">Operators</a>
         <a routerLink="/account" routerLinkActive="active">Account</a>
       </nav>
       <span class="spacer"></span>
